@@ -1651,6 +1651,38 @@
         </div>
         <button type="submit" class="w-full primary-btn py-3 rounded-2xl text-sm font-extrabold tap-btn" data-i18n="savePrefsBtn">Save Preferences</button>
       </form>
+      <div class="surface-soft p-3.5 rounded-2xl space-y-2.5 border" style="border-color: var(--border-subtle);">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h4 class="text-xs font-extrabold flex items-center gap-1.5">
+              <i data-lucide="database" class="w-3.5 h-3.5" style="color: var(--brand-primary);"></i>
+              <span data-i18n="sampleSetupTitle">Sample Data & Fresh Start</span>
+            </h4>
+            <p class="text-[11px] mt-0.5 leading-relaxed" style="color: var(--text-muted);" data-i18n="sampleSetupSub">
+              Load full demo records to explore the app, or clean all sample data to start fresh with your own details above.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" id="settingsLoadSampleBtn" class="emerald-badge py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span data-i18n="loadSampleBtn">Load Sample Data</span>
+          </button>
+          <button type="button" id="settingsCleanStartBtn" class="py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn bg-rose-500/10 text-rose-600">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span data-i18n="cleanFreshBtn">Clean Sample & Start Fresh</span>
+          </button>
+        </div>
+        <div id="settingsCleanConfirmBox" class="hidden p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 space-y-2">
+          <p class="text-[11px] font-semibold text-rose-600" data-i18n="cleanConfirmMsg">
+            Clear all sample/existing check-ins, squad members, kids rewards, sleep logs, tasbih, and masajid so you can enter your own details?
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="cancelCleanStartBtn" class="surface-card py-2 px-3 rounded-lg text-xs font-bold tap-btn" data-i18n="cancelBtn">Cancel</button>
+            <button type="button" id="confirmCleanStartBtn" class="bg-rose-600 text-white py-2 px-3 rounded-lg text-xs font-bold tap-btn" data-i18n="confirmFreshBtn">Yes, Start Fresh</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2284,6 +2316,14 @@
           toastFajrCleared: "Today's Fajr log cleared",
           editTimingsBtn: 'Edit Timings',
           fivePrayersTitle: '5 Daily Prayers Tracker',
+          sampleSetupTitle: 'Sample Data & Fresh Start',
+          sampleSetupSub: 'Load full demo records to explore the app, or clean all sample data to start fresh with your own details above.',
+          loadSampleBtn: 'Load Sample Data',
+          cleanFreshBtn: 'Clean Sample & Start Fresh',
+          cleanConfirmMsg: 'Clear all sample/existing check-ins, squad members, kids rewards, sleep logs, tasbih, and masajid so you can enter your own details?',
+          confirmFreshBtn: 'Yes, Start Fresh',
+          toastCleanFresh: 'Sample data cleaned! Enter your own details & save.',
+          toastSampleLoaded: 'Full sample data loaded!',
           manageRemindersBtn: 'Add / Edit Reminders',
           addDhikrBtn: '+ Add Dhikr',
           prayerJumuah: "Jumu'ah",
@@ -2390,6 +2430,14 @@
           toastFajrCleared: 'آج کا ریکارڈ ہٹا دیا گیا',
           editTimingsBtn: 'اوقات میں ترمیم',
           fivePrayersTitle: 'پانچ وقت کی نمازوں کا ٹریکر',
+          sampleSetupTitle: 'سیمپل ڈیٹا اور نیا آغاز',
+          sampleSetupSub: 'ایپ دیکھنے کے لیے سیمپل ڈیٹا لوڈ کریں، یا تمام فرضی ڈیٹا صاف کر کے اوپر اپنی تفصیلات سے نیا آغاز کریں۔',
+          loadSampleBtn: 'سیمپل ڈیٹا لوڈ کریں',
+          cleanFreshBtn: 'سیمپل صاف کریں / نیا آغاز',
+          cleanConfirmMsg: 'کیا تمام فجر ریکارڈز، ساتھی، بچوں کے انعامات، نیند، تسبیح اور مساجد کا سیمپل ڈیٹا صاف کر کے اپنی تفصیلات درج کی جائیں؟',
+          confirmFreshBtn: 'جی ہاں، نیا آغاز کریں',
+          toastCleanFresh: 'سیمپل ڈیٹا صاف ہو گیا! اب اپنی تفصیلات درج کر کے محفوظ کریں۔',
+          toastSampleLoaded: 'مکمل سیمپل ڈیٹا لوڈ ہو گیا!',
           manageRemindersBtn: 'تذکیر شامل / ترمیم کریں',
           addDhikrBtn: '+ نیا ذکر شامل کریں',
           prayerJumuah: 'جمعہ',
@@ -2496,6 +2544,14 @@
           toastFajrCleared: 'تم مسح سجل اليوم',
           editTimingsBtn: 'تعديل المواقيت',
           fivePrayersTitle: 'متابعة الصلوات الخمس اليوم',
+          sampleSetupTitle: 'البيانات التجريبية والبدء من جديد',
+          sampleSetupSub: 'حمّل بيانات تجريبية لاستكشاف التطبيق، أو امسح جميع البيانات التجريبية للبدء من جديد ببياناتك الخاصة أعلاه.',
+          loadSampleBtn: 'تحميل بيانات تجريبية',
+          cleanFreshBtn: 'مسح التجريبي والبدء من جديد',
+          cleanConfirmMsg: 'هل تريد مسح جميع السجلات والرفقاء والجوائز والنوم والتسبيح والمساجد للبدء ببياناتك الخاصة؟',
+          confirmFreshBtn: 'نعم، ابدأ من جديد',
+          toastCleanFresh: 'تم مسح البيانات التجريبية! أدخل بياناتك الخاصة واحفظها.',
+          toastSampleLoaded: 'تم تحميل البيانات التجريبية بنجاح!',
           manageRemindersBtn: 'إضافة / تعديل التذكير',
           addDhikrBtn: '+ إضافة ذكر',
           prayerJumuah: 'الجمعة',
@@ -2721,7 +2777,8 @@
           prayerOverrides: {},
           prayerOffsets: {},
           customAdhkar: [],
-          customHadiths: []
+          customHadiths: [],
+          freshStart: false
         },
         checkins: {},
         circle: [],
@@ -2828,14 +2885,7 @@
         return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
       }
 
-      async function seedIfEmpty() {
-        const existingProfile = await dbLayer.get('profile', 'main');
-        if (existingProfile) {
-          state.profile = { ...state.profile, ...existingProfile };
-        } else {
-          await dbLayer.put('profile', state.profile);
-        }
-
+      async function seedStarterCollections() {
         const existingMosques = await dbLayer.getAll('mosques');
         if (existingMosques.length === 0) {
           await dbLayer.put('mosques', {
@@ -2878,6 +2928,19 @@
             { title: '40-Day Grand Fajr Gift', cost: 40, icon: '🎁', claimedCount: 0, claims: [] }
           ];
           for (const r of starterRewards) await dbLayer.put('kidsRewards', r);
+        }
+      }
+
+      async function seedIfEmpty() {
+        const existingProfile = await dbLayer.get('profile', 'main');
+        if (existingProfile) {
+          state.profile = { ...state.profile, ...existingProfile };
+        } else {
+          await dbLayer.put('profile', state.profile);
+        }
+
+        if (!state.profile.freshStart) {
+          await seedStarterCollections();
         }
       }
 
@@ -4283,7 +4346,7 @@
           showToast(`Theme: ${state.profile.theme.replace('-', ' ')}`);
         });
 
-        document.getElementById('openSettingsQuickBtn').addEventListener('click', () => {
+        function populateSettingsForm() {
           document.getElementById('setUserName').value = state.profile.userName || '';
           document.getElementById('setQuranGoal').value = state.profile.quranGoal || 4;
           document.getElementById('setCityPreset').value = state.profile.cityPreset || 'bannu';
@@ -4297,6 +4360,12 @@
           document.getElementById('setUseMasjidIqamah').checked = !!state.profile.useMasjidIqamah;
           document.getElementById('setTheme').value = state.profile.theme || 'daylight';
           document.getElementById('setLang').value = state.profile.lang || 'en';
+          const confirmBox = document.getElementById('settingsCleanConfirmBox');
+          if (confirmBox) confirmBox.classList.add('hidden');
+        }
+
+        document.getElementById('openSettingsQuickBtn').addEventListener('click', () => {
+          populateSettingsForm();
           openModal('settingsModal');
         });
 
@@ -5415,9 +5484,18 @@
           }
         });
 
-        document.getElementById('loadDemoDataBtn').addEventListener('click', async () => {
+        async function loadFullSampleData(opts = {}) {
+          state.profile.freshStart = false;
+          if (!state.profile.userName || !state.profile.userName.trim()) {
+            state.profile.userName = 'Brother / Sister';
+          }
+          if (!state.profile.meetupSpot || !state.profile.meetupSpot.trim()) {
+            state.profile.meetupSpot = 'Street Corner / Main Gate';
+          }
           state.profile.challengeStartDate = getTodayStr(-13);
           await dbLayer.put('profile', state.profile);
+          await seedStarterCollections();
+          const circleList = await dbLayer.getAll('circle');
           for (let i = 13; i >= 1; i--) {
             if (i === 9) continue;
             const ds = getTodayStr(-i);
@@ -5430,17 +5508,108 @@
               adhkarDone: i % 2 === 0,
               ishraqDone: i % 3 === 0,
               quranPages: (i % 4) + 1,
-              companionIds: state.circle.slice(0, 2).map(m => m.id),
+              companionIds: circleList.slice(0, 2).map(m => m.id),
               note: i % 3 === 0 ? 'Surah Al-Mulk after Fajr' : '',
+              dailyPrayers: {
+                dhuhr: 'masjid-jamaat',
+                asr: i % 2 === 0 ? 'masjid-jamaat' : 'on-time',
+                maghrib: 'masjid-jamaat',
+                isha: 'masjid-jamaat'
+              },
               timestamp: Date.now() - i * 86400000
             };
             await dbLayer.put('checkins', rec);
-            state.checkins[ds] = rec;
           }
+          const existingSleep = await dbLayer.getAll('sleepLogs');
+          if (existingSleep.length === 0) {
+            await dbLayer.put('sleepLogs', { date: getTodayStr(-1), bedtime: '22:15', screenOff: '21:45', sunnahCount: 4 });
+            await dbLayer.put('sleepLogs', { date: getTodayStr(-2), bedtime: '22:30', screenOff: '22:00', sunnahCount: 3 });
+          }
+          const existingHalqa = await dbLayer.getAll('halqaSessions');
+          if (existingHalqa.length === 0) {
+            const firstKid = circleList.find(m => m.role === 'child');
+            await dbLayer.put('halqaSessions', {
+              date: getTodayStr(-1),
+              childId: firstKid ? firstKid.id : null,
+              childName: firstKid ? firstKid.name : 'All Halqa / Circle',
+              surah: 'Surah Al-Mulk (1–15)',
+              status: 'Reviewed',
+              timestamp: Date.now() - 86400000
+            });
+          }
+          await loadAllFromDB();
+          populateSettingsForm();
+          if (opts.closeSettings) closeModal('settingsModal');
           renderAll();
           fireConfetti();
-          showToast('14-Day Sample History loaded!');
+          showToast(t('toastSampleLoaded'));
+        }
+
+        async function cleanStartFresh(opts = {}) {
+          await dbLayer.clearAll();
+          state.checkins = {};
+          state.circle = [];
+          state.kidsRewards = [];
+          state.sleepLogs = [];
+          state.mosques = [];
+          state.adhkarCounts = { morning: {}, evening: {} };
+          state.halqaSessions = [];
+          state.selectedChildId = null;
+          state.tasbihSessionCount = 0;
+          state.tasbihTodayCount = 0;
+          state.profile.freshStart = true;
+          state.profile.userName = '';
+          state.profile.meetupSpot = '';
+          state.profile.challengeStartDate = getTodayStr();
+          state.profile.lifetimeTasbih = 0;
+          state.profile.tasbihSessionCount = 0;
+          state.profile.useMasjidIqamah = false;
+          state.profile.prayerOverrides = {};
+          state.profile.prayerOffsets = {};
+          state.profile.customAdhkar = [];
+          state.profile.customHadiths = [];
+          state.draftCheckin = {
+            prayerType: 'masjid-jamaat',
+            takbirUla: true,
+            sunnahBefore: true,
+            adhkarDone: false,
+            ishraqDone: false,
+            quranPages: 0,
+            companionIds: [],
+            note: '',
+            dailyPrayers: { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
+          };
+          await dbLayer.put('profile', state.profile);
+          await loadAllFromDB();
+          populateSettingsForm();
+          renderAll();
+          if (opts.focusSettings) {
+            const nameInput = document.getElementById('setUserName');
+            if (nameInput) {
+              nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              nameInput.focus();
+            }
+            showToast(t('toastCleanFresh'));
+          } else {
+            closeModal('resetConfirmModal');
+            showToast('Database cleaned! Ready for your own details.');
+          }
+        }
+
+        document.getElementById('loadDemoDataBtn').addEventListener('click', () => loadFullSampleData());
+        document.getElementById('settingsLoadSampleBtn').addEventListener('click', () => loadFullSampleData({ closeSettings: true }));
+        document.getElementById('settingsCleanStartBtn').addEventListener('click', () => {
+          const box = document.getElementById('settingsCleanConfirmBox');
+          if (box) {
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         });
+        document.getElementById('cancelCleanStartBtn').addEventListener('click', () => {
+          const box = document.getElementById('settingsCleanConfirmBox');
+          if (box) box.classList.add('hidden');
+        });
+        document.getElementById('confirmCleanStartBtn').addEventListener('click', () => cleanStartFresh({ focusSettings: true }));
 
         document.getElementById('exportJsonBtn').addEventListener('click', async () => {
           const adhkarAll = await dbLayer.getAll('adhkarProgress');
@@ -5479,7 +5648,13 @@
               return;
             }
             await dbLayer.clearAll();
-            const restoredProfile = { ...state.profile, ...(data.profile || {}), id: 'main' };
+            const hasFreshFlag = !!(data.profile && Object.prototype.hasOwnProperty.call(data.profile, 'freshStart'));
+            const restoredProfile = {
+              ...state.profile,
+              ...(data.profile || {}),
+              id: 'main',
+              freshStart: hasFreshFlag ? !!data.profile.freshStart : true
+            };
             await dbLayer.put('profile', restoredProfile);
             for (const c of (Array.isArray(data.checkins) ? data.checkins : [])) { if (c?.date) await dbLayer.put('checkins', c); }
             for (const m of (Array.isArray(data.circle) ? data.circle : [])) { if (m?.name) await dbLayer.put('circle', m); }
@@ -5499,40 +5674,7 @@
         });
 
         document.getElementById('openResetConfirmBtn').addEventListener('click', () => openModal('resetConfirmModal'));
-        document.getElementById('confirmResetAllBtn').addEventListener('click', async () => {
-          await dbLayer.clearAll();
-          state.checkins = {};
-          state.circle = [];
-          state.kidsRewards = [];
-          state.sleepLogs = [];
-          state.mosques = [];
-          state.adhkarCounts = { morning: {}, evening: {} };
-          state.halqaSessions = [];
-          state.tasbihSessionCount = 0;
-          state.tasbihTodayCount = 0;
-          state.profile.lifetimeTasbih = 0;
-          state.profile.tasbihSessionCount = 0;
-          state.profile.prayerOverrides = {};
-          state.profile.prayerOffsets = {};
-          state.profile.customAdhkar = [];
-          state.profile.customHadiths = [];
-          state.draftCheckin = {
-            prayerType: 'masjid-jamaat',
-            takbirUla: true,
-            sunnahBefore: true,
-            adhkarDone: false,
-            ishraqDone: false,
-            quranPages: 2,
-            companionIds: [],
-            note: '',
-            dailyPrayers: { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
-          };
-          await seedIfEmpty();
-          await loadAllFromDB();
-          closeModal('resetConfirmModal');
-          renderAll();
-          showToast('Database reset to clean defaults');
-        });
+        document.getElementById('confirmResetAllBtn').addEventListener('click', () => cleanStartFresh());
       }
 
       async function boot() {
