@@ -879,17 +879,26 @@
               <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <select id="certTypeSelect" class="input-field text-xs py-2 px-2.5 flex-1 sm:flex-none sm:w-auto">
                   <option value="hero">Dawn Hero Award</option>
+                  <option value="quiz">Post-Fajr Quiz Champion</option>
                   <option value="takbir">40-Day Takbir Champion</option>
                   <option value="quran">Quran Halqa Star</option>
                 </select>
                 <button type="button" id="downloadCertBtn" class="primary-btn px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn shrink-0">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span data-i18n="downloadPng">Download PNG</span>
+                  <span data-i18n="downloadPng">Export HD PNG</span>
+                </button>
+                <button type="button" id="shareCertBtn" class="surface-soft px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn shrink-0 border" style="border-color: var(--border-subtle);" title="Share HD Certificate">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  <span>Share</span>
                 </button>
               </div>
             </div>
-            <div class="rounded-2xl overflow-hidden border" style="border-color: var(--border-subtle);">
-              <canvas id="certCanvas" width="900" height="580" class="w-full h-auto block"></canvas>
+            <div class="rounded-2xl overflow-hidden border shadow-sm" style="border-color: var(--border-subtle);">
+              <canvas id="certCanvas" width="1800" height="1160" class="w-full h-auto block"></canvas>
+            </div>
+            <div class="text-[11px] flex flex-wrap items-center justify-between gap-2" style="color: var(--text-muted);">
+              <span>Print-ready export resolution: 2700 × 1740 px (High-Res 3x PNG)</span>
+              <span id="certTypeHintBadge" class="emerald-badge px-2 py-0.5 rounded-full text-[10px] font-bold">High Quality 300 DPI Grade</span>
             </div>
           </div>
         </section>
@@ -2596,7 +2605,7 @@
           addChild: 'Add Child', rewardShopTitle: 'Fajr Star Rewards', rewardShopSub: 'Celebrate consistency with family treats and meaningful gifts',
           newRewardBtn: '+ New Reward', halqaTitle: 'Post-Fajr Quran Halqa Log', halqaSub: "Record daily Surahs memorized or recited by your kids' dawn circle",
           halqaPlaceholder: 'Surah / Lesson (e.g., Al-Mulk 1-10)', logHalqaBtn: 'Log Halqa', showAll: 'Show all', showLess: 'Show less',
-          certTitle: 'Fajr Hero Certificate', certSub: 'Generate a printable award card for your child or Quran circle', downloadPng: 'Download PNG',
+          certTitle: 'Fajr Hero Certificate', certSub: 'Generate a printable award card for your child or Quran circle', downloadPng: 'Export HD PNG',
           subAdhkar: '📿 Adhkar', subTasbih: '🧿 Tasbih', subSleep: '😴 Sleep', subAlarm: '⏰ Alarm',
           adhkarMorning: '☀️ Morning', adhkarEvening: '🌙 Evening',
           morningAdhkarTitle: 'Morning Adhkar (أذكار الصباح)', eveningAdhkarTitle: 'Evening Adhkar (أذكار المساء)',
@@ -2744,7 +2753,7 @@
           addChild: 'بچہ شامل کریں', rewardShopTitle: 'بچوں کے انعامات', rewardShopSub: 'مسلسل فجر پڑھنے پر بچوں کے لیے خوبصورت تحائف اور انعامات',
           newRewardBtn: '+ نیا انعام', halqaTitle: 'فجر کے بعد قرآن حلقہ لاگ', halqaSub: 'بچوں کے فجر حلقے میں یاد یا تلاوت کی گئی سورتیں محفوظ کریں',
           halqaPlaceholder: 'سورت / سبق (مثلاً: سورۃ الملک ۱-۱۰)', logHalqaBtn: 'حلقہ درج کریں', showAll: 'سب دیکھیں', showLess: 'کم دیکھیں',
-          certTitle: 'فجر ہیرو سرٹیفکیٹ', certSub: 'بچے یا قرآن حلقے کے لیے پرنٹ کے قابل اعزازی کارڈ بنائیں', downloadPng: 'تصویر ڈاؤن لوڈ',
+          certTitle: 'فجر ہیرو سرٹیفکیٹ', certSub: 'بچے یا قرآن حلقے کے لیے پرنٹ کے قابل اعزازی کارڈ بنائیں', downloadPng: 'ایچ ڈی سرٹیفکیٹ ڈاؤن لوڈ',
           subAdhkar: '📿 اذکار', subTasbih: '🧿 تسبیح', subSleep: '😴 نیند', subAlarm: '⏰ الارم',
           adhkarMorning: '☀️ صبح کے اذکار', adhkarEvening: '🌙 شام کے اذکار',
           morningAdhkarTitle: 'صبح کے مسنون اذکار', eveningAdhkarTitle: 'شام کے مسنون اذکار',
@@ -2892,7 +2901,7 @@
           addChild: 'إضافة طفل', rewardShopTitle: 'جوائز النجوم', rewardShopSub: 'كافئ الأطفال على المواظبة بهدايا وأنشطة محفزة',
           newRewardBtn: '+ جائزة جديدة', halqaTitle: 'سجل حلقة القرآن بعد الفجر', halqaSub: 'توثيق السور المحفوظة والمقروءة في حلقة الفجر',
           halqaPlaceholder: 'السورة / الدرس (مثال: سورة الملك ١-١٠)', logHalqaBtn: 'تسجيل الحلقة', showAll: 'عرض الكل', showLess: 'عرض أقل',
-          certTitle: 'شهادة بطل الفجر', certSub: 'أنشئ شهادة تقدير جاهزة للطباعة لطفلك أو لحلقة القرآن', downloadPng: 'تحميل الشهادة',
+          certTitle: 'شهادة بطل الفجر', certSub: 'أنشئ شهادة تقدير جاهزة للطباعة لطفلك أو لحلقة القرآن', downloadPng: 'تحميل شهادة عالية الدقة',
           subAdhkar: '📿 الأذكار', subTasbih: '🧿 التسبيح', subSleep: '😴 النوم', subAlarm: '⏰ المنبه',
           adhkarMorning: '☀️ الصباح', adhkarEvening: '🌙 المساء',
           morningAdhkarTitle: 'أذكار الصباح المسنونة', eveningAdhkarTitle: 'أذكار المساء المسنونة',
@@ -4230,55 +4239,136 @@
         }
       }
 
-      function drawCertificate(child) {
-        const canvas = document.getElementById('certCanvas');
+      function drawEightPointStar(ctx, cx, cy, r, fill, stroke, lineW = 1.5) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        for (let rot = 0; rot < 2; rot++) {
+          ctx.save();
+          if (rot === 1) ctx.rotate(Math.PI / 4);
+          ctx.beginPath();
+          ctx.rect(-r, -r, r * 2, r * 2);
+          if (fill) {
+            ctx.fillStyle = fill;
+            ctx.fill();
+          }
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineW;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function renderCertificateToCanvas(canvas, child, opts = {}) {
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
-        const w = canvas.width, h = canvas.height;
-        const certType = document.getElementById('certTypeSelect')?.value || 'hero';
+        const w = 900, h = 580;
+        const sx = canvas.width / w;
+        const sy = canvas.height / h;
+        const certType = opts.certType || document.getElementById('certTypeSelect')?.value || 'hero';
+        const isQuiz = certType === 'quiz';
+
+        ctx.save();
+        ctx.setTransform(sx, 0, 0, sy, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
 
         const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#0B4D3A');
-        grad.addColorStop(1, '#127356');
+        grad.addColorStop(0, '#073D2E');
+        grad.addColorStop(0.5, '#0F6B50');
+        grad.addColorStop(1, '#094433');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
+        drawEightPointStar(ctx, 18, 18, 10, 'rgba(251, 191, 36, 0.25)', null);
+        drawEightPointStar(ctx, w - 18, 18, 10, 'rgba(251, 191, 36, 0.25)', null);
+        drawEightPointStar(ctx, 18, h - 18, 10, 'rgba(251, 191, 36, 0.25)', null);
+        drawEightPointStar(ctx, w - 18, h - 18, 10, 'rgba(251, 191, 36, 0.25)', null);
+
         ctx.fillStyle = '#FCFBF7';
-        drawRoundRect(ctx, 28, 28, w - 56, h - 56, 22);
+        drawRoundRect(ctx, 26, 26, w - 52, h - 52, 22);
         ctx.fill();
 
+        ctx.save();
+        drawRoundRect(ctx, 26, 26, w - 52, h - 52, 22);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(15, 107, 80, 0.035)';
+        ctx.lineWidth = 1;
+        for (let gx = -h; gx < w + h; gx += 44) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx + h, h);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(gx + h, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+        ctx.restore();
+
         ctx.strokeStyle = '#D97706';
-        ctx.lineWidth = 4;
-        drawRoundRect(ctx, 42, 42, w - 84, h - 84, 16);
+        ctx.lineWidth = 3.5;
+        drawRoundRect(ctx, 38, 38, w - 76, h - 76, 16);
         ctx.stroke();
 
-        ctx.fillStyle = '#0F6B50';
-        ctx.textAlign = 'center';
-        ctx.font = 'bold 34px Amiri, serif';
-        ctx.fillText('شهادة تقدير • أبطال الفجر', w / 2, 110, w - 120);
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+        ctx.lineWidth = 1.2;
+        drawRoundRect(ctx, 46, 46, w - 92, h - 92, 12);
+        ctx.stroke();
 
-        const certSubTitle = certType === 'takbir' ? '40-DAY TAKBIR AL-ULA CHAMPION'
+        [[62, 62], [w - 62, 62], [62, h - 62], [w - 62, h - 62]].forEach(([rx, ry]) => {
+          drawEightPointStar(ctx, rx, ry, 7, 'rgba(217, 119, 6, 0.16)', '#D97706', 1.2);
+        });
+
+        const arabicHeading = certType === 'quiz' ? 'شَهَادَةُ تَمَيُّزٍ • مُسَابَقَةُ أَبْطَالِ الْفَجْرِ'
+          : certType === 'takbir' ? 'شَهَادَةُ تَقْدِيرٍ • تَحَدِّي أَرْبَعِينَ يَوْمًا'
+          : certType === 'quran' ? 'شَهَادَةُ إِتْقَانٍ • حَلْقَةُ الْقُرْآنِ الْكَرِيمِ'
+          : 'شَهَادَةُ تَقْدِيرٍ • أَبْطَالُ الْفَجْرِ';
+        ctx.fillStyle = '#0B5540';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 31px Amiri, serif';
+        ctx.fillText(arabicHeading, w / 2, 102, w - 160);
+
+        const certSubTitle = certType === 'quiz' ? 'POST-FAJR ISLAMIC QUIZ CHAMPION'
+          : certType === 'takbir' ? '40-DAY TAKBIR AL-ULA CHAMPION'
           : certType === 'quran' ? 'POST-FAJR QURAN HALQA EXCELLENCE'
           : 'RIJAL AL-FAJR — DAWN HERO CERTIFICATE';
-        ctx.fillStyle = '#D97706';
-        ctx.font = '800 22px Inter, sans-serif';
-        ctx.fillText(certSubTitle, w / 2, 150, w - 120);
+
+        const ribGrad = ctx.createLinearGradient(w / 2 - 260, 120, w / 2 + 260, 154);
+        ribGrad.addColorStop(0, '#FEF3C7');
+        ribGrad.addColorStop(0.5, '#FDE68A');
+        ribGrad.addColorStop(1, '#FEF3C7');
+        ctx.fillStyle = ribGrad;
+        drawRoundRect(ctx, w / 2 - 260, 120, 520, 32, 16);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#92400E';
+        ctx.font = '800 15px Inter, sans-serif';
+        ctx.fillText(certSubTitle, w / 2, 141, 490);
 
         ctx.fillStyle = '#475569';
-        ctx.font = '500 18px Inter, sans-serif';
-        ctx.fillText('This proud award is presented to', w / 2, 206, w - 120);
+        ctx.font = '700 13px Inter, sans-serif';
+        ctx.fillText('THIS PROUD AWARD IS PRESENTED TO', w / 2, 188, w - 140);
 
-        const name = child ? child.name : 'Young Fajr Hero';
+        const rawName = (opts.recipientName || (child ? child.name : '') || state.profile.userName || 'Young Fajr Hero').trim();
         ctx.fillStyle = '#0F172A';
-        ctx.font = '800 46px Inter, sans-serif';
-        ctx.fillText(name, w / 2, 268, w - 140);
+        ctx.font = '800 44px Inter, sans-serif';
+        ctx.fillText(rawName, w / 2, 246, w - 150);
 
-        ctx.strokeStyle = '#E2EAE7';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(w / 2 - 200, 288);
-        ctx.lineTo(w / 2 + 200, 288);
+        ctx.moveTo(w / 2 - 210, 270);
+        ctx.lineTo(w / 2 - 14, 270);
+        ctx.moveTo(w / 2 + 14, 270);
+        ctx.lineTo(w / 2 + 210, 270);
         ctx.stroke();
+        drawEightPointStar(ctx, w / 2, 270, 5, '#D97706', null);
 
         const stars = child ? Number(child.stars ?? child.totalFajrs ?? 0) : 0;
         const streak = child ? (child.streak || 0) : 0;
@@ -4287,23 +4377,153 @@
         const mosqueName = primaryMosque ? primaryMosque.name : 'Local Masjid';
 
         ctx.fillStyle = '#334155';
-        ctx.font = '600 18px Inter, sans-serif';
-        const bodyMsg = certType === 'quran'
-          ? 'For dedication to reciting and memorizing the Noble Quran after Fajr in the Masjid'
-          : 'For waking up early for Fajr prayer with dedication and love for the Masjid';
-        ctx.fillText(bodyMsg, w / 2, 336, w - 130);
+        ctx.font = '600 17px Inter, sans-serif';
+        if (isQuiz) {
+          ctx.fillText('For outstanding Islamic knowledge & enthusiasm in the Post-Fajr Quiz Challenge', w / 2, 314, w - 150);
+          ctx.fillStyle = '#64748B';
+          ctx.font = '500 14px Inter, sans-serif';
+          ctx.fillText('Seeking sacred knowledge with devotion at dawn — "My Lord, increase me in knowledge"', w / 2, 339, w - 150);
+        } else if (certType === 'quran') {
+          ctx.fillText('For dedication to reciting, reviewing, and memorizing the Noble Quran after Fajr', w / 2, 318, w - 150);
+        } else if (certType === 'takbir') {
+          ctx.fillText('For steadfastly attending Fajr prayer in congregation with Takbir al-Ula', w / 2, 318, w - 150);
+        } else {
+          ctx.fillText('For waking up early for Fajr prayer with dedication and love for the Masjid', w / 2, 318, w - 150);
+        }
+
+        const qScore = Number.isFinite(opts.quizScore) ? opts.quizScore : (state.quizState?.score ?? 3);
+        const qTotal = Number.isFinite(opts.quizTotal) ? opts.quizTotal : 3;
+        const qPct = Math.round((qScore / Math.max(1, qTotal)) * 100);
+        const totalBank = typeof KIDS_QUIZ_BANK !== 'undefined' ? KIDS_QUIZ_BANK.length : 251;
+        const explored = Math.min(totalBank, Number(state.profile.quizDeckCursor) || 3);
+
+        const kpiText = isQuiz
+          ? `🏆 Quiz Score: ${qScore} / ${qTotal} (${qPct}%)   •   📚 ${explored} / ${totalBank} Questions   •   ⭐ ${stars} Stars`
+          : `${lvl.badge} ${lvl.title}   •   ⭐ ${stars} Stars   •   🔥 ${streak}-Day Streak`;
+
+        ctx.fillStyle = 'rgba(15, 107, 80, 0.08)';
+        drawRoundRect(ctx, w / 2 - 310, 362, 620, 38, 19);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(15, 107, 80, 0.25)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
 
         ctx.fillStyle = '#0F6B50';
-        ctx.font = '700 20px Inter, sans-serif';
-        ctx.fillText(`${lvl.badge} ${lvl.title}   •   ⭐ ${stars} Stars   •   🔥 ${streak}-Day Streak`, w / 2, 382, w - 130);
+        ctx.font = '700 17px Inter, sans-serif';
+        ctx.fillText(kpiText, w / 2, 387, 595);
 
-        ctx.fillStyle = '#D97706';
-        ctx.font = '700 18px Inter, sans-serif';
-        ctx.fillText(`🕌 ${mosqueName}`, w / 2, 422, w - 140);
+        let hijriDate = '';
+        try {
+          hijriDate = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date());
+        } catch (e) {}
+        const gregDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
+        ctx.fillStyle = '#B45309';
+        ctx.font = '700 16px Inter, sans-serif';
+        ctx.fillText(hijriDate ? `🕌 ${mosqueName}   •   ${hijriDate}` : `🕌 ${mosqueName}`, w / 2, 428, w - 160);
+
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(110, 488);
+        ctx.lineTo(290, 488);
+        ctx.moveTo(350, 488);
+        ctx.lineTo(540, 488);
+        ctx.stroke();
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 13px Inter, sans-serif';
+        ctx.fillText('Rijal al-Fajr Community', 200, 480, 175);
+        ctx.fillText(gregDate, 445, 480, 185);
         ctx.fillStyle = '#64748B';
-        ctx.font = '500 16px Inter, sans-serif';
-        ctx.fillText(`Issued on ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}  |  Rijal al-Fajr Community`, w / 2, 488, w - 130);
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Parent / Masjid Imam', 200, 506, 175);
+        ctx.fillText('Date of Issue', 445, 506, 185);
+
+        const sealX = 720, sealY = 472;
+        const sealGrad = ctx.createRadialGradient(sealX - 8, sealY - 8, 4, sealX, sealY, 38);
+        sealGrad.addColorStop(0, '#FDE68A');
+        sealGrad.addColorStop(0.55, '#F59E0B');
+        sealGrad.addColorStop(1, '#B45309');
+        drawEightPointStar(ctx, sealX, sealY, 27, sealGrad, '#78350F', 1.5);
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 24, 0, Math.PI * 2);
+        ctx.fillStyle = '#0F6B50';
+        ctx.fill();
+        ctx.strokeStyle = '#FDE68A';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 8px Inter, sans-serif';
+        ctx.fillText('RIJAL AL-FAJR', sealX, sealY - 7, 44);
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '800 10px Inter, sans-serif';
+        ctx.fillText(isQuiz ? '★ QUIZ ★' : '★ HERO ★', sealX, sealY + 5, 44);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 7px Inter, sans-serif';
+        ctx.fillText('VERIFIED', sealX, sealY + 15, 44);
+
+        ctx.restore();
+      }
+
+      function drawCertificate(child, opts = {}) {
+        const canvas = document.getElementById('certCanvas');
+        renderCertificateToCanvas(canvas, child, opts);
+      }
+
+      async function exportHighResCertificate(child, opts = {}, shouldShare = false) {
+        const certType = opts.certType || document.getElementById('certTypeSelect')?.value || 'hero';
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = 2700;
+        exportCanvas.height = 1740;
+        renderCertificateToCanvas(exportCanvas, child, { ...opts, certType });
+
+        const rawName = (opts.recipientName || (child ? child.name : '') || state.profile.userName || 'Hero').trim();
+        const safeName = rawName.replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, '-').replace(/^-|-$/g, '') || 'Hero';
+        const suffix = certType === 'quiz' ? 'Quiz-Certificate' : 'Certificate';
+        const filename = `Rijal-Al-Fajr-${suffix}-${safeName}-HD.png`;
+
+        const triggerDownload = (url, revokeAfter = false) => {
+          const link = document.createElement('a');
+          link.download = filename;
+          link.href = url;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          if (revokeAfter) setTimeout(() => URL.revokeObjectURL(url), 4000);
+        };
+
+        if (exportCanvas.toBlob) {
+          exportCanvas.toBlob(async (blob) => {
+            if (!blob) {
+              triggerDownload(exportCanvas.toDataURL('image/png'));
+              showToast('HD Certificate (2700×1740) downloaded! 📜');
+              return;
+            }
+            if (shouldShare && navigator.canShare) {
+              try {
+                const file = new File([blob], filename, { type: 'image/png' });
+                if (navigator.canShare({ files: [file] })) {
+                  await navigator.share({
+                    title: 'Rijal al-Fajr Certificate',
+                    text: `MashaAllah! Achievement Certificate for ${rawName} from Rijal al-Fajr.`,
+                    files: [file]
+                  });
+                  return;
+                }
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+            const blobUrl = URL.createObjectURL(blob);
+            triggerDownload(blobUrl, true);
+            showToast('HD Certificate (2700×1740 PNG) downloaded! 📜');
+          }, 'image/png', 1.0);
+        } else {
+          triggerDownload(exportCanvas.toDataURL('image/png'));
+          showToast('HD Certificate downloaded! 📜');
+        }
       }
 
       function renderAdhkar() {
@@ -5618,13 +5838,14 @@
         });
 
         document.getElementById('downloadCertBtn').addEventListener('click', () => {
-          const canvas = document.getElementById('certCanvas');
-          const link = document.createElement('a');
           const child = state.circle.find(m => m.id === state.selectedChildId);
-          link.download = `Rijal-Al-Fajr-Certificate-${(child ? child.name : 'Hero').replace(/\s+/g, '-')}.png`;
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          showToast('Certificate downloaded! 📜');
+          const certType = document.getElementById('certTypeSelect')?.value || 'hero';
+          exportHighResCertificate(child, { certType }, false);
+        });
+        document.getElementById('shareCertBtn')?.addEventListener('click', () => {
+          const child = state.circle.find(m => m.id === state.selectedChildId);
+          const certType = document.getElementById('certTypeSelect')?.value || 'hero';
+          exportHighResCertificate(child, { certType }, true);
         });
 
         document.querySelectorAll('[data-adhkar-period]').forEach(btn => {
@@ -7334,16 +7555,30 @@
         if (badge) badge.textContent = `${qs.score} / 3`;
 
         if (qs.qIndex >= 3) {
+          const activeChild = state.circle.find(m => m.id === state.selectedChildId);
+          const defaultCertName = (activeChild ? activeChild.name : '') || state.profile.userName || 'Young Fajr Hero';
           body.innerHTML = `
-            <div class="surface-soft p-4 text-center space-y-2.5">
+            <div class="surface-soft p-4 text-center space-y-3">
               <div class="text-2xl">${qs.score === 3 ? '🏆' : '🌟'}</div>
               <div class="font-extrabold text-sm">MashaAllah! Scored ${qs.score} / 3!</div>
               <div class="text-[11px]" style="color: var(--text-muted);">
                 ${bonusClaimedToday ? '⭐ Daily bonus star already earned today — keep playing to learn more!' : 'Score 2/3 to earn your daily +1 Bonus Fajr Star!'}
               </div>
-              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <div class="surface-card p-3 rounded-xl space-y-2 text-start border" style="border-color: var(--border-subtle);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold flex items-center gap-1"><span>📜</span> Quiz Certificate (2700×1740 HD)</span>
+                  <span class="emerald-badge px-2 py-0.5 rounded-full text-[10px] font-bold">${seenCount} / ${totalBank} explored</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="quizCertNameInput" value="${escapeHtml(defaultCertName)}" maxlength="40" placeholder="Child or Student Name" class="input-field text-xs flex-1" />
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="exportQuizCertBtn" class="gold-badge px-3 py-2 rounded-xl text-xs font-extrabold tap-btn min-h-[38px] whitespace-nowrap border" style="border-color: rgba(217, 119, 6, 0.35);">📜 Export HD PNG</button>
+                    <button type="button" id="shareQuizCertBtn" class="surface-soft px-3 py-2 rounded-xl text-xs font-bold tap-btn min-h-[38px] border" style="border-color: var(--border-subtle);" title="Share Quiz Certificate">Share</button>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
                 <button type="button" id="restartKidsQuizBtn" class="primary-btn px-4 py-2.5 rounded-xl text-xs font-bold tap-btn min-h-[40px]">Play Next 3 Unique Questions</button>
-                <span class="emerald-badge px-2.5 py-1 rounded-full text-[10px] font-bold">${seenCount} / ${totalBank} explored</span>
               </div>
             </div>`;
           return;
@@ -7523,6 +7758,23 @@
         document.getElementById('applySyncCodeBtn')?.addEventListener('click', applySyncShareCode);
 
         document.getElementById('kidsQuizBody')?.addEventListener('click', async (e) => {
+          if (e.target.closest('#exportQuizCertBtn') || e.target.closest('#shareQuizCertBtn')) {
+            const shouldShare = Boolean(e.target.closest('#shareQuizCertBtn'));
+            const child = state.circle.find(m => m.id === state.selectedChildId);
+            const nameInput = document.getElementById('quizCertNameInput');
+            const recipientName = nameInput ? nameInput.value.trim() : '';
+            const certTypeEl = document.getElementById('certTypeSelect');
+            if (certTypeEl) certTypeEl.value = 'quiz';
+            const certOpts = {
+              certType: 'quiz',
+              recipientName: recipientName || (child ? child.name : '') || state.profile.userName || 'Young Fajr Hero',
+              quizScore: state.quizState?.score ?? 3,
+              quizTotal: 3
+            };
+            drawCertificate(child, certOpts);
+            await exportHighResCertificate(child, certOpts, shouldShare);
+            return;
+          }
           if (e.target.closest('#restartKidsQuizBtn')) {
             initKidsQuizQuestions(true);
             renderKidsQuiz();
