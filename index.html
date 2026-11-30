@@ -4248,6 +4248,7 @@
           state.profile.asrMethod || 'hanafi',
           null
         );
+        const effPt = state.prayerTimes || applyPrayerOverrides({ ...basePt }, state.mosques.find(m => m.isPrimary) || state.mosques[0]);
         const overrides = state.profile.prayerOverrides || {};
         const offsets = state.profile.prayerOffsets || {};
         const slots = [
@@ -4259,19 +4260,25 @@
           { key: 'maghrib', label: t('prayerMaghrib') },
           { key: 'isha', label: t('prayerIsha') }
         ];
-        rowsEl.innerHTML = slots.map(s => `
+        rowsEl.innerHTML = slots.map(s => {
+          const shownVal = overrides[s.key] || (effPt[s.key] ? effPt[s.key].h24 : basePt[s.key].h24);
+          return `
           <div class="surface-soft p-2.5 grid grid-cols-12 items-center gap-2">
             <div class="col-span-4 min-w-0">
               <div class="text-xs font-extrabold truncate">${s.label}</div>
               <div class="text-[10px]" style="color: var(--text-muted);">Auto: ${basePt[s.key].h12}</div>
             </div>
             <div class="col-span-5">
-              <input type="time" data-pt-override="${s.key}" value="${overrides[s.key] || ''}" class="input-field text-xs py-1.5" />
+              <input type="time" data-pt-override="${s.key}" data-initial-h24="${shownVal}" data-dirty="${overrides[s.key] ? '1' : '0'}" value="${shownVal}" class="input-field text-xs py-1.5" />
             </div>
             <div class="col-span-3">
               <input type="number" data-pt-offset="${s.key}" value="${offsets[s.key] || 0}" min="-120" max="120" class="input-field text-xs py-1.5 text-center" placeholder="±m" title="Minute offset" />
             </div>
-          </div>`).join('');
+          </div>`;
+        }).join('');
+        rowsEl.querySelectorAll('[data-pt-override]').forEach(inp => {
+          inp.addEventListener('change', () => { inp.dataset.dirty = '1'; });
+        });
         openModal('prayerTimingsModal');
       }
 
@@ -4602,12 +4609,15 @@
           const offsets = {};
           document.querySelectorAll('[data-pt-override]').forEach(inp => {
             const k = inp.getAttribute('data-pt-override');
-            if (inp.value) overrides[k] = inp.value;
+            const initial = inp.getAttribute('data-initial-h24') || '';
+            if (inp.value && (inp.dataset.dirty === '1' || inp.value !== initial)) {
+              overrides[k] = inp.value;
+            }
           });
           document.querySelectorAll('[data-pt-offset]').forEach(inp => {
             const k = inp.getAttribute('data-pt-offset');
             const v = parseInt(inp.value, 10) || 0;
-            if (v !== 0) offsets[k] = v;
+            if (v !== 0 && !overrides[k]) offsets[k] = v;
           });
           state.profile.prayerOverrides = overrides;
           state.profile.prayerOffsets = offsets;
@@ -4623,7 +4633,10 @@
           const map = { fajr: m.fajrAdhan, jamaat: m.fajrIqamah, dhuhr: m.dhuhrTime, asr: m.asrTime, maghrib: m.maghribTime, isha: m.ishaTime };
           Object.entries(map).forEach(([k, val]) => {
             const inp = document.querySelector(`[data-pt-override="${k}"]`);
-            if (inp && val) inp.value = val;
+            if (inp && val) {
+              inp.value = val;
+              inp.dataset.dirty = '1';
+            }
           });
           showToast(`Loaded timings from ${m.name}`);
         });
@@ -5412,9 +5425,18 @@
         });
 
         document.getElementById('openAddMosqueBtn').addEventListener('click', () => {
+          const pt = state.prayerTimes;
           document.getElementById('mosqueForm').reset();
           document.getElementById('mosqueIdInput').value = '';
           document.getElementById('mosqueModalTitle').textContent = 'Add Local Masjid';
+          document.getElementById('mosqueAreaInput').value = state.profile.cityName || '';
+          document.getElementById('mosqueAdhanInput').value = pt?.fajr?.h24 || '05:25';
+          document.getElementById('mosqueIqamahInput').value = pt?.jamaat?.h24 || '05:50';
+          document.getElementById('mosqueDhuhrInput').value = pt?.dhuhr?.h24 || '';
+          document.getElementById('mosqueAsrInput').value = pt?.asr?.h24 || '';
+          document.getElementById('mosqueMaghribInput').value = pt?.maghrib?.h24 || '';
+          document.getElementById('mosqueIshaInput').value = pt?.isha?.h24 || '';
+          document.getElementById('mosqueJumuahInput').value = '13:30';
           openModal('mosqueModal');
         });
 
@@ -5491,17 +5513,18 @@
             const id = Number(editBtn.getAttribute('data-edit-mosque'));
             const m = state.mosques.find(x => x.id === id);
             if (!m) return;
+            const pt = state.prayerTimes;
             document.getElementById('mosqueIdInput').value = String(m.id);
             document.getElementById('mosqueModalTitle').textContent = 'Edit Masjid';
             document.getElementById('mosqueNameInput').value = m.name || '';
             document.getElementById('mosqueAreaInput').value = m.area || '';
-            document.getElementById('mosqueAdhanInput').value = m.fajrAdhan || '05:25';
-            document.getElementById('mosqueIqamahInput').value = m.fajrIqamah || '05:50';
-            document.getElementById('mosqueDhuhrInput').value = m.dhuhrTime || '';
-            document.getElementById('mosqueAsrInput').value = m.asrTime || '';
-            document.getElementById('mosqueMaghribInput').value = m.maghribTime || '';
-            document.getElementById('mosqueIshaInput').value = m.ishaTime || '';
-            document.getElementById('mosqueJumuahInput').value = m.jumuahTime || '';
+            document.getElementById('mosqueAdhanInput').value = m.fajrAdhan || pt?.fajr?.h24 || '05:25';
+            document.getElementById('mosqueIqamahInput').value = m.fajrIqamah || pt?.jamaat?.h24 || '05:50';
+            document.getElementById('mosqueDhuhrInput').value = m.dhuhrTime || pt?.dhuhr?.h24 || '';
+            document.getElementById('mosqueAsrInput').value = m.asrTime || pt?.asr?.h24 || '';
+            document.getElementById('mosqueMaghribInput').value = m.maghribTime || pt?.maghrib?.h24 || '';
+            document.getElementById('mosqueIshaInput').value = m.ishaTime || pt?.isha?.h24 || '';
+            document.getElementById('mosqueJumuahInput').value = m.jumuahTime || '13:30';
             document.getElementById('mosqueActivityInput').value = m.postFajrActivity || '';
             document.getElementById('mosqueKidsCircleInput').checked = !!m.hasKidsCircle;
             openModal('mosqueModal');
