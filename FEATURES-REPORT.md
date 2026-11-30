@@ -17,6 +17,10 @@
 | **📲 Progressive Web App (PWA) & Packaged Build Support**<br>✅ Always-accessible Install App buttons (Header, Sidebar & Data Tools)<br>✅ **Packaged App Auto-Detection** (`data-packaged="true"` hides browser install buttons inside Android APK, Windows Electron EXE & standalone PWA)<br>✅ **Native Android Back-Button Handler** (`window.__rijalHandleBack`)<br>✅ External `manifest.json` support + Runtime Canvas-rendered `192×192` & `512×512` PNG fallback<br>✅ Native 1-tap `beforeinstallprompt` integration & platform install guide (Android, iOS, Desktop)<br>✅ 1-click downloadable companion `sw.js` (v3, network-first cache fallback)<br>✅ Live Online/Offline status dot & DB diagnostics | 📱 Native React Native-like standalone mobile experience<br>🌐 Full offline operation with IndexedDB v2<br>📦 Zero visual clutter in packaged APK/EXE builds | 🔐 Safe `sw.js` HTTPS registration with automatic update check & local fallback<br>💾 Dual-layer persistence (`IndexedDB v2` + `localStorage` fallback) |
 | **🎨 Multi-Language, Themes, Sample Data & Fresh Start**<br>✅ 3 Live Languages: English (LTR), اردو (RTL), العربية (RTL) covering all tabs, modals & placeholders<br>✅ 3 Themes: Daylight (Light-First Default), Fajr Pre-Dawn Dark, Emerald Classic<br>✅ Dynamic theme icon switching & `<meta name="theme-color">` sync<br>✅ Escape key, Android Back & backdrop-click modal dismissal<br>✅ **Settings Sample Data & Fresh Start Center** (`Load Sample Data` & confirmation-guarded `Clean Sample & Start Fresh` with `freshStart` persistence)<br>✅ 1-click Load 14-Day Demo Data<br>✅ Full JSON Export & validated Import backup/restore<br>✅ Confirmation-guarded Reset All Data | 🎨 High-contrast daylight default + eye-friendly 4:30 AM dark mode<br>🔄 Instant RTL/LTR layout mirroring<br>🧹 Seamless switch between exploring demo data and starting fresh with personal records<br>📦 Portable JSON backups across phones | 🔐 Zero `alert()`/`confirm()`/`prompt()` calls (100% custom modals & toasts)<br>🛡️ XSS-safe HTML escaping across all user-entered names, Adhkar, reminders & notes |
 
+| **📖 Post-Fajr Quran Reader & Live Quran Radio**<br>✅ Quick-pick Surahs (Al-Fatihah, Ya-Sin, Al-Kahf, Ar-Rahman, Al-Waqiah, Al-Mulk, Al-Fajr, Al-Ikhlas) + **Ayah of the Day**<br>✅ Arabic Uthmani + English (Asad) / Urdu (Jalandhry) translations<br>✅ Audio recitation player (Alafasy, Al-Husary, Al-Minshawi) via Al Quran Cloud CDN<br>✅ 1-tap `+2 Pages to Today's Fajr` sync<br>✅ 24/7 **Live Post-Fajr Quran Radio** stream switcher | 📖 Seamless post-Fajr recitation & listening inside the Ibadah tab<br>📻 Calm live Quran radio streams when online<br>⚡ Auto-caches every loaded Surah for offline re-reading | 💾 Cached in IndexedDB v3 (`onlineCache`)<br>🌐 Graceful offline fallback & master Online API toggle in Settings |
+| **📡 Islamic Podcasts, RSS Reader, Asma ul-Husna & Qada**<br>✅ Curated Islamic RSS feeds (Yaqeen Podcast, Mufti Menk, Omar Suleiman) + **+ Custom RSS** URL manager<br>✅ Built-in HTML5 podcast audio player<br>✅ **Asma ul-Husna (99 Names of Allah)** daily reflection & full browsable grid<br>✅ **Qada (Missed Prayer) Catch-Up Tracker** for all 5 prayers + Quick Add Months calculator | 🎙️ Listen to dawn lectures & read Islamic articles without leaving the app<br>✨ Daily 99 Names reflection (AlAdhan API + offline fallback)<br>📋 100% offline Qada catch-up accountability | 💾 RSS & Asma cached in `onlineCache`; Qada persisted in `qadaLogs`<br>🔒 Zero backend server required |
+| **🌙 Ramadan/Sunnah Fasting, Kids Quiz, Weather, OSM & Sync**<br>✅ **Ramadan & Sunnah Fasting Companion** (Suhoor/Iftar times, live countdown, Monday/Thursday & White Days hints, Fasting/Suhoor/Taraweeh toggles)<br>✅ **Dawn Walk Weather Advisory** (Open-Meteo Fajr-hour temp & rain tip)<br>✅ **Fresh Online Hadith** fetcher (fawazahmed0 Hadith API in EN/UR/AR)<br>✅ **Kids Post-Fajr Mini Quiz** (3 daily questions, awards `+1 ⭐` bonus star)<br>✅ **Hijri Calendar & Upcoming Islamic Dates** (AlAdhan Calendar API + offline Hijri)<br>✅ **Nearby Masajid Discovery** via OpenStreetMap Overpass API (`+ Import`)<br>✅ **Zero-Server `RIJAL-SYNC:` Share Code** for Masjid timings & Dawn Meetup | 🌤️ Practical dawn walking weather right on Hero & Meetup cards<br>🧠 Fun daily Islamic quiz motivates children after Fajr<br>🔗 Share exact local Masjid schedules over WhatsApp with zero server | 💾 Persisted in `fastingLogs`, `onlineCache`, `mosques` & `circle` (IndexedDB v3, 12 stores)<br>📦 Included in v3 JSON Export/Import backup |
+
 ---
 
 ### 🏆 System Highlights
@@ -33,11 +37,11 @@
 
 ### 👨‍💻 Created By
 
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 **Yasin Ullah** – Bannu Software Solutions  
 📱 WhatsApp: 0336-1593533
 
 *Building meaningful, offline-first Islamic and community software solutions for Pakistan and beyond*
 
-&lt;/div&gt;
+</div>

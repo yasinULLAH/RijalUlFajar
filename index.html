@@ -434,6 +434,9 @@
                 <span id="heroLastThirdBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/12 text-emerald-100 text-[10px] font-semibold">
                   🌙 Tahajjud --:--
                 </span>
+                <span id="heroWeatherBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/14 text-emerald-50 text-[10px] font-semibold">
+                  🌤️ Dawn --°C
+                </span>
               </div>
 
               <div class="flex gap-1.5 overflow-x-auto snap-x no-scrollbar sm:grid sm:grid-cols-7 pt-0.5">
@@ -569,6 +572,40 @@
             </div>
           </div>
 
+          <div class="surface-card p-3.5 sm:p-5 space-y-3" id="fastingCardSection">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                  <span>🌙</span>
+                  <span data-i18n="fastingTitle">Ramadan & Sunnah Fasting</span>
+                </h2>
+                <p class="text-[11px] mt-0.5" style="color: var(--text-muted);" id="fastingDayHint">Track Suhoor, Iftar, Monday/Thursday & White Days fasting</p>
+              </div>
+              <span id="fastingTotalBadge" class="emerald-badge px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0">0 Fasts</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
+              <div class="surface-soft p-2.5">
+                <div class="text-[10px] uppercase font-bold" style="color: var(--text-muted);" data-i18n="suhoorEndsLbl">Suhoor Ends (Fajr)</div>
+                <div class="text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--brand-primary);" id="fastingSuhoorTime">--:--</div>
+              </div>
+              <div class="surface-soft p-2.5">
+                <div class="text-[10px] uppercase font-bold" style="color: var(--text-muted);" data-i18n="iftarTimeLbl">Iftar (Maghrib)</div>
+                <div class="text-sm font-extrabold tabular-nums mt-0.5" style="color: var(--brand-gold);" id="fastingIftarTime">--:--</div>
+              </div>
+              <div class="surface-soft p-2.5 col-span-2 sm:col-span-1">
+                <div class="text-[10px] uppercase font-bold" style="color: var(--text-muted);" data-i18n="fastingStatusLbl">Today's Window</div>
+                <div class="text-xs font-extrabold tabular-nums mt-1" id="fastingCountdownText">--</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="toggleFastTodayBtn" class="surface-soft py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]" data-i18n="fastingTodayBtn">🌙 Fasting</button>
+              <button type="button" id="toggleSuhoorBtn" class="surface-soft py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]" data-i18n="suhoorDoneBtn">🥣 Suhoor</button>
+              <button type="button" id="toggleTaraweehBtn" class="surface-soft py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]" data-i18n="taraweehDoneBtn">🕌 Taraweeh</button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button type="button" id="qaWakeSquad" class="surface-card p-3.5 text-start tap-btn">
               <div class="w-9 h-9 rounded-xl emerald-badge flex items-center justify-center mb-2">
@@ -655,6 +692,10 @@
                   <i data-lucide="plus-circle" class="w-3 h-3"></i>
                   <span data-i18n="manageRemindersBtn">Add / Edit Reminders</span>
                 </button>
+                <button type="button" id="fetchOnlineHadithBtn" class="text-[11px] font-bold flex items-center gap-1 tap-btn" style="color: var(--text-secondary);">
+                  <i data-lucide="globe" class="w-3 h-3"></i>
+                  <span data-i18n="onlineHadithBtn">Fresh Hadith (Online)</span>
+                </button>
               </div>
             </div>
           </div>
@@ -703,6 +744,10 @@
               <span class="text-[11px]" style="color: var(--text-muted);" data-i18n="meetupNote">Saved locally & auto-included in your WhatsApp wake-up broadcast.</span>
               <button type="button" id="saveMeetupBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn shrink-0" data-i18n="savePlan">Save Plan</button>
             </div>
+            <div id="meetupWeatherAdvisory" class="hidden surface-soft px-3 py-2 text-[11px] flex items-center justify-between gap-2">
+              <span id="meetupWeatherText">Checking dawn weather...</span>
+              <button type="button" id="refreshWeatherBtn" class="font-bold underline shrink-0" style="color: var(--brand-primary);">Refresh</button>
+            </div>
           </div>
 
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="circleFilterBar">
@@ -737,6 +782,10 @@
                 <span data-i18n="sendWhatsapp">Share on WhatsApp</span>
               </button>
             </div>
+            <button type="button" id="openSyncModalBtn" class="w-full emerald-badge py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+              <span data-i18n="syncMasjidSquadBtn">Share / Import Masjid & Meetup Code (Zero-Server)</span>
+            </button>
           </div>
         </section>
 
@@ -768,6 +817,20 @@
             </div>
             <div id="kidsRewardsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             <div id="kidsRedemptionHistory" class="text-[11px] space-y-1 pt-1"></div>
+          </div>
+
+          <div class="surface-card p-4 sm:p-5 space-y-3" id="kidsQuizCard">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                  <span>🧠</span>
+                  <span data-i18n="kidsQuizTitle">Kids Post-Fajr Mini Quiz</span>
+                </h3>
+                <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="kidsQuizSub">Answer 3 quick Islamic questions to earn +1 bonus Fajr Star!</p>
+              </div>
+              <span id="kidsQuizScoreBadge" class="gold-badge px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0">0 / 3</span>
+            </div>
+            <div id="kidsQuizBody" class="space-y-2.5"></div>
           </div>
 
           <div class="surface-card p-4 sm:p-5 space-y-3">
@@ -822,11 +885,13 @@
         </section>
 
         <section id="view-ibadah" class="tab-view space-y-4">
-          <div class="surface-card p-1.5 grid grid-cols-4 gap-1" id="ibadahSubNav">
+          <div class="surface-card p-1.5 grid grid-cols-3 sm:grid-cols-6 gap-1" id="ibadahSubNav">
             <button type="button" data-isub="adhkar" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold nav-pill-active tap-btn" data-i18n="subAdhkar">📿 Adhkar</button>
             <button type="button" data-isub="tasbih" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subTasbih">🧿 Tasbih</button>
             <button type="button" data-isub="sleep" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subSleep">😴 Sleep</button>
             <button type="button" data-isub="alarm" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subAlarm">⏰ Alarm</button>
+            <button type="button" data-isub="quran" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subQuran">📖 Quran</button>
+            <button type="button" data-isub="knowledge" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subKnowledge">📡 Feeds & Qada</button>
           </div>
 
           <div id="isub-adhkar" class="space-y-3">
@@ -1059,6 +1124,181 @@
               </div>
             </div>
           </div>
+
+          <div id="isub-quran" class="hidden space-y-4">
+            <div class="surface-card p-4 sm:p-5 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                    <span>📖</span>
+                    <span data-i18n="quranReaderTitle">Post-Fajr Quran Reader & Audio</span>
+                  </h3>
+                  <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="quranReaderSub">Powered by Al Quran Cloud — cached in IndexedDB for offline reading</p>
+                </div>
+                <span id="quranCacheBadge" class="emerald-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold">Ready</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="quranSurahSelect" class="input-field text-xs font-bold">
+                  <option value="ayah-of-day">✨ Ayah of the Day</option>
+                  <option value="1">1. Al-Fatihah (الفاتحة)</option>
+                  <option value="36">36. Ya-Sin (يس)</option>
+                  <option value="18">18. Al-Kahf — Friday (الكهف)</option>
+                  <option value="55">55. Ar-Rahman (الرحمن)</option>
+                  <option value="56">56. Al-Waqiah (الواقعة)</option>
+                  <option value="67">67. Al-Mulk (الملك)</option>
+                  <option value="78">78. An-Naba (النبأ)</option>
+                  <option value="87">87. Al-A'la (الأعلى)</option>
+                  <option value="89">89. Al-Fajr (الفجر)</option>
+                  <option value="93">93. Ad-Duhaa (الضحى)</option>
+                  <option value="112">112. Al-Ikhlas (الإخلاص)</option>
+                </select>
+                <select id="quranTransSelect" class="input-field text-xs font-semibold">
+                  <option value="en.asad">English (Muhammad Asad)</option>
+                  <option value="ur.jalandhry">اردو (Fateh Muhammad Jalandhry)</option>
+                  <option value="none">Arabic Only (عربي فقط)</option>
+                </select>
+                <select id="quranReciterSelect" class="input-field text-xs font-semibold">
+                  <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+                  <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+                  <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
+                </select>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="loadSurahBtn" class="primary-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 tap-btn">
+                  <i data-lucide="book-open" class="w-4 h-4"></i>
+                  <span data-i18n="loadSurahBtn">Load Surah / Ayah</span>
+                </button>
+                <button type="button" id="addQuranReadToTodayBtn" class="emerald-badge px-3.5 py-2.5 rounded-xl text-xs font-bold tap-btn">
+                  +2 Pages to Today's Fajr
+                </button>
+              </div>
+
+              <div id="quranAudioBar" class="hidden surface-soft p-3 space-y-1.5">
+                <div class="text-[11px] font-bold flex items-center justify-between">
+                  <span id="quranAudioLabel">Recitation Audio</span>
+                  <span class="text-[10px]" style="color: var(--text-muted);">Al Quran Cloud CDN</span>
+                </div>
+                <audio id="quranAudioPlayer" controls preload="none" class="w-full h-9"></audio>
+              </div>
+
+              <div id="quranVersesContainer" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+                <div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">
+                  Select a Surah or "Ayah of the Day" and tap Load. Loaded Surahs are saved offline in IndexedDB.
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                    <span>📻</span>
+                    <span data-i18n="quranRadioTitle">Live Post-Fajr Quran Radio</span>
+                  </h3>
+                  <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="quranRadioSub">Stream 24/7 peaceful Quran recitations when online</p>
+                </div>
+                <span id="radioStatusBadge" class="gold-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold">Stopped</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="radioStationSelect" class="input-field text-xs font-bold sm:col-span-2">
+                  <option value="https://backup.qurango.net/radio/mishary_alafasi">Mishary Alafasy — Continuous Quran</option>
+                  <option value="https://backup.qurango.net/radio/mahmoud_khalil_alhussary">Mahmoud Al-Husary — Murattal</option>
+                  <option value="https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad">Abdul Basit — Mujawwad</option>
+                  <option value="https://backup.qurango.net/radio/tarateel">Calm Dawn Recitations (Tarateel)</option>
+                </select>
+                <button type="button" id="toggleRadioPlayBtn" class="primary-btn py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-btn">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span id="radioPlayLabel">Play Radio</span>
+                </button>
+              </div>
+              <audio id="quranRadioAudio" preload="none" class="hidden"></audio>
+            </div>
+          </div>
+
+          <div id="isub-knowledge" class="hidden space-y-4">
+            <div class="surface-card p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                    <span>📡</span>
+                    <span data-i18n="rssFeedTitle">Islamic Podcasts & RSS Reader</span>
+                  </h3>
+                  <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="rssFeedSub">Fresh dawn lectures, Yaqeen articles & your custom RSS feeds (cached offline)</p>
+                </div>
+                <button type="button" id="refreshRssFeedBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn" data-i18n="refreshFeedBtn">Refresh Feed</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="rssSourceSelect" class="input-field text-xs font-bold sm:col-span-2"></select>
+                <button type="button" id="toggleAddRssBtn" class="surface-soft py-2.5 px-3 rounded-xl text-xs font-bold tap-btn" data-i18n="addCustomRssBtn">+ Custom RSS</button>
+              </div>
+
+              <form id="addRssForm" class="hidden surface-soft p-3 space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input type="text" id="customRssTitleInput" required class="input-field text-xs" placeholder="Feed Name (e.g., Local Masjid Blog)" />
+                  <input type="url" id="customRssUrlInput" required class="input-field text-xs sm:col-span-2" placeholder="https://example.com/feed.xml" />
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="submit" class="primary-btn px-3.5 py-2 rounded-xl text-xs font-bold tap-btn">Save RSS Feed</button>
+                </div>
+              </form>
+
+              <div id="rssAudioBar" class="hidden surface-soft p-3 space-y-1.5">
+                <div class="text-[11px] font-bold truncate" id="rssAudioTitle">Podcast Episode</div>
+                <audio id="rssAudioPlayer" controls preload="none" class="w-full h-9"></audio>
+              </div>
+
+              <div id="rssItemsContainer" class="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+                <div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">
+                  Tap "Refresh Feed" while online to load latest Islamic podcasts & articles.
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card p-4 sm:p-5 space-y-3" id="asmaCardSection">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                    <span>✨</span>
+                    <span data-i18n="asmaTitle">Asma ul-Husna (99 Names of Allah)</span>
+                  </h3>
+                  <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="asmaSub">Daily name reflection — synced via AlAdhan API with offline backup</p>
+                </div>
+                <button type="button" id="nextAsmaBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn">Next Name</button>
+              </div>
+              <div class="surface-soft p-4 text-center space-y-1" id="asmaHighlightBox">
+                <div class="font-arabic text-3xl font-bold" style="color: var(--brand-primary);" id="asmaArabic">الرَّحْمَنُ</div>
+                <div class="text-sm font-extrabold" id="asmaTranslit">Ar-Rahman (#1)</div>
+                <div class="text-xs" style="color: var(--text-secondary);" id="asmaMeaning">The Beneficent, The Most Merciful</div>
+              </div>
+              <button type="button" id="toggleAllAsmaBtn" class="w-full surface-soft py-2 rounded-xl text-xs font-bold tap-btn">Browse All Names</button>
+              <div id="asmaGridContainer" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-64 overflow-y-auto"></div>
+            </div>
+
+            <div class="surface-card p-4 sm:p-5 space-y-3" id="qadaCardSection">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                    <span>📋</span>
+                    <span data-i18n="qadaTitle">Qada (Missed Prayer) Catch-Up Tracker</span>
+                  </h3>
+                  <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="qadaSub">Track and steadily make up past missed prayers (100% offline)</p>
+                </div>
+                <span id="qadaCompletedBadge" class="emerald-badge px-2.5 py-1 rounded-full text-[11px] font-bold">0 Made Up</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2" id="qadaPrayersGrid"></div>
+              <div class="surface-soft p-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="font-bold">Quick Add Months:</span>
+                  <input type="number" id="qadaCalcMonths" min="1" max="600" value="1" class="input-field w-20 py-1.5 text-xs text-center" />
+                  <button type="button" id="qadaAddMonthsBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn">+ Add to All 5</button>
+                </div>
+                <span class="text-[11px] font-bold" style="color: var(--text-muted);" id="qadaRemainingSummary">Total Remaining: 0</span>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="view-insights" class="tab-view space-y-4">
@@ -1117,6 +1357,20 @@
             <div id="journalHistoryList" class="space-y-2"></div>
           </div>
 
+          <div class="surface-card p-4 sm:p-5 space-y-3" id="islamicEventsCard">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                  <span>🗓️</span>
+                  <span data-i18n="islamicCalendarTitle">Hijri Calendar & Upcoming Islamic Dates</span>
+                </h3>
+                <p class="text-[11px]" style="color: var(--text-muted);" id="islamicMonthSub">Ramadan, White Days (13th–15th), Arafah & Ashura reminders</p>
+              </div>
+              <button type="button" id="refreshHijriEventsBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn">Sync Hijri</button>
+            </div>
+            <div id="islamicEventsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+
           <div class="surface-card p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4" id="qiblaCardSection">
             <div class="space-y-1.5 text-center sm:text-start">
               <h3 class="font-extrabold text-sm sm:text-base flex items-center justify-center sm:justify-start gap-2">
@@ -1156,8 +1410,15 @@
                 </h3>
                 <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="masjidHubSub">Track Fajr Jama'at times, kids circles & post-Fajr Quran halaqat</p>
               </div>
-              <button type="button" id="openAddMosqueBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn" data-i18n="addMasjidBtn">+ Add Masjid</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="findNearbyMasajidBtn" class="surface-soft px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 tap-btn" title="Discover nearby mosques via OpenStreetMap">
+                  <i data-lucide="radar" class="w-3.5 h-3.5" style="color: var(--brand-primary);"></i>
+                  <span data-i18n="findNearbyBtn">Nearby (OSM)</span>
+                </button>
+                <button type="button" id="openAddMosqueBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn" data-i18n="addMasjidBtn">+ Add Masjid</button>
+              </div>
             </div>
+            <div id="nearbyMasajidResults" class="hidden surface-soft p-3 space-y-2 text-xs"></div>
             <div id="mosquesListContainer" class="space-y-2.5"></div>
           </div>
 
@@ -1674,6 +1935,10 @@
             </select>
           </div>
         </div>
+        <label class="surface-soft px-3 py-2.5 flex items-center justify-between gap-2 text-xs font-semibold cursor-pointer">
+          <span data-i18n="onlineApisLbl">Enable Online Islamic APIs, Weather & RSS (Cached Offline)</span>
+          <input type="checkbox" id="setOnlineEnabled" checked class="w-4 h-4 accent-emerald-700" />
+        </label>
         <button type="submit" class="w-full primary-btn py-3 rounded-2xl text-sm font-extrabold tap-btn" data-i18n="savePrefsBtn">Save Preferences</button>
       </form>
       <div class="surface-soft p-3.5 rounded-2xl space-y-2.5 border" style="border-color: var(--border-subtle);">
@@ -1731,6 +1996,31 @@
       <button type="button" id="snoozeAlarmBtn" class="w-full surface-soft py-2.5 rounded-xl text-xs font-bold tap-btn" data-i18n="snooze5Btn">
         Snooze 5 Minutes
       </button>
+    </div>
+  </div>
+
+  <div id="syncModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="syncModal">
+    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <span>🔗</span>
+          <span data-i18n="syncModalTitle">Share / Import Masjid & Meetup</span>
+        </h3>
+        <button type="button" data-close-modal="syncModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
+      </div>
+      <div class="space-y-2">
+        <div class="text-xs font-bold" style="color: var(--text-secondary);">1. Share Your Primary Masjid & Dawn Meetup Code</div>
+        <textarea id="syncExportCode" rows="3" readonly class="input-field text-[11px] font-mono"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="copySyncCodeBtn" class="surface-soft py-2.5 rounded-xl text-xs font-bold tap-btn">Copy Share Code</button>
+          <button type="button" id="whatsappSyncCodeBtn" class="primary-btn py-2.5 rounded-xl text-xs font-bold tap-btn">Send via WhatsApp</button>
+        </div>
+      </div>
+      <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+        <div class="text-xs font-bold" style="color: var(--text-secondary);">2. Import a Friend's Masjid / Meetup Code</div>
+        <textarea id="syncImportCode" rows="3" class="input-field text-[11px] font-mono" placeholder="Paste RIJAL-SYNC:... code here"></textarea>
+        <button type="button" id="applySyncCodeBtn" class="w-full emerald-badge py-2.5 rounded-xl text-xs font-extrabold tap-btn">Import Masjid & Meetup Plan</button>
+      </div>
     </div>
   </div>
 
@@ -2004,8 +2294,8 @@
       }
 
       const DB_NAME = 'RijalAlFajrDB';
-      const DB_VERSION = 2;
-      const STORES = ['profile', 'checkins', 'circle', 'kidsRewards', 'sleepLogs', 'mosques', 'adhkarProgress', 'tasbihLogs', 'halqaSessions'];
+      const DB_VERSION = 3;
+      const STORES = ['profile', 'checkins', 'circle', 'kidsRewards', 'sleepLogs', 'mosques', 'adhkarProgress', 'tasbihLogs', 'halqaSessions', 'onlineCache', 'fastingLogs', 'qadaLogs'];
 
       const dbLayer = {
         db: null,
@@ -2042,6 +2332,9 @@
                 if (!db.objectStoreNames.contains('adhkarProgress')) db.createObjectStore('adhkarProgress', { keyPath: 'date' });
                 if (!db.objectStoreNames.contains('tasbihLogs')) db.createObjectStore('tasbihLogs', { keyPath: 'date' });
                 if (!db.objectStoreNames.contains('halqaSessions')) db.createObjectStore('halqaSessions', { keyPath: 'id', autoIncrement: true });
+                if (!db.objectStoreNames.contains('onlineCache')) db.createObjectStore('onlineCache', { keyPath: 'key' });
+                if (!db.objectStoreNames.contains('fastingLogs')) db.createObjectStore('fastingLogs', { keyPath: 'date' });
+                if (!db.objectStoreNames.contains('qadaLogs')) db.createObjectStore('qadaLogs', { keyPath: 'id' });
               };
               req.onsuccess = (e) => { this.db = e.target.result; resolve(); };
               req.onerror = () => { this.useFallback = true; this.loadFallback(); resolve(); };
@@ -2088,8 +2381,9 @@
 
         async put(storeName, item) {
           if (this.useFallback) {
-            const kp = storeName === 'profile' ? 'id'
-              : (['checkins', 'sleepLogs', 'adhkarProgress', 'tasbihLogs'].includes(storeName) ? 'date' : 'id');
+            const kp = storeName === 'onlineCache' ? 'key'
+              : (['profile', 'qadaLogs'].includes(storeName) ? 'id'
+              : (['checkins', 'sleepLogs', 'adhkarProgress', 'tasbihLogs', 'fastingLogs'].includes(storeName) ? 'date' : 'id'));
             if (!item[kp]) {
               this.autoId[storeName] = (this.autoId[storeName] || 100) + 1;
               item[kp] = this.autoId[storeName];
@@ -2364,7 +2658,37 @@
           adhkarMeaningLbl: 'Translation / Note',
           saveDhikrBtn: 'Save Dhikr',
           remindersModalTitle: 'Custom Fajr Reminders & Duas',
-          saveReminderBtn: 'Add Reminder'
+          saveReminderBtn: 'Add Reminder',
+          fastingTitle: 'Ramadan & Sunnah Fasting',
+          suhoorEndsLbl: 'Suhoor Ends (Fajr)',
+          iftarTimeLbl: 'Iftar (Maghrib)',
+          fastingStatusLbl: "Today's Window",
+          fastingTodayBtn: '🌙 Fasting',
+          suhoorDoneBtn: '🥣 Suhoor',
+          taraweehDoneBtn: '🕌 Taraweeh',
+          onlineHadithBtn: 'Fresh Hadith (Online)',
+          syncMasjidSquadBtn: 'Share / Import Masjid & Meetup Code (Zero-Server)',
+          kidsQuizTitle: 'Kids Post-Fajr Mini Quiz',
+          kidsQuizSub: 'Answer 3 quick Islamic questions to earn +1 bonus Fajr Star!',
+          subQuran: '📖 Quran',
+          subKnowledge: '📡 Feeds & Qada',
+          quranReaderTitle: 'Post-Fajr Quran Reader & Audio',
+          quranReaderSub: 'Powered by Al Quran Cloud — cached in IndexedDB for offline reading',
+          loadSurahBtn: 'Load Surah / Ayah',
+          quranRadioTitle: 'Live Post-Fajr Quran Radio',
+          quranRadioSub: 'Stream 24/7 peaceful Quran recitations when online',
+          rssFeedTitle: 'Islamic Podcasts & RSS Reader',
+          rssFeedSub: 'Fresh dawn lectures, Yaqeen articles & your custom RSS feeds (cached offline)',
+          refreshFeedBtn: 'Refresh Feed',
+          addCustomRssBtn: '+ Custom RSS',
+          asmaTitle: 'Asma ul-Husna (99 Names of Allah)',
+          asmaSub: 'Daily name reflection — synced via AlAdhan API with offline backup',
+          qadaTitle: 'Qada (Missed Prayer) Catch-Up Tracker',
+          qadaSub: 'Track and steadily make up past missed prayers (100% offline)',
+          islamicCalendarTitle: 'Hijri Calendar & Upcoming Islamic Dates',
+          findNearbyBtn: 'Nearby (OSM)',
+          onlineApisLbl: 'Enable Online Islamic APIs, Weather & RSS (Cached Offline)',
+          syncModalTitle: 'Share / Import Masjid & Meetup'
         },
         ur: {
           appTitle: 'رجال الفجر',
@@ -2478,7 +2802,37 @@
           adhkarMeaningLbl: 'ترجمہ / نوٹ',
           saveDhikrBtn: 'ذکر محفوظ کریں',
           remindersModalTitle: 'ذاتی فجر تذکیر اور دعائیں',
-          saveReminderBtn: 'تذکیر محفوظ کریں'
+          saveReminderBtn: 'تذکیر محفوظ کریں',
+          fastingTitle: 'رمضان اور مسنون روزے',
+          suhoorEndsLbl: 'اختتامِ سحری (فجر)',
+          iftarTimeLbl: 'وقتِ افطار (مغرب)',
+          fastingStatusLbl: 'آج کا وقت',
+          fastingTodayBtn: '🌙 روزہ رکھا',
+          suhoorDoneBtn: '🥣 سحری کی',
+          taraweehDoneBtn: '🕌 تراویح / قیام',
+          onlineHadithBtn: 'تازہ حدیث (آن لائن)',
+          syncMasjidSquadBtn: 'مسجد اور پلان کوڈ شیئر / امپورٹ کریں',
+          kidsQuizTitle: 'بچوں کا فجر اسلامی کوئز',
+          kidsQuizSub: '3 آسان اسلامی سوالات کے جواب دیں اور +1 اضافی ستارہ جیتیں!',
+          subQuran: '📖 قرآن',
+          subKnowledge: '📡 فیڈز و قضا',
+          quranReaderTitle: 'فجر کے بعد قرآن ریڈر اور آڈیو',
+          quranReaderSub: 'القرآن کلاؤڈ سے سورتیں پڑھیں اور آف لائن محفوظ کریں',
+          loadSurahBtn: 'سورت / آیت لوڈ کریں',
+          quranRadioTitle: 'لائیو قرآن ریڈیو',
+          quranRadioSub: 'آن لائن ہونے پر 24 گھنٹے پرسکون تلاوت سنیں',
+          rssFeedTitle: 'اسلامی پوڈکاسٹ اور RSS فیڈز',
+          rssFeedSub: 'تازہ اسلامی بیانات، مضامین اور اپنی پسندیدہ RSS فیڈز',
+          refreshFeedBtn: 'فیڈ تازہ کریں',
+          addCustomRssBtn: '+ نئی RSS فیڈ',
+          asmaTitle: 'اسمائے حسنیٰ (اللہ کے 99 نام)',
+          asmaSub: 'روزانہ ایک بابرکت نام اور معنی (آف لائن بیک اپ کے ساتھ)',
+          qadaTitle: 'قضا نمازوں کا ٹریکر',
+          qadaSub: 'گزشتہ قضا نمازوں کا حساب رکھیں اور آہستہ آہستہ ادا کریں',
+          islamicCalendarTitle: 'ہجری کیلنڈر اور اہم اسلامی تاریخیں',
+          findNearbyBtn: 'قریبی مساجد (OSM)',
+          onlineApisLbl: 'آن لائن اسلامی APIs، موسم اور RSS فعال رکھیں',
+          syncModalTitle: 'مسجد اور پلان شیئر / امپورٹ کریں'
         },
         ar: {
           appTitle: 'رجال الفجر',
@@ -2592,7 +2946,37 @@
           adhkarMeaningLbl: 'الشرح / الفضل',
           saveDhikrBtn: 'حفظ الذكر',
           remindersModalTitle: 'أذكار وتذكيرات الفجر المخصصة',
-          saveReminderBtn: 'حفظ التذكير'
+          saveReminderBtn: 'حفظ التذكير',
+          fastingTitle: 'رمضان وصيام النوافل',
+          suhoorEndsLbl: 'نهاية السحور (الفجر)',
+          iftarTimeLbl: 'الإفطار (المغرب)',
+          fastingStatusLbl: 'حالة اليوم',
+          fastingTodayBtn: '🌙 صائم اليوم',
+          suhoorDoneBtn: '🥣 السحور',
+          taraweehDoneBtn: '🕌 التراويح / القيام',
+          onlineHadithBtn: 'حديث جديد (أونلاين)',
+          syncMasjidSquadBtn: 'مشاركة / استيراد كود المسجد والتجمع',
+          kidsQuizTitle: 'مسابقة أبطال الفجر السريعة',
+          kidsQuizSub: 'أجب عن ٣ أسئلة إسلامية لربح نجمة فجر إضافية!',
+          subQuran: '📖 القرآن',
+          subKnowledge: '📡 المعرفة والقضاء',
+          quranReaderTitle: 'قارئ وصوتيات القرآن بعد الفجر',
+          quranReaderSub: 'عبر Al Quran Cloud — يُحفظ محلياً للقراءة دون إنترنت',
+          loadSurahBtn: 'تحميل السورة / الآية',
+          quranRadioTitle: 'إذاعة القرآن المباشرة',
+          quranRadioSub: 'استمع لتلاوات هادئة على مدار الساعة عند الاتصال',
+          rssFeedTitle: 'البودكاست الإسلامي وخلاصات RSS',
+          rssFeedSub: 'محاضرات الفجر ومقالات يقين وخلاصاتك المخصصة',
+          refreshFeedBtn: 'تحديث الخلاصة',
+          addCustomRssBtn: '+ إضافة RSS',
+          asmaTitle: 'أسماء الله الحسنى',
+          asmaSub: 'تأمل يومي في أسماء الله الحسنى مع نسخة محلية',
+          qadaTitle: 'متابعة صلوات القضاء الفائتة',
+          qadaSub: 'أحصِ وتابع قضاء الصلوات الفائتة بدون إنترنت',
+          islamicCalendarTitle: 'التقويم الهجري والمناسبات الإسلامية',
+          findNearbyBtn: 'مساجد قريبة (OSM)',
+          onlineApisLbl: 'تفعيل الواجهات الإسلامية والطقس وخلاصات RSS عند الاتصال',
+          syncModalTitle: 'مشاركة / استيراد المسجد والتجمع'
         }
       };
 
@@ -2803,9 +3187,22 @@
           prayerOffsets: {},
           customAdhkar: [],
           customHadiths: [],
-          freshStart: false
+          freshStart: false,
+          onlineEnabled: true,
+          quranReciter: 'ar.alafasy',
+          quranTransLang: 'en.asad',
+          rssFeeds: [
+            { id: 'yaqeen_pod', title: 'Yaqeen Podcast (Audio)', url: 'https://feeds.buzzsprout.com/1014445.rss' },
+            { id: 'mufti_menk', title: 'Mufti Menk — Muslim Central', url: 'https://feeds.muslimcentral.com/mufti-menk' },
+            { id: 'omar_suleiman', title: 'Omar Suleiman — Muslim Central', url: 'https://feeds.muslimcentral.com/omar-suleiman' }
+          ]
         },
         checkins: {},
+        fastingLogs: {},
+        qada: { id: 'main', fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, completedTotal: 0 },
+        asmaList: [],
+        asmaIdx: 0,
+        quizState: { qIndex: 0, score: 0, questions: [], completedDate: '' },
         circle: [],
         kidsRewards: [],
         sleepLogs: [],
@@ -3006,6 +3403,15 @@
           }
         } else {
           state.adhkarCounts = { morning: {}, evening: {} };
+        }
+
+        const fastingArr = await dbLayer.getAll('fastingLogs');
+        state.fastingLogs = {};
+        fastingArr.forEach(f => { state.fastingLogs[f.date] = f; });
+
+        const qadaRec = await dbLayer.get('qadaLogs', 'main');
+        if (qadaRec) {
+          state.qada = { id: 'main', fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, completedTotal: 0, ...qadaRec };
         }
 
         const tasbihRec = await dbLayer.get('tasbihLogs', today);
@@ -4130,6 +4536,12 @@
         renderTasbih();
         renderAlarmUI();
         renderInsightsAndMosques();
+        renderFastingCard();
+        renderQadaTracker();
+        renderKidsQuiz();
+        renderRssSourceSelect();
+        renderAsmaCard();
+        renderIslamicEventsCard();
       }
 
       /* =====================================================================
@@ -4153,7 +4565,7 @@
 
       function switchIbadahSub(sub) {
         state.activeIbadahSub = sub;
-        ['adhkar', 'tasbih', 'sleep', 'alarm'].forEach(k => {
+        ['adhkar', 'tasbih', 'sleep', 'alarm', 'quran', 'knowledge'].forEach(k => {
           document.getElementById(`isub-${k}`)?.classList.toggle('hidden', k !== sub);
         });
         document.querySelectorAll('.isub-btn').forEach(btn => {
@@ -4321,7 +4733,7 @@
       }
 
       window.__rijalHandleBack = function () {
-        const modalIds = ['dayLogModal', 'prayerTimingsModal', 'adhkarModal', 'remindersModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'];
+        const modalIds = ['syncModal', 'dayLogModal', 'prayerTimingsModal', 'adhkarModal', 'remindersModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'];
         for (const id of modalIds) {
           const el = document.getElementById(id);
           if (el && !el.classList.contains('hidden')) {
@@ -4358,7 +4770,7 @@
         });
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            ['dayLogModal', 'prayerTimingsModal', 'adhkarModal', 'remindersModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'].forEach(closeModal);
+            ['syncModal', 'dayLogModal', 'prayerTimingsModal', 'adhkarModal', 'remindersModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'].forEach(closeModal);
           }
         });
 
@@ -4405,6 +4817,8 @@
           document.getElementById('setUseMasjidIqamah').checked = !!state.profile.useMasjidIqamah;
           document.getElementById('setTheme').value = state.profile.theme || 'daylight';
           document.getElementById('setLang').value = state.profile.lang || 'en';
+          const onlineChk = document.getElementById('setOnlineEnabled');
+          if (onlineChk) onlineChk.checked = state.profile.onlineEnabled !== false;
           const confirmBox = document.getElementById('settingsCleanConfirmBox');
           if (confirmBox) confirmBox.classList.add('hidden');
         }
@@ -4460,6 +4874,8 @@
           state.profile.useMasjidIqamah = document.getElementById('setUseMasjidIqamah').checked;
           state.profile.theme = document.getElementById('setTheme').value;
           state.profile.lang = document.getElementById('setLang').value;
+          const onlineChk = document.getElementById('setOnlineEnabled');
+          if (onlineChk) state.profile.onlineEnabled = onlineChk.checked;
           await dbLayer.put('profile', state.profile);
           closeModal('settingsModal');
           renderAll();
@@ -5615,6 +6031,8 @@
           state.mosques = [];
           state.adhkarCounts = { morning: {}, evening: {} };
           state.halqaSessions = [];
+          state.fastingLogs = {};
+          state.qada = { id: 'main', fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, completedTotal: 0 };
           state.selectedChildId = null;
           state.tasbihSessionCount = 0;
           state.tasbihTodayCount = 0;
@@ -5677,7 +6095,7 @@
           const tasbihAll = await dbLayer.getAll('tasbihLogs');
           const payload = {
             exportedAt: new Date().toISOString(),
-            version: 2,
+            version: 3,
             profile: state.profile,
             checkins: Object.values(state.checkins),
             circle: state.circle,
@@ -5686,7 +6104,9 @@
             mosques: state.mosques,
             halqaSessions: state.halqaSessions,
             adhkarProgress: adhkarAll,
-            tasbihLogs: tasbihAll
+            tasbihLogs: tasbihAll,
+            fastingLogs: Object.values(state.fastingLogs),
+            qadaLogs: [state.qada]
           };
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
@@ -5725,6 +6145,8 @@
             for (const h of (Array.isArray(data.halqaSessions) ? data.halqaSessions : [])) { if (h?.surah) await dbLayer.put('halqaSessions', h); }
             for (const a of (Array.isArray(data.adhkarProgress) ? data.adhkarProgress : [])) { if (a?.date) await dbLayer.put('adhkarProgress', a); }
             for (const tlog of (Array.isArray(data.tasbihLogs) ? data.tasbihLogs : [])) { if (tlog?.date) await dbLayer.put('tasbihLogs', tlog); }
+            for (const flog of (Array.isArray(data.fastingLogs) ? data.fastingLogs : [])) { if (flog?.date) await dbLayer.put('fastingLogs', flog); }
+            for (const qlog of (Array.isArray(data.qadaLogs) ? data.qadaLogs : [])) { if (qlog?.id) await dbLayer.put('qadaLogs', qlog); }
             await loadAllFromDB();
             renderAll();
             showToast('Backup restored successfully!');
@@ -5738,14 +6160,793 @@
         document.getElementById('confirmResetAllBtn').addEventListener('click', () => cleanStartFresh());
       }
 
+
+      /* =====================================================================
+         10. ONLINE-ENHANCED (INDEXEDDB-CACHED) & NEW OFFLINE-FIRST MODULES
+         ===================================================================== */
+      const DEFAULT_ASMA = [
+        { number: 1, name: 'الرَّحْمَنُ', transliteration: 'Ar-Rahman', meaning: 'The Beneficent, Most Merciful' },
+        { number: 2, name: 'الرَّحِيمُ', transliteration: 'Ar-Raheem', meaning: 'The Especially Merciful' },
+        { number: 3, name: 'الْمَلِكُ', transliteration: 'Al-Malik', meaning: 'The King and Owner of Dominion' },
+        { number: 4, name: 'الْقُدُّوسُ', transliteration: 'Al-Quddus', meaning: 'The Absolutely Pure' },
+        { number: 5, name: 'السَّلَامُ', transliteration: 'As-Salam', meaning: 'The Perfection and Giver of Peace' },
+        { number: 6, name: 'الْمُؤْمِنُ', transliteration: 'Al-Mu\'min', meaning: 'The One Who Gives Emaan and Security' },
+        { number: 7, name: 'الْمُهَيْمِنُ', transliteration: 'Al-Muhaymin', meaning: 'The Guardian, The Witness, The Overseer' },
+        { number: 8, name: 'الْعَزِيزُ', transliteration: 'Al-Aziz', meaning: 'The All Mighty' },
+        { number: 9, name: 'الْجَبَّارُ', transliteration: 'Al-Jabbar', meaning: 'The Compeller, The Restorer' },
+        { number: 10, name: 'الْمُتَكَبِّرُ', transliteration: 'Al-Mutakabbir', meaning: 'The Supreme, The Majestic' },
+        { number: 11, name: 'الْخَالِقُ', transliteration: 'Al-Khaliq', meaning: 'The Creator, The Maker' },
+        { number: 12, name: 'الْغَفَّارُ', transliteration: 'Al-Ghaffar', meaning: 'The All- and Oft-Forgiving' },
+        { number: 13, name: 'الرَّزَّاقُ', transliteration: 'Ar-Razzaq', meaning: 'The Provider' },
+        { number: 14, name: 'الْفَتَّاحُ', transliteration: 'Al-Fattah', meaning: 'The Opener, The Judge' },
+        { number: 15, name: 'الْعَلِيمُ', transliteration: 'Al-Alim', meaning: 'The All-Knowing, The Omniscient' },
+        { number: 16, name: 'النُّورُ', transliteration: 'An-Nur', meaning: 'The Light, The Illuminator' }
+      ];
+
+      const KIDS_QUIZ_BANK = [
+        { q: 'How many Sunnah rak\'ahs do we pray before Fajr Fard?', opts: ['2 Rak\'ahs', '4 Rak\'ahs', '3 Rak\'ahs'], ans: 0 },
+        { q: 'Which prayer is called "better than the world and all it contains" in its 2 Sunnah?', opts: ['Dhuhr', 'Fajr', 'Maghrib'], ans: 1 },
+        { q: 'Which Surah is known as the Protector in the grave and is great to recite before sleep?', opts: ['Surah Al-Mulk', 'Surah Al-Fil', 'Surah Al-Asr'], ans: 0 },
+        { q: 'How many daily obligatory (Fard) prayers did Allah gift us in Al-Isra wal-Mi\'raj?', opts: ['3 Prayers', '5 Prayers', '7 Prayers'], ans: 1 },
+        { q: 'Which direction do Muslims face when praying Salah?', opts: ['The Holy Kaaba in Makkah', 'East always', 'North always'], ans: 0 },
+        { q: 'What do we say when waking up from sleep?', opts: ['Alhamdulillahilladhi ahyana ba\'da ma amatana...', 'Bismillah before eating', 'Subhana Rabbiyal A\'la'], ans: 0 },
+        { q: 'Which Surah is recommended to recite every Friday (Jumu\'ah)?', opts: ['Surah Al-Kahf', 'Surah Al-Kawthar', 'Surah Al-Lahab'], ans: 0 },
+        { q: 'How many times more reward does praying in congregation (Jama\'at) have?', opts: ['5 times', '27 times', '10 times'], ans: 1 },
+        { q: 'Which Prophet built the Kaaba together with his son Prophet Ismail (AS)?', opts: ['Prophet Ibrahim (AS)', 'Prophet Musa (AS)', 'Prophet Yunus (AS)'], ans: 0 },
+        { q: 'What is the name of the first Takbir with the Imam in congregation?', opts: ['Takbir al-Ula', 'Tashahhud', 'Qunut'], ans: 0 },
+        { q: 'What is the shortest Surah in the Noble Quran?', opts: ['Surah Al-Kawthar', 'Surah Al-Baqarah', 'Surah Yasin'], ans: 0 },
+        { q: 'Which blessed month has Laylatul Qadr and daily fasting?', opts: ['Muharram', 'Ramadan', 'Shawwal'], ans: 1 }
+      ];
+
+      async function fetchJsonWithCache(cacheKey, url, ttlMs = 3600000, fetchOpts = {}) {
+        const cached = await dbLayer.get('onlineCache', cacheKey);
+        const now = Date.now();
+        if (cached && cached.data && (now - (cached.updatedAt || 0) < ttlMs)) {
+          return { data: cached.data, fromCache: true };
+        }
+        if (state.profile.onlineEnabled === false || !navigator.onLine) {
+          return cached ? { data: cached.data, fromCache: true, offline: true } : { data: null, offline: true };
+        }
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 7000);
+        try {
+          const res = await fetch(url, { ...fetchOpts, signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          await dbLayer.put('onlineCache', { key: cacheKey, data: json, updatedAt: now });
+          return { data: json, fromCache: false };
+        } catch (err) {
+          clearTimeout(timer);
+          if (cached && cached.data) return { data: cached.data, fromCache: true, stale: true };
+          return { data: null, error: true };
+        }
+      }
+
+      /* --- 10.1 Open-Meteo Dawn Weather Advisory --- */
+      function weatherCodeToMeta(code) {
+        if (code === 0) return { icon: '🌙', label: 'Clear Dawn', tip: 'Clear skies for your dawn walk!' };
+        if (code <= 3) return { icon: '⛅', label: 'Partly Cloudy', tip: 'Pleasant morning weather for Fajr walk.' };
+        if (code === 45 || code === 48) return { icon: '🌫️', label: 'Foggy', tip: 'Foggy dawn — wear reflective/light clothes.' };
+        if (code >= 51 && code <= 67) return { icon: '🌧️', label: 'Rainy', tip: 'Bring an umbrella for your dawn walk!' };
+        if (code >= 71 && code <= 77) return { icon: '❄️', label: 'Snow', tip: 'Dress warmly — snow at dawn!' };
+        if (code >= 80) return { icon: '⛈️', label: 'Showers', tip: 'Rain showers expected — take an umbrella!' };
+        return { icon: '🌤️', label: 'Mild', tip: 'Good morning weather for Fajr.' };
+      }
+
+      async function loadDawnWeather(forceRefresh = false) {
+        const lat = Number(state.profile.lat) || 32.9889;
+        const lng = Number(state.profile.lng) || 70.6056;
+        const cacheKey = `weather_${lat.toFixed(2)}_${lng.toFixed(2)}`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&hourly=temperature_2m,weather_code&forecast_days=2&timezone=auto`;
+        const res = await fetchJsonWithCache(cacheKey, url, forceRefresh ? 0 : 1800000);
+        const heroBadge = document.getElementById('heroWeatherBadge');
+        const meetupBox = document.getElementById('meetupWeatherAdvisory');
+        const meetupTxt = document.getElementById('meetupWeatherText');
+        if (!res.data || !res.data.hourly) return;
+
+        const fajrHour = state.prayerTimes ? Math.floor(state.prayerTimes.fajr.totalMin / 60) : 5;
+        const idx = Math.min((res.data.hourly.temperature_2m || []).length - 1, Math.max(0, fajrHour));
+        const temp = Math.round(res.data.hourly.temperature_2m[idx]);
+        const code = res.data.hourly.weather_code[idx];
+        const meta = weatherCodeToMeta(code);
+
+        if (heroBadge) {
+          heroBadge.textContent = `${meta.icon} Dawn ${temp}°C`;
+          heroBadge.classList.remove('hidden');
+        }
+        if (meetupBox && meetupTxt) {
+          meetupTxt.textContent = `${meta.icon} Fajr Weather: ${temp}°C (${meta.label}) — ${meta.tip}`;
+          meetupBox.classList.remove('hidden');
+        }
+      }
+
+      /* --- 10.2 Ramadan & Sunnah Fasting Companion --- */
+      function getHijriParts(dateObj = new Date()) {
+        try {
+          const fmt = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'numeric', year: 'numeric' });
+          const parts = fmt.formatToParts(dateObj);
+          return {
+            day: parseInt(parts.find(p => p.type === 'day')?.value, 10) || 1,
+            month: parseInt(parts.find(p => p.type === 'month')?.value, 10) || 1,
+            year: parseInt(parts.find(p => p.type === 'year')?.value, 10) || 1448
+          };
+        } catch (e) {
+          return { day: 1, month: 1, year: 1448 };
+        }
+      }
+
+      function renderFastingCard() {
+        const today = getTodayStr();
+        const log = state.fastingLogs[today] || { date: today, fasted: false, suhoor: false, taraweeh: false };
+        const totalFasts = Object.values(state.fastingLogs).filter(f => f.fasted).length;
+        const badge = document.getElementById('fastingTotalBadge');
+        if (badge) badge.textContent = `${totalFasts} Fasts`;
+
+        const pt = state.prayerTimes;
+        const suhoorEl = document.getElementById('fastingSuhoorTime');
+        const iftarEl = document.getElementById('fastingIftarTime');
+        const cdEl = document.getElementById('fastingCountdownText');
+        if (pt) {
+          if (suhoorEl) suhoorEl.textContent = pt.fajr.h12;
+          if (iftarEl) iftarEl.textContent = pt.maghrib.h12;
+          if (cdEl) {
+            const now = new Date();
+            const utcSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+            const tzSec = Math.round((pt.tz || 0) * 3600);
+            const nowMin = Math.floor((((utcSec + tzSec) % 86400 + 86400) % 86400) / 60);
+            if (nowMin < pt.fajr.totalMin) {
+              const d = pt.fajr.totalMin - nowMin;
+              cdEl.textContent = `Suhoor: ${Math.floor(d / 60)}h ${d % 60}m left`;
+            } else if (nowMin < pt.maghrib.totalMin) {
+              const d = pt.maghrib.totalMin - nowMin;
+              cdEl.textContent = `Iftar in ${Math.floor(d / 60)}h ${d % 60}m`;
+            } else {
+              cdEl.textContent = 'Iftar passed • Night';
+            }
+          }
+        }
+
+        const now = new Date();
+        const dow = now.getDay();
+        const hParts = getHijriParts(now);
+        const hintEl = document.getElementById('fastingDayHint');
+        if (hintEl) {
+          if (hParts.month === 9) hintEl.textContent = `🌙 Ramadan Day ${hParts.day} — May Allah accept your fast & Qiyam!`;
+          else if ([13, 14, 15].includes(hParts.day)) hintEl.textContent = `🌕 Ayyam al-Beed (White Day ${hParts.day} Hijri) — Sunnah Fast Day!`;
+          else if (dow === 1 || dow === 4) hintEl.textContent = `✨ ${dow === 1 ? 'Monday' : 'Thursday'} — Recommended Sunnah Fasting Day!`;
+          else hintEl.textContent = 'Track Suhoor, Iftar, Monday/Thursday & White Days fasting';
+        }
+
+        const styleBtn = (id, active) => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.className = `${active ? 'primary-btn' : 'surface-soft'} py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]`;
+        };
+        styleBtn('toggleFastTodayBtn', !!log.fasted);
+        styleBtn('toggleSuhoorBtn', !!log.suhoor);
+        styleBtn('toggleTaraweehBtn', !!log.taraweeh);
+      }
+
+      async function toggleFastingField(field) {
+        const today = getTodayStr();
+        const cur = state.fastingLogs[today] || { date: today, fasted: false, suhoor: false, taraweeh: false };
+        cur[field] = !cur[field];
+        state.fastingLogs[today] = cur;
+        await dbLayer.put('fastingLogs', cur);
+        if (cur[field]) playTone('tap');
+        renderFastingCard();
+      }
+
+      /* --- 10.3 Online Fresh Hadith (fawazahmed0 Hadith API) --- */
+      async function fetchOnlineHadith() {
+        const lang = state.profile.lang || 'en';
+        const edition = lang === 'ur' ? 'urd-muslim' : (lang === 'ar' ? 'ara-muslim' : 'eng-muslim');
+        const fajrIds = [1484, 1485, 1491, 1492, 1493, 1494, 1495, 1500, 1505];
+        const pick = fajrIds[Math.floor(Math.random() * fajrIds.length)];
+        const url = `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${edition}/${pick}.min.json`;
+        showToast('Fetching authentic Hadith...');
+        const res = await fetchJsonWithCache(`hadith_${edition}_${pick}`, url, 86400000 * 7);
+        const hItem = res.data && Array.isArray(res.data.hadiths) ? res.data.hadiths[0] : null;
+        if (hItem && hItem.text) {
+          const clean = `"${hItem.text.trim()}" — Sahih Muslim (#${pick})`;
+          const el = document.getElementById('dailyHadithText');
+          if (el) el.textContent = clean;
+          showToast(res.fromCache ? 'Loaded cached Hadith!' : 'Fresh Hadith loaded & cached!');
+        } else {
+          showToast('Offline or unavailable — showing local authentic Hadiths');
+        }
+      }
+
+      /* --- 10.4 Post-Fajr Quran Reader & Live Quran Radio --- */
+      async function loadQuranContent() {
+        const sel = document.getElementById('quranSurahSelect')?.value || '67';
+        const trans = document.getElementById('quranTransSelect')?.value || 'en.asad';
+        const reciter = document.getElementById('quranReciterSelect')?.value || 'ar.alafasy';
+        const container = document.getElementById('quranVersesContainer');
+        const badge = document.getElementById('quranCacheBadge');
+        const audioBar = document.getElementById('quranAudioBar');
+        const audioPlayer = document.getElementById('quranAudioPlayer');
+        const audioLbl = document.getElementById('quranAudioLabel');
+        if (!container) return;
+
+        container.innerHTML = `<div class="surface-soft p-4 text-xs text-center">Loading Quran text...</div>`;
+        const editions = trans === 'none' ? 'quran-uthmani' : `quran-uthmani,${trans}`;
+
+        if (sel === 'ayah-of-day') {
+          const dayNum = Math.floor(Date.now() / 86400000);
+          const ayahNum = (dayNum * 37) % 6236 + 1;
+          const url = `https://api.alquran.cloud/v1/ayah/${ayahNum}/editions/${editions}`;
+          const res = await fetchJsonWithCache(`quran_ayah_${ayahNum}_${trans}`, url, 86400000 * 30);
+          if (res.data && Array.isArray(res.data.data)) {
+            const ar = res.data.data[0];
+            const tr = res.data.data[1];
+            if (badge) badge.textContent = res.fromCache ? 'Offline Cached' : 'Online Synced';
+            container.innerHTML = `
+              <div class="surface-soft p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-bold" style="color: var(--brand-primary);">
+                  <span>${escapeHtml(ar.surah?.englishName || 'Quran')} (${ar.surah?.number}:${ar.numberInSurah})</span>
+                  <span>Ayah #${ayahNum}</span>
+                </div>
+                <div class="font-arabic text-right text-xl leading-loose" dir="rtl">${escapeHtml(ar.text)}</div>
+                ${tr ? `<div class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(tr.text)}</div>` : ''}
+              </div>`;
+            if (audioBar && audioPlayer) {
+              audioPlayer.src = `https://cdn.islamic.network/quran/audio/128/${reciter}/${ayahNum}.mp3`;
+              if (audioLbl) audioLbl.textContent = `Ayah ${ar.surah?.number}:${ar.numberInSurah} Audio`;
+              audioBar.classList.remove('hidden');
+            }
+          } else {
+            container.innerHTML = `<div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">Connect to the internet once to fetch and cache Ayah of the Day.</div>`;
+          }
+          return;
+        }
+
+        const surahNum = parseInt(sel, 10) || 67;
+        const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/${editions}`;
+        const res = await fetchJsonWithCache(`quran_surah_${surahNum}_${trans}`, url, 86400000 * 90);
+        if (res.data && Array.isArray(res.data.data)) {
+          const arSurah = res.data.data[0];
+          const trSurah = res.data.data[1];
+          if (badge) badge.textContent = res.fromCache ? 'Offline Cached' : 'Cached Offline ✓';
+          const ayahs = arSurah.ayahs || [];
+          container.innerHTML = ayahs.map((a, idx) => {
+            const trText = trSurah?.ayahs?.[idx]?.text || '';
+            return `
+              <div class="surface-soft p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] font-bold" style="color: var(--brand-gold);">
+                  <span>${escapeHtml(arSurah.englishName)} • Ayah ${a.numberInSurah}</span>
+                  <span>Juz ${a.juz || ''}</span>
+                </div>
+                <div class="font-arabic text-right text-lg sm:text-xl leading-loose" dir="rtl">${escapeHtml(a.text)}</div>
+                ${trText ? `<div class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(trText)}</div>` : ''}
+              </div>`;
+          }).join('');
+          if (audioBar && audioPlayer) {
+            audioPlayer.src = `https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${surahNum}.mp3`;
+            if (audioLbl) audioLbl.textContent = `${arSurah.englishName} (${arSurah.name}) — Full Surah Audio`;
+            audioBar.classList.remove('hidden');
+          }
+        } else {
+          container.innerHTML = `<div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">Unable to fetch Surah right now. Connect online once to cache it for offline reading.</div>`;
+        }
+      }
+
+      function toggleQuranRadio() {
+        const audio = document.getElementById('quranRadioAudio');
+        const sel = document.getElementById('radioStationSelect');
+        const badge = document.getElementById('radioStatusBadge');
+        const lbl = document.getElementById('radioPlayLabel');
+        if (!audio || !sel) return;
+        if (!audio.paused) {
+          audio.pause();
+          if (badge) badge.textContent = 'Stopped';
+          if (lbl) lbl.textContent = 'Play Radio';
+          return;
+        }
+        if (!navigator.onLine) {
+          showToast('Live Quran Radio requires an internet connection');
+          return;
+        }
+        audio.src = sel.value;
+        audio.play().then(() => {
+          if (badge) badge.textContent = 'Live Playing 🔊';
+          if (lbl) lbl.textContent = 'Stop Radio';
+        }).catch(() => {
+          showToast('Could not start stream — try another station');
+        });
+      }
+
+      /* --- 10.5 Islamic Podcasts & RSS Reader (via rss2json, IndexedDB-cached) --- */
+      function renderRssSourceSelect() {
+        const sel = document.getElementById('rssSourceSelect');
+        if (!sel) return;
+        const feeds = Array.isArray(state.profile.rssFeeds) && state.profile.rssFeeds.length
+          ? state.profile.rssFeeds
+          : [{ id: 'yaqeen_pod', title: 'Yaqeen Podcast (Audio)', url: 'https://feeds.buzzsprout.com/1014445.rss' }];
+        const prev = sel.value;
+        sel.innerHTML = feeds.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.title)}</option>`).join('');
+        if (prev && feeds.some(f => f.id === prev)) sel.value = prev;
+      }
+
+      async function loadSelectedRssFeed(forceRefresh = false) {
+        const sel = document.getElementById('rssSourceSelect');
+        const container = document.getElementById('rssItemsContainer');
+        if (!sel || !container) return;
+        const feeds = state.profile.rssFeeds || [];
+        const feed = feeds.find(f => f.id === sel.value) || feeds[0];
+        if (!feed) return;
+
+        container.innerHTML = `<div class="surface-soft p-4 text-xs text-center">Loading ${escapeHtml(feed.title)}...</div>`;
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
+        const res = await fetchJsonWithCache(`rss_${feed.id}`, apiUrl, forceRefresh ? 0 : 3600000 * 3);
+        const items = res.data && Array.isArray(res.data.items) ? res.data.items.slice(0, 10) : [];
+        if (items.length === 0) {
+          container.innerHTML = `<div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">No cached items yet. Connect online and tap Refresh Feed.</div>`;
+          return;
+        }
+        container.innerHTML = items.map((item, idx) => {
+          const encUrl = item.enclosure?.link || '';
+          const pub = (item.pubDate || '').slice(0, 10);
+          return `
+            <div class="surface-soft p-3 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-extrabold text-xs leading-snug">${escapeHtml(item.title)}</div>
+                <span class="text-[10px] shrink-0" style="color: var(--text-muted);">${escapeHtml(pub)}</span>
+              </div>
+              <div class="flex items-center gap-2 pt-0.5">
+                ${encUrl ? `<button type="button" data-play-rss-audio="${escapeHtml(encUrl)}" data-play-rss-title="${escapeHtml(item.title)}" class="primary-btn px-2.5 py-1 rounded-lg text-[11px] font-bold tap-btn">▶ Listen</button>` : ''}
+                ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener" class="emerald-badge px-2.5 py-1 rounded-lg text-[11px] font-bold">Open Source ↗</a>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      /* --- 10.6 Asma ul-Husna (AlAdhan API + Offline Fallback) --- */
+      async function loadAsmaList() {
+        const res = await fetchJsonWithCache('asma_al_husna_99', 'https://api.aladhan.com/v1/asmaAlHusna', 86400000 * 90);
+        if (res.data && Array.isArray(res.data.data) && res.data.data.length > 0) {
+          state.asmaList = res.data.data.map(n => ({
+            number: n.number,
+            name: n.name,
+            transliteration: n.transliteration,
+            meaning: n.en?.meaning || ''
+          }));
+        } else {
+          state.asmaList = DEFAULT_ASMA;
+        }
+        renderAsmaCard();
+      }
+
+      function renderAsmaCard() {
+        const list = state.asmaList.length ? state.asmaList : DEFAULT_ASMA;
+        const item = list[state.asmaIdx % list.length];
+        if (!item) return;
+        const arEl = document.getElementById('asmaArabic');
+        const trEl = document.getElementById('asmaTranslit');
+        const mnEl = document.getElementById('asmaMeaning');
+        if (arEl) arEl.textContent = item.name;
+        if (trEl) trEl.textContent = `${item.transliteration} (#${item.number})`;
+        if (mnEl) mnEl.textContent = item.meaning;
+
+        const grid = document.getElementById('asmaGridContainer');
+        if (grid && !grid.classList.contains('hidden')) {
+          grid.innerHTML = list.map((n, i) => `
+            <button type="button" data-pick-asma="${i}" class="surface-soft p-2 text-center tap-btn">
+              <div class="font-arabic text-base font-bold" style="color: var(--brand-primary);">${escapeHtml(n.name)}</div>
+              <div class="text-[10px] font-bold truncate">${escapeHtml(n.transliteration)}</div>
+            </button>`).join('');
+        }
+      }
+
+      /* --- 10.7 Qada (Missed Prayer) Tracker --- */
+      function renderQadaTracker() {
+        const grid = document.getElementById('qadaPrayersGrid');
+        const compBadge = document.getElementById('qadaCompletedBadge');
+        const remSum = document.getElementById('qadaRemainingSummary');
+        if (!grid) return;
+        const prayers = [
+          { key: 'fajr', label: t('fajrAdhan') },
+          { key: 'dhuhr', label: t('prayerDhuhr') },
+          { key: 'asr', label: t('prayerAsr') },
+          { key: 'maghrib', label: t('prayerMaghrib') },
+          { key: 'isha', label: t('prayerIsha') }
+        ];
+        const totalRem = prayers.reduce((acc, p) => acc + (Number(state.qada[p.key]) || 0), 0);
+        if (compBadge) compBadge.textContent = `${state.qada.completedTotal || 0} Made Up`;
+        if (remSum) remSum.textContent = `Total Remaining: ${totalRem}`;
+
+        grid.innerHTML = prayers.map(p => {
+          const val = Number(state.qada[p.key]) || 0;
+          return `
+            <div class="surface-soft p-2.5 text-center space-y-1.5">
+              <div class="text-xs font-extrabold">${p.label}</div>
+              <div class="text-xl font-extrabold tabular-nums" style="color: var(--brand-primary);">${val}</div>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" data-qada-dec="${p.key}" class="primary-btn py-1.5 rounded-lg text-[11px] font-bold tap-btn" title="Prayed 1 Qada">-1 ✓</button>
+                <button type="button" data-qada-inc="${p.key}" class="surface-card py-1.5 rounded-lg text-[11px] font-bold tap-btn" title="Add 1 Missed">+1</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      /* --- 10.8 Kids Post-Fajr Mini Islamic Quiz --- */
+      function initKidsQuizQuestions() {
+        const daySeed = Math.floor(Date.now() / 86400000);
+        const picks = [];
+        for (let i = 0; i < 3; i++) {
+          picks.push(KIDS_QUIZ_BANK[(daySeed * 3 + i) % KIDS_QUIZ_BANK.length]);
+        }
+        state.quizState = { qIndex: 0, score: 0, questions: picks, completedDate: '' };
+      }
+
+      function renderKidsQuiz() {
+        const body = document.getElementById('kidsQuizBody');
+        const badge = document.getElementById('kidsQuizScoreBadge');
+        if (!body) return;
+        if (!state.quizState.questions || state.quizState.questions.length === 0) initKidsQuizQuestions();
+        const qs = state.quizState;
+        if (badge) badge.textContent = `${qs.score} / 3`;
+
+        if (qs.qIndex >= 3) {
+          body.innerHTML = `
+            <div class="surface-soft p-4 text-center space-y-2">
+              <div class="text-2xl">${qs.score === 3 ? '🏆' : '🌟'}</div>
+              <div class="font-extrabold text-sm">MashaAllah! Scored ${qs.score} / 3 Today!</div>
+              <button type="button" id="restartKidsQuizBtn" class="emerald-badge px-3.5 py-2 rounded-xl text-xs font-bold tap-btn">Play Again</button>
+            </div>`;
+          return;
+        }
+        const cur = qs.questions[qs.qIndex];
+        body.innerHTML = `
+          <div class="surface-soft p-3.5 space-y-2.5">
+            <div class="text-[11px] font-bold" style="color: var(--brand-primary);">Question ${qs.qIndex + 1} of 3</div>
+            <div class="text-xs sm:text-sm font-extrabold">${escapeHtml(cur.q)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${cur.opts.map((o, idx) => `<button type="button" data-quiz-ans="${idx}" class="surface-card py-2.5 px-3 rounded-xl text-xs font-bold text-start tap-btn border" style="border-color: var(--border-subtle);">${escapeHtml(o)}</button>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      /* --- 10.9 Hijri Calendar & Upcoming Islamic Events --- */
+      function renderIslamicEventsCard(onlineHolidays = null) {
+        const listEl = document.getElementById('islamicEventsList');
+        const subEl = document.getElementById('islamicMonthSub');
+        if (!listEl) return;
+        const h = getHijriParts(new Date());
+        const months = ['', 'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Sha\'ban', 'Ramadan', 'Shawwal', 'Dhul-Qi\'dah', 'Dhul-Hijjah'];
+        if (subEl) subEl.textContent = `Today: ${h.day} ${months[h.month] || ''} ${h.year} AH`;
+
+        const keyEvents = [
+          { icon: '🌕', title: 'Ayyam al-Beed (White Days)', detail: `13th–15th ${months[h.month] || 'Hijri'} — Sunnah Fast` },
+          { icon: '🌙', title: 'Ramadan (Month 9)', detail: h.month === 9 ? `In progress — Day ${h.day}!` : 'Nightly Qiyam, Suhoor & Iftar' },
+          { icon: '🕋', title: 'Day of Arafah (9 Dhul-Hijjah)', detail: 'Fasting expiates two years of sins' },
+          { icon: '✨', title: 'Day of Ashura (10 Muharram)', detail: 'Recommended Sunnah fast (9th & 10th)' }
+        ];
+        if (Array.isArray(onlineHolidays) && onlineHolidays.length > 0) {
+          onlineHolidays.slice(0, 2).forEach(ev => keyEvents.unshift({ icon: '🗓️', title: ev.title, detail: ev.date }));
+        }
+        listEl.innerHTML = keyEvents.slice(0, 4).map(ev => `
+          <div class="surface-soft p-3 flex items-start gap-2.5">
+            <span class="text-lg shrink-0">${ev.icon}</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs truncate">${escapeHtml(ev.title)}</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(ev.detail)}</div>
+            </div>
+          </div>`).join('');
+      }
+
+      async function syncHijriCalendarOnline() {
+        const now = new Date();
+        const url = `https://api.aladhan.com/v1/gToHCalendar/${now.getMonth() + 1}/${now.getFullYear()}`;
+        const res = await fetchJsonWithCache(`hijri_cal_${now.getFullYear()}_${now.getMonth() + 1}`, url, 86400000 * 7);
+        if (res.data && Array.isArray(res.data.data)) {
+          const holidays = [];
+          res.data.data.forEach(d => {
+            if (d.hijri?.holidays?.length) {
+              holidays.push({ title: d.hijri.holidays.join(', '), date: `${d.hijri.day} ${d.hijri.month.en} (${d.gregorian.date})` });
+            }
+          });
+          renderIslamicEventsCard(holidays);
+          showToast('Hijri calendar synced!');
+        } else {
+          showToast('Using offline Hijri calendar');
+        }
+      }
+
+      /* --- 10.10 OpenStreetMap Overpass Nearby Masajid Discovery --- */
+      async function discoverNearbyMasajid() {
+        const box = document.getElementById('nearbyMasajidResults');
+        if (!box) return;
+        box.classList.remove('hidden');
+        if (!navigator.onLine || state.profile.onlineEnabled === false) {
+          box.innerHTML = `<div style="color: var(--text-muted);">Connect to the internet (and enable Online APIs in Settings) to discover nearby Masajid via OpenStreetMap.</div>`;
+          return;
+        }
+        const lat = Number(state.profile.lat) || 32.9889;
+        const lng = Number(state.profile.lng) || 70.6056;
+        box.innerHTML = `<div>Searching OpenStreetMap within 3 km of ${escapeHtml(state.profile.cityName)}...</div>`;
+        const query = `[out:json][timeout:10];(node["amenity"="place_of_worship"]["religion"="muslim"](around:3000,${lat},${lng});way["building"="mosque"](around:3000,${lat},${lng}););out center 12;`;
+        const res = await fetchJsonWithCache(
+          `osm_mosques_${lat.toFixed(2)}_${lng.toFixed(2)}`,
+          'https://overpass-api.de/api/interpreter',
+          86400000,
+          { method: 'POST', body: 'data=' + encodeURIComponent(query) }
+        );
+        const els = (res.data && Array.isArray(res.data.elements)) ? res.data.elements.filter(e => e.tags?.name) : [];
+        if (els.length === 0) {
+          box.innerHTML = `<div style="color: var(--text-muted);">No named mosques returned in 3 km radius right now. You can add any local Masjid manually with "+ Add Masjid".</div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="flex items-center justify-between font-bold pb-1">
+            <span>Found ${els.length} Nearby Masajid (OpenStreetMap)</span>
+            <button type="button" id="closeNearbyBoxBtn" class="text-rose-500">✕</button>
+          </div>
+          ${els.slice(0, 8).map(e => {
+            const name = e.tags.name;
+            const area = e.tags['addr:suburb'] || e.tags['addr:city'] || state.profile.cityName;
+            return `
+              <div class="surface-card p-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold truncate">🕌 ${escapeHtml(name)}</div>
+                  <div class="text-[10px]" style="color: var(--text-muted);">${escapeHtml(area)}</div>
+                </div>
+                <button type="button" data-import-osm-name="${escapeHtml(name)}" data-import-osm-area="${escapeHtml(area)}" class="emerald-badge px-2.5 py-1 rounded-lg text-[11px] font-bold tap-btn shrink-0">+ Import</button>
+              </div>`;
+          }).join('')}`;
+      }
+
+      /* --- 10.11 Zero-Server Squad & Masjid Share Code --- */
+      function openSyncShareModal() {
+        const primary = state.mosques.find(m => m.isPrimary) || state.mosques[0] || null;
+        const payload = {
+          v: 1,
+          meetupSpot: state.profile.meetupSpot || '',
+          meetupTime: state.profile.meetupTime || '05:35',
+          mosque: primary ? {
+            name: primary.name,
+            area: primary.area,
+            fajrAdhan: primary.fajrAdhan,
+            fajrIqamah: primary.fajrIqamah,
+            dhuhrTime: primary.dhuhrTime || '',
+            asrTime: primary.asrTime || '',
+            maghribTime: primary.maghribTime || '',
+            ishaTime: primary.ishaTime || '',
+            jumuahTime: primary.jumuahTime || '',
+            postFajrActivity: primary.postFajrActivity || '',
+            hasKidsCircle: !!primary.hasKidsCircle
+          } : null
+        };
+        const encoded = 'RIJAL-SYNC:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        const expEl = document.getElementById('syncExportCode');
+        if (expEl) expEl.value = encoded;
+        const impEl = document.getElementById('syncImportCode');
+        if (impEl) impEl.value = '';
+        openModal('syncModal');
+      }
+
+      async function applySyncShareCode() {
+        const raw = (document.getElementById('syncImportCode')?.value || '').trim();
+        if (!raw.startsWith('RIJAL-SYNC:')) {
+          showToast('Invalid sync code — must start with RIJAL-SYNC:');
+          return;
+        }
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(raw.replace('RIJAL-SYNC:', '').trim())));
+          const data = JSON.parse(jsonStr);
+          if (data.meetupSpot) state.profile.meetupSpot = data.meetupSpot;
+          if (data.meetupTime) state.profile.meetupTime = data.meetupTime;
+          await dbLayer.put('profile', state.profile);
+          if (data.mosque && data.mosque.name) {
+            for (const m of state.mosques) { m.isPrimary = false; await dbLayer.put('mosques', m); }
+            const newM = { ...data.mosque, isPrimary: true };
+            newM.id = await dbLayer.put('mosques', newM);
+            state.mosques.push(newM);
+          }
+          closeModal('syncModal');
+          renderAll();
+          showToast('Masjid timings & Dawn Meetup imported! 🕌');
+        } catch (e) {
+          showToast('Could not decode sync code');
+        }
+      }
+
+      function bindNewModuleEvents() {
+        document.getElementById('toggleFastTodayBtn')?.addEventListener('click', () => toggleFastingField('fasted'));
+        document.getElementById('toggleSuhoorBtn')?.addEventListener('click', () => toggleFastingField('suhoor'));
+        document.getElementById('toggleTaraweehBtn')?.addEventListener('click', () => toggleFastingField('taraweeh'));
+        document.getElementById('fetchOnlineHadithBtn')?.addEventListener('click', fetchOnlineHadith);
+        document.getElementById('refreshWeatherBtn')?.addEventListener('click', () => loadDawnWeather(true));
+        document.getElementById('openSyncModalBtn')?.addEventListener('click', openSyncShareModal);
+        document.getElementById('copySyncCodeBtn')?.addEventListener('click', () => copyText(document.getElementById('syncExportCode')?.value || ''));
+        document.getElementById('whatsappSyncCodeBtn')?.addEventListener('click', () => {
+          const code = document.getElementById('syncExportCode')?.value || '';
+          const msg = `Assalamu Alaikum! Import our local Masjid & Fajr Dawn Meetup into Rijal al-Fajr:\n${code}`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        });
+        document.getElementById('applySyncCodeBtn')?.addEventListener('click', applySyncShareCode);
+
+        document.getElementById('kidsQuizBody')?.addEventListener('click', async (e) => {
+          if (e.target.closest('#restartKidsQuizBtn')) {
+            initKidsQuizQuestions();
+            renderKidsQuiz();
+            return;
+          }
+          const btn = e.target.closest('[data-quiz-ans]');
+          if (!btn) return;
+          const ansIdx = Number(btn.getAttribute('data-quiz-ans'));
+          const cur = state.quizState.questions[state.quizState.qIndex];
+          if (ansIdx === cur.ans) {
+            state.quizState.score++;
+            playTone('chime');
+            showToast('Correct! MashaAllah 🌟');
+          } else {
+            showToast(`Good try! Answer: ${cur.opts[cur.ans]}`);
+          }
+          state.quizState.qIndex++;
+          if (state.quizState.qIndex >= 3 && state.quizState.score >= 2) {
+            const child = state.circle.find(m => m.id === state.selectedChildId);
+            const today = getTodayStr();
+            if (child && state.quizState.completedDate !== today) {
+              state.quizState.completedDate = today;
+              child.stars = (child.stars ?? child.totalFajrs ?? 0) + 1;
+              await dbLayer.put('circle', child);
+              fireConfetti();
+              showToast(`🎉 +1 Bonus Quiz Star awarded to ${child.name}!`);
+              renderKidsHub();
+            }
+          }
+          renderKidsQuiz();
+        });
+
+        document.getElementById('loadSurahBtn')?.addEventListener('click', loadQuranContent);
+        document.getElementById('addQuranReadToTodayBtn')?.addEventListener('click', () => {
+          state.draftCheckin.quranPages = Math.min(604, (Number(state.draftCheckin.quranPages) || 0) + 2);
+          renderTodayCheckin();
+          showToast('+2 pages added to Today\'s Fajr Check-In!');
+        });
+        document.getElementById('toggleRadioPlayBtn')?.addEventListener('click', toggleQuranRadio);
+        document.getElementById('radioStationSelect')?.addEventListener('change', () => {
+          const audio = document.getElementById('quranRadioAudio');
+          if (audio && !audio.paused) {
+            audio.src = document.getElementById('radioStationSelect').value;
+            audio.play().catch(() => {});
+          }
+        });
+
+        document.getElementById('refreshRssFeedBtn')?.addEventListener('click', () => loadSelectedRssFeed(true));
+        document.getElementById('rssSourceSelect')?.addEventListener('change', () => loadSelectedRssFeed(false));
+        document.getElementById('toggleAddRssBtn')?.addEventListener('click', () => {
+          document.getElementById('addRssForm')?.classList.toggle('hidden');
+        });
+        document.getElementById('addRssForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = document.getElementById('customRssTitleInput').value.trim();
+          const url = document.getElementById('customRssUrlInput').value.trim();
+          if (!title || !url) return;
+          if (!Array.isArray(state.profile.rssFeeds)) state.profile.rssFeeds = [];
+          const id = 'rss_' + Date.now();
+          state.profile.rssFeeds.push({ id, title, url });
+          await dbLayer.put('profile', state.profile);
+          document.getElementById('addRssForm').reset();
+          document.getElementById('addRssForm').classList.add('hidden');
+          renderRssSourceSelect();
+          document.getElementById('rssSourceSelect').value = id;
+          loadSelectedRssFeed(true);
+          showToast('Custom RSS feed added!');
+        });
+        document.getElementById('rssItemsContainer')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-play-rss-audio]');
+          if (!btn) return;
+          const url = btn.getAttribute('data-play-rss-audio');
+          const title = btn.getAttribute('data-play-rss-title');
+          const bar = document.getElementById('rssAudioBar');
+          const player = document.getElementById('rssAudioPlayer');
+          const lbl = document.getElementById('rssAudioTitle');
+          if (bar && player) {
+            bar.classList.remove('hidden');
+            if (lbl) lbl.textContent = title || 'Podcast Episode';
+            player.src = url;
+            player.play().catch(() => {});
+          }
+        });
+
+        document.getElementById('nextAsmaBtn')?.addEventListener('click', () => {
+          const list = state.asmaList.length ? state.asmaList : DEFAULT_ASMA;
+          state.asmaIdx = (state.asmaIdx + 1) % list.length;
+          renderAsmaCard();
+        });
+        document.getElementById('toggleAllAsmaBtn')?.addEventListener('click', () => {
+          document.getElementById('asmaGridContainer')?.classList.toggle('hidden');
+          renderAsmaCard();
+        });
+        document.getElementById('asmaGridContainer')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-pick-asma]');
+          if (!btn) return;
+          state.asmaIdx = Number(btn.getAttribute('data-pick-asma')) || 0;
+          renderAsmaCard();
+        });
+
+        document.getElementById('qadaPrayersGrid')?.addEventListener('click', async (e) => {
+          const dec = e.target.closest('[data-qada-dec]');
+          if (dec) {
+            const k = dec.getAttribute('data-qada-dec');
+            if ((state.qada[k] || 0) > 0) {
+              state.qada[k]--;
+              state.qada.completedTotal = (state.qada.completedTotal || 0) + 1;
+              await dbLayer.put('qadaLogs', state.qada);
+              playTone('tap');
+              renderQadaTracker();
+            }
+            return;
+          }
+          const inc = e.target.closest('[data-qada-inc]');
+          if (inc) {
+            const k = inc.getAttribute('data-qada-inc');
+            state.qada[k] = (state.qada[k] || 0) + 1;
+            await dbLayer.put('qadaLogs', state.qada);
+            renderQadaTracker();
+          }
+        });
+
+        document.getElementById('qadaAddMonthsBtn')?.addEventListener('click', async () => {
+          const months = Math.max(1, parseInt(document.getElementById('qadaCalcMonths')?.value, 10) || 1);
+          const days = months * 30;
+          ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(k => {
+            state.qada[k] = (state.qada[k] || 0) + days;
+          });
+          await dbLayer.put('qadaLogs', state.qada);
+          renderQadaTracker();
+          showToast(`Added ${days} days to each prayer's Qada count`);
+        });
+
+        document.getElementById('refreshHijriEventsBtn')?.addEventListener('click', syncHijriCalendarOnline);
+        document.getElementById('findNearbyMasajidBtn')?.addEventListener('click', discoverNearbyMasajid);
+        document.getElementById('nearbyMasajidResults')?.addEventListener('click', async (e) => {
+          if (e.target.closest('#closeNearbyBoxBtn')) {
+            document.getElementById('nearbyMasajidResults')?.classList.add('hidden');
+            return;
+          }
+          const btn = e.target.closest('[data-import-osm-name]');
+          if (!btn) return;
+          const name = btn.getAttribute('data-import-osm-name');
+          const area = btn.getAttribute('data-import-osm-area');
+          const pt = state.prayerTimes;
+          const m = {
+            name,
+            area,
+            fajrAdhan: pt?.fajr?.h24 || '05:25',
+            fajrIqamah: pt?.jamaat?.h24 || '05:50',
+            dhuhrTime: pt?.dhuhr?.h24 || '',
+            asrTime: pt?.asr?.h24 || '',
+            maghribTime: pt?.maghrib?.h24 || '',
+            ishaTime: pt?.isha?.h24 || '',
+            jumuahTime: '13:30',
+            postFajrActivity: 'Imported via OpenStreetMap',
+            hasKidsCircle: false,
+            isPrimary: state.mosques.length === 0
+          };
+          m.id = await dbLayer.put('mosques', m);
+          state.mosques.push(m);
+          renderAll();
+          showToast(`Imported "${name}" into Local Masjid Hub! 🕌`);
+        });
+      }
+
       async function boot() {
         initPWA();
         await dbLayer.open();
         await seedIfEmpty();
         await loadAllFromDB();
         bindEvents();
+        bindNewModuleEvents();
         renderAll();
         setInterval(updateCountdownTick, 1000);
+        if (state.profile.onlineEnabled !== false) {
+          loadDawnWeather(false).catch(() => {});
+          loadAsmaList().catch(() => {});
+        }
       }
 
       window.addEventListener('DOMContentLoaded', boot);

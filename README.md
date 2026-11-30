@@ -20,7 +20,7 @@
 
 5. [Cross-Module Data Flow & Ripple Effects / تمام حصوں کا باہمی ربط](#5-cross-module-data-flow--ripple-effects--تمام-حصوں-کا-باہمی-ربط)
 
-6. [IndexedDB v2 Schema / آف لائن ڈیٹابیس کا ڈھانچہ](#6-indexeddb-v2-schema--آف-لائن-ڈیٹابیس-کا-ڈھانچہ)
+6. [IndexedDB v3 (upgraded from v2) Schema / آف لائن ڈیٹابیس کا ڈھانچہ](#6-indexeddb-v2-schema--آف-لائن-ڈیٹابیس-کا-ڈھانچہ)
 
 7. [PWA Installation & Hosting Guide / ایپ انسٹال اور ہوسٹ کرنے کا طریقہ](#7-pwa-installation--hosting-guide--ایپ-انسٹال-اور-ہوسٹ-کرنے-کا-طریقہ)
 
@@ -318,6 +318,21 @@ Database Name: **`RijalAlFajrDB`** (Version `2`)
 * **Import JSON:** Validates and restores any exported backup cleanly across devices (preserving `freshStart` state).
 
 * **Reset All Data:** Guarded by a confirmation modal; wipes IndexedDB cleanly so you can start fresh.
+
+## 8.5 Online-Enhanced (IndexedDB-Cached) & v3 Expansion Modules / آن لائن اور نئے آف لائن ماڈیولز
+
+All new online integrations follow an **Online-Enhanced, IndexedDB-Cached** architecture (`onlineCache` store in **IndexedDB v3**, 12 stores total) with a master toggle in **Settings → Enable Online Islamic APIs, Weather & RSS**:
+
+* **📖 Post-Fajr Quran Reader & Live Quran Radio (Tab 4 → `📖 Quran`):** Read and listen to **Ayah of the Day** or key Surahs (*Al-Fatihah, Ya-Sin, Al-Kahf, Ar-Rahman, Al-Waqiah, Al-Mulk, Al-Fajr, Al-Ikhlas*, etc.) in Arabic + English/Urdu via [Al Quran Cloud API](https://alquran.cloud/api) & [Audio CDN](https://alquran.cloud/cdn) (cached offline after first load), plus a 24/7 **Live Post-Fajr Quran Radio** player and 1-tap `+2 Pages to Today's Fajr`.
+* **📡 Islamic Podcasts & Custom RSS Reader (Tab 4 → `📡 Feeds & Qada`):** Fetches curated feeds (**Yaqeen Podcast**, **Mufti Menk — Muslim Central**, **Omar Suleiman — Muslim Central**) via [rss2json](https://rss2json.com/docs) with in-app HTML5 audio playback, offline caching, and a **+ Custom RSS** form for any Masjid blog or Islamic podcast feed.
+* **✨ Asma ul-Husna (99 Names of Allah):** Daily name reflection & browsable grid synced via [AlAdhan API](https://aladhan.com/prayer-times-api) with built-in offline backup.
+* **📋 Qada (Missed Prayer) Catch-Up Tracker:** 100% offline tracker for missed **Fajr, Dhuhr, Asr, Maghrib, and Isha** prayers with `-1 ✓` / `+1` controls and a Quick Add Months calculator.
+* **🌙 Ramadan & Sunnah Fasting Companion (Tab 1):** Auto-displays **Suhoor Ends (Fajr)**, **Iftar (Maghrib)**, live fasting countdown, automatic **Ramadan / Monday–Thursday / Ayyam al-Beed (13th–15th)** hints, and 1-tap **Fasting / Suhoor / Taraweeh** toggles (`fastingLogs` store).
+* **🌐 Fresh Online Hadith (Tab 1):** Fetches authentic Sahih Muslim Hadiths in English, Urdu, or Arabic via [fawazahmed0 Hadith API](https://github.com/fawazahmed0/hadith-api) and caches them locally.
+* **🌤️ Dawn Walk Weather Advisory (Tabs 1 & 2):** Shows Fajr-hour temperature & rain/jacket advisory via [Open-Meteo Weather API](https://open-meteo.com/en/docs) on both the Hero card and Dawn Walk Meetup card.
+* **🔗 Zero-Server Masjid & Meetup Share Code (Tab 2):** Export/import your Primary Masjid's full 5-prayer + Jumu'ah schedule and Dawn Walk Meetup Plan via compact `RIJAL-SYNC:...` codes over WhatsApp with zero backend.
+* **🧠 Kids Post-Fajr Mini Islamic Quiz (Tab 3):** Daily 3-question Islamic quiz that awards `+1 ⭐` bonus Fajr Star to the selected child upon scoring 2/3 or higher.
+* **🗓️ Hijri Calendar & Upcoming Islamic Dates + Nearby Masajid Discovery (Tab 5):** Syncs Hijri holidays via [AlAdhan Islamic Calendar API](https://aladhan.com/islamic-calendar-api) and discovers nearby mosques within 3 km via [OpenStreetMap Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) with 1-tap `+ Import`.
 
 ## 9. Credits & Support / تیاری اور رابطہ
 
