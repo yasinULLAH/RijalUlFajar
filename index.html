@@ -145,7 +145,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .bottom-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    .bottom-nav {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+    }
     .safe-top { padding-top: max(0.65rem, env(safe-area-inset-top)); }
 
     .modal-backdrop {
@@ -159,6 +162,23 @@
       border-top: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-elevated);
       animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sheet-panel::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--border-subtle);
+      margin: 0 auto 10px;
+    }
+    @media (min-width: 640px) {
+      .sheet-panel::before { display: none; }
+    }
+    @media (max-width: 639px) {
+      .sheet-panel { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+      .input-field, input[type="text"], input[type="number"], input[type="tel"], input[type="time"], select, textarea { font-size: 16px; }
+      .surface-card { border-radius: 18px; }
     }
 
     @keyframes sheetUp {
@@ -343,42 +363,36 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="mobileInstallBtn" class="install-only emerald-badge px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 tap-btn" title="Install PWA App">
+          <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button type="button" id="mobileInstallBtn" class="install-only emerald-badge px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 tap-btn h-8 sm:h-9" title="Install PWA App">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline" data-i18n="installShort">Install</span>
             </button>
-            <button type="button" id="langCycleBtn" class="surface-soft px-2.5 py-1.5 rounded-xl text-[11px] font-bold tap-btn" style="color: var(--text-primary);" title="Switch Language (EN / UR / AR)">
+            <button type="button" id="langCycleBtn" class="surface-soft px-2 sm:px-2.5 h-8 sm:h-9 rounded-xl text-[11px] font-bold tap-btn" style="color: var(--text-primary);" title="Switch Language (EN / UR / AR)">
               EN
             </button>
-            <button type="button" id="themeCycleBtn" class="surface-soft w-9 h-9 rounded-xl flex items-center justify-center tap-btn" style="color: var(--text-primary);" title="Switch Theme">
+            <button type="button" id="themeCycleBtn" class="surface-soft w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center tap-btn" style="color: var(--text-primary);" title="Switch Theme">
               <span id="themeIconWrap"><i data-lucide="sun" class="w-4 h-4"></i></span>
             </button>
-            <button type="button" id="openSettingsQuickBtn" class="surface-soft w-9 h-9 rounded-xl flex items-center justify-center tap-btn" style="color: var(--text-primary);" title="Settings & Prayer Times">
+            <button type="button" id="openSettingsQuickBtn" class="surface-soft w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center tap-btn" style="color: var(--text-primary);" title="Settings & Prayer Times">
               <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
       </header>
 
-      <main class="flex-1 px-4 pt-4 pb-28 min-[900px]:pb-10 space-y-4">
+      <main class="flex-1 px-3 sm:px-4 pt-3 sm:pt-4 pb-28 min-[900px]:pb-10 space-y-3.5 sm:space-y-4">
 
-        <section id="view-today" class="tab-view active space-y-4">
-          <div class="hero-dawn rounded-3xl p-5 text-white shadow-lg">
-            <div class="relative z-10 flex flex-col gap-4">
-              <div class="flex items-start justify-between gap-3">
-                <div class="min-w-0">
+        <section id="view-today" class="tab-view active space-y-3.5 sm:space-y-4">
+          <div class="hero-dawn rounded-3xl p-4 sm:p-5 text-white shadow-lg">
+            <div class="relative z-10 flex flex-col gap-3.5 sm:gap-4">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold backdrop-blur-sm">
-                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
-                      <span id="heroLocationLabel">Bannu, PK</span>
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+                      <span id="heroLocationLabel" class="truncate max-w-[140px] sm:max-w-none">Bannu, PK</span>
                     </div>
-                    <span id="heroIqamahSourceBadge" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-400/20 text-amber-100 text-[10px] font-bold">
-                      🕌 Masjid Jama'at
-                    </span>
-                    <span id="heroLastThirdBadge" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/12 text-emerald-100 text-[10px] font-semibold">
-                      🌙 Tahajjud --:--
-                    </span>
                     <button type="button" id="openEditTimingsBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold tap-btn">
                       <i data-lucide="clock" class="w-3 h-3"></i>
                       <span data-i18n="editTimingsBtn">Edit Timings</span>
@@ -388,44 +402,53 @@
                   <div class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-0.5" id="heroCountdownClock">--:--:--</div>
                   <div class="text-[11px] text-emerald-100/90 mt-1" id="heroNextPrayerSub"></div>
                 </div>
-                <div class="text-right bg-white/12 backdrop-blur-md rounded-2xl px-3.5 py-2.5 border border-white/15 shrink-0">
-                  <div class="text-[11px] text-emerald-100 font-medium" data-i18n="currentStreak">Fajr Streak</div>
+                <div class="text-right bg-white/12 backdrop-blur-md rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 border border-white/15 shrink-0">
+                  <div class="text-[10px] sm:text-[11px] text-emerald-100 font-medium" data-i18n="currentStreak">Fajr Streak</div>
                   <div class="flex items-center justify-end gap-1 mt-0.5">
-                    <span class="text-2xl font-extrabold tabular-nums" id="heroStreakNum">0</span>
-                    <span class="text-amber-300 text-lg">🔥</span>
+                    <span class="text-xl sm:text-2xl font-extrabold tabular-nums" id="heroStreakNum">0</span>
+                    <span class="text-amber-300 text-base sm:text-lg">🔥</span>
                   </div>
                   <div class="text-[10px] text-emerald-100/90" id="heroBestStreak">Best: 0d</div>
                 </div>
               </div>
 
-              <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 pt-1">
-                <div class="bg-white/18 rounded-2xl p-2 text-center border border-amber-300/40" data-pslot="fajr">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="heroIqamahSourceBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-100 text-[10px] font-bold">
+                  🕌 Masjid Jama'at
+                </span>
+                <span id="heroLastThirdBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/12 text-emerald-100 text-[10px] font-semibold">
+                  🌙 Tahajjud --:--
+                </span>
+              </div>
+
+              <div class="grid grid-cols-6 sm:grid-cols-7 gap-1.5 pt-0.5">
+                <div class="col-span-3 sm:col-span-1 bg-white/18 rounded-2xl p-2 text-center border border-amber-300/40" data-pslot="fajr">
                   <div class="text-[10px] uppercase tracking-wider text-amber-200 font-bold" data-i18n="fajrAdhan">Fajr</div>
-                  <div class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5" id="ptFajr">--:--</div>
+                  <div class="text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap mt-0.5" id="ptFajr">--:--</div>
                 </div>
-                <div class="bg-amber-400/25 rounded-2xl p-2 text-center border border-amber-300/60" data-pslot="jamaat">
+                <div class="col-span-3 sm:col-span-1 bg-amber-400/25 rounded-2xl p-2 text-center border border-amber-300/60" data-pslot="jamaat">
                   <div class="text-[10px] uppercase tracking-wider text-amber-100 font-bold" data-i18n="fajrJamaat">Jama'at</div>
-                  <div class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5" id="ptJamaat">--:--</div>
+                  <div class="text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap mt-0.5" id="ptJamaat">--:--</div>
                 </div>
-                <div class="bg-white/10 rounded-2xl p-2 text-center" data-pslot="sunrise">
+                <div class="col-span-2 sm:col-span-1 bg-white/10 rounded-2xl p-2 text-center" data-pslot="sunrise">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold" data-i18n="sunrise">Sunrise</div>
-                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptSunrise">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap mt-0.5" id="ptSunrise">--:--</div>
                 </div>
-                <div class="bg-white/10 rounded-2xl p-2 text-center" data-pslot="dhuhr">
+                <div class="col-span-2 sm:col-span-1 bg-white/10 rounded-2xl p-2 text-center" data-pslot="dhuhr">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold" data-i18n="prayerDhuhr">Dhuhr</div>
-                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptDhuhr">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap mt-0.5" id="ptDhuhr">--:--</div>
                 </div>
-                <div class="bg-white/10 rounded-2xl p-2 text-center" data-pslot="asr">
+                <div class="col-span-2 sm:col-span-1 bg-white/10 rounded-2xl p-2 text-center" data-pslot="asr">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold" data-i18n="prayerAsr">Asr</div>
-                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptAsr">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap mt-0.5" id="ptAsr">--:--</div>
                 </div>
-                <div class="bg-white/10 rounded-2xl p-2 text-center" data-pslot="maghrib">
+                <div class="col-span-3 sm:col-span-1 bg-white/10 rounded-2xl p-2 text-center" data-pslot="maghrib">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold" data-i18n="prayerMaghrib">Maghrib</div>
-                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptMaghrib">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap mt-0.5" id="ptMaghrib">--:--</div>
                 </div>
-                <div class="bg-white/10 rounded-2xl p-2 text-center col-span-2 sm:col-span-1" data-pslot="isha">
+                <div class="col-span-3 sm:col-span-1 bg-white/10 rounded-2xl p-2 text-center" data-pslot="isha">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold" data-i18n="prayerIsha">Isha</div>
-                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptIsha">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap mt-0.5" id="ptIsha">--:--</div>
                 </div>
               </div>
             </div>
@@ -486,16 +509,16 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="surface-soft p-3 flex items-center justify-between gap-2">
+              <div class="surface-soft p-3 flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-xs font-bold" data-i18n="quranAfterFajr">Post-Fajr Quran</div>
                   <div class="text-[11px]" style="color: var(--text-muted);" id="quranGoalSub">Pages recited today</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" id="quranDecBtn" class="w-8 h-8 rounded-xl border font-bold tap-btn" style="background: var(--bg-surface); border-color: var(--border-subtle);">-</button>
-                  <input type="number" id="quranPagesInput" min="0" max="604" value="2" class="w-12 h-8 text-center font-extrabold text-sm tabular-nums rounded-xl border" style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" />
-                  <button type="button" id="quranIncBtn" class="w-8 h-8 rounded-xl primary-btn font-bold tap-btn">+</button>
-                  <button type="button" id="quranInc5Btn" class="px-2 h-8 rounded-xl emerald-badge font-bold text-[11px] tap-btn">+5</button>
+                  <button type="button" id="quranDecBtn" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl border font-bold tap-btn" style="background: var(--bg-surface); border-color: var(--border-subtle);">-</button>
+                  <input type="number" id="quranPagesInput" min="0" max="604" value="2" class="w-12 h-9 sm:h-8 text-center font-extrabold text-sm tabular-nums rounded-xl border" style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" />
+                  <button type="button" id="quranIncBtn" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl primary-btn font-bold tap-btn">+</button>
+                  <button type="button" id="quranInc5Btn" class="px-2.5 h-9 sm:h-8 rounded-xl emerald-badge font-bold text-[11px] tap-btn">+5</button>
                 </div>
               </div>
 
@@ -517,7 +540,7 @@
                 <span class="text-xs font-bold" data-i18n="fivePrayersTitle">5 Daily Prayers Tracker</span>
                 <span class="text-[11px] font-semibold" style="color: var(--brand-primary);" id="fivePrayersCountBadge">0 / 5</span>
               </div>
-              <div class="grid grid-cols-5 gap-1.5" id="dailyPrayersStrip"></div>
+              <div class="grid grid-cols-3 min-[400px]:grid-cols-5 gap-1.5" id="dailyPrayersStrip"></div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
@@ -623,12 +646,12 @@
         </section>
 
         <section id="view-circle" class="tab-view space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="min-w-0">
               <h2 class="text-lg font-extrabold tracking-tight" data-i18n="circleTitle">Fajr Circle & Wake Squad</h2>
               <p class="text-xs" style="color: var(--text-muted);" data-i18n="circleSub">Wake up friends, family & kids together for Jama'at</p>
             </div>
-            <button type="button" id="openAddMemberBtn" class="primary-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-sm tap-btn">
+            <button type="button" id="openAddMemberBtn" class="primary-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-sm tap-btn shrink-0">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
               <span data-i18n="addCompanion">Add Member</span>
             </button>
@@ -678,7 +701,7 @@
           <div id="circleListContainer" class="space-y-2.5"></div>
 
           <div class="surface-card p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold flex items-center gap-2">
                 <span>📢</span>
                 <span data-i18n="broadcastTitle">Squad Wake-Up Broadcast</span>
@@ -703,12 +726,12 @@
         </section>
 
         <section id="view-kids" class="tab-view space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="min-w-0">
               <h2 class="text-lg font-extrabold tracking-tight" data-i18n="kidsTitle">Kids Fajr Heroes (أبطال الفجر)</h2>
               <p class="text-xs" style="color: var(--text-muted);" data-i18n="kidsSub">Inspire children with stars, badges, rewards & certificates</p>
             </div>
-            <button type="button" id="addChildQuickBtn" class="primary-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-sm tap-btn">
+            <button type="button" id="addChildQuickBtn" class="primary-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-sm tap-btn shrink-0">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span data-i18n="addChild">Add Child</span>
             </button>
@@ -743,15 +766,15 @@
               </div>
               <button type="button" id="halqaToggleAllBtn" class="hidden text-[11px] font-bold underline" style="color: var(--brand-primary);" data-i18n="showAll">Show all</button>
             </div>
-            <form id="halqaForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <form id="halqaForm" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <select id="halqaChildSelect" class="input-field text-xs font-semibold"></select>
               <select id="halqaTypeSelect" class="input-field text-xs font-semibold">
                 <option value="memorized">Memorized</option>
                 <option value="reviewed">Reviewed</option>
                 <option value="recited">Recited</option>
               </select>
-              <input type="text" id="halqaSurahInput" required class="input-field text-xs" data-i18n-placeholder="halqaPlaceholder" placeholder="Surah / Lesson (e.g., Al-Mulk 1-10)" />
-              <button type="submit" class="primary-btn py-2.5 px-3 rounded-xl text-xs font-bold tap-btn" data-i18n="logHalqaBtn">Log Halqa</button>
+              <input type="text" id="halqaSurahInput" required class="input-field text-xs col-span-2 sm:col-span-1" data-i18n-placeholder="halqaPlaceholder" placeholder="Surah / Lesson (e.g., Al-Mulk 1-10)" />
+              <button type="submit" class="primary-btn py-2.5 px-3 rounded-xl text-xs font-bold tap-btn col-span-2 sm:col-span-1" data-i18n="logHalqaBtn">Log Halqa</button>
             </form>
             <div id="halqaListContainer" class="space-y-1.5 text-xs"></div>
           </div>
@@ -765,13 +788,13 @@
                 </h3>
                 <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="certSub">Generate a printable award card for your child or Quran circle</p>
               </div>
-              <div class="flex items-center gap-2">
-                <select id="certTypeSelect" class="input-field text-xs py-1.5 px-2.5 w-auto">
+              <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <select id="certTypeSelect" class="input-field text-xs py-2 px-2.5 flex-1 sm:flex-none sm:w-auto">
                   <option value="hero">Dawn Hero Award</option>
                   <option value="takbir">40-Day Takbir Champion</option>
                   <option value="quran">Quran Halqa Star</option>
                 </select>
-                <button type="button" id="downloadCertBtn" class="primary-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 tap-btn shrink-0">
+                <button type="button" id="downloadCertBtn" class="primary-btn px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn shrink-0">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span data-i18n="downloadPng">Download PNG</span>
                 </button>
@@ -793,7 +816,7 @@
 
           <div id="isub-adhkar" class="space-y-3">
             <div class="surface-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 surface-soft p-1 rounded-xl">
                   <button type="button" data-adhkar-period="morning" class="aperiod-btn px-3 py-1.5 rounded-lg text-xs font-bold nav-pill-active tap-btn" data-i18n="adhkarMorning">☀️ Morning</button>
                   <button type="button" data-adhkar-period="evening" class="aperiod-btn px-3 py-1.5 rounded-lg text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="adhkarEvening">🌙 Evening</button>
@@ -818,8 +841,8 @@
 
           <div id="isub-tasbih" class="hidden space-y-4">
             <div class="surface-card p-5 space-y-5 text-center">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <select id="tasbihPresetSelect" class="input-field text-xs font-bold flex-1 min-w-[200px]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <select id="tasbihPresetSelect" class="input-field text-xs font-bold w-full sm:flex-1">
                   <option value="subhanallah|33">سُبْحَانَ اللَّهِ — SubhanAllah (33)</option>
                   <option value="alhamdulillah|33">الْحَمْدُ لِلَّهِ — Alhamdulillah (33)</option>
                   <option value="allahuakbar|34">اللَّهُ أَكْبَرُ — Allahu Akbar (34)</option>
@@ -828,9 +851,9 @@
                   <option value="tahlil|100">لَا إِلَهَ إِلَّا اللَّهُ — La ilaha illallah (100)</option>
                   <option value="custom|33">Custom Dhikr / Target</option>
                 </select>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" id="tasbihUndoBtn" class="surface-soft px-3 py-2.5 rounded-xl text-xs font-bold tap-btn">-1</button>
-                  <button type="button" id="tasbihResetBtn" class="surface-soft px-3 py-2.5 rounded-xl text-xs font-bold tap-btn" data-i18n="resetBtn">Reset</button>
+                <div class="flex items-center justify-end gap-1.5 shrink-0">
+                  <button type="button" id="tasbihUndoBtn" class="surface-soft px-3.5 py-2.5 rounded-xl text-xs font-bold tap-btn">-1</button>
+                  <button type="button" id="tasbihResetBtn" class="surface-soft px-3.5 py-2.5 rounded-xl text-xs font-bold tap-btn" data-i18n="resetBtn">Reset</button>
                 </div>
               </div>
 
@@ -1147,7 +1170,7 @@
           </div>
 
           <div class="surface-card p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
                 <i data-lucide="database" class="w-4 h-4" style="color: var(--brand-primary);"></i>
                 <span data-i18n="dataToolsTitle">Data, Backup & Offline Storage</span>
@@ -1168,27 +1191,27 @@
 
       </main>
 
-      <nav class="min-[900px]:hidden fixed bottom-0 left-0 right-0 z-30 glass-bar border-t bottom-nav px-2 pt-1.5" id="mobileNav">
+      <nav class="min-[900px]:hidden fixed bottom-0 left-0 right-0 z-30 glass-bar border-t bottom-nav px-1.5 pt-1.5" id="mobileNav">
         <div class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
-          <button type="button" data-tab="today" class="nav-item flex flex-col items-center justify-center py-1.5 rounded-2xl tap-btn nav-pill-active">
-            <i data-lucide="sunrise" class="w-5 h-5"></i>
-            <span class="text-[10px] mt-0.5 font-bold" data-i18n="navTodayShort">Today</span>
+          <button type="button" data-tab="today" class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl tap-btn min-h-[52px] nav-pill-active">
+            <i data-lucide="sunrise" class="w-5 h-5 shrink-0"></i>
+            <span class="text-[10px] mt-0.5 font-bold truncate max-w-full" data-i18n="navTodayShort">Today</span>
           </button>
-          <button type="button" data-tab="circle" class="nav-item flex flex-col items-center justify-center py-1.5 rounded-2xl tap-btn" style="color: var(--text-muted);">
-            <i data-lucide="users" class="w-5 h-5"></i>
-            <span class="text-[10px] mt-0.5 font-semibold" data-i18n="navCircleShort">Circle</span>
+          <button type="button" data-tab="circle" class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl tap-btn min-h-[52px]" style="color: var(--text-muted);">
+            <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+            <span class="text-[10px] mt-0.5 font-semibold truncate max-w-full" data-i18n="navCircleShort">Circle</span>
           </button>
-          <button type="button" data-tab="kids" class="nav-item flex flex-col items-center justify-center py-1.5 rounded-2xl tap-btn" style="color: var(--text-muted);">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
-            <span class="text-[10px] mt-0.5 font-semibold" data-i18n="navKidsShort">Kids</span>
+          <button type="button" data-tab="kids" class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl tap-btn min-h-[52px]" style="color: var(--text-muted);">
+            <i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i>
+            <span class="text-[10px] mt-0.5 font-semibold truncate max-w-full" data-i18n="navKidsShort">Kids</span>
           </button>
-          <button type="button" data-tab="ibadah" class="nav-item flex flex-col items-center justify-center py-1.5 rounded-2xl tap-btn" style="color: var(--text-muted);">
-            <i data-lucide="book-open" class="w-5 h-5"></i>
-            <span class="text-[10px] mt-0.5 font-semibold" data-i18n="navIbadahShort">Ibadah</span>
+          <button type="button" data-tab="ibadah" class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl tap-btn min-h-[52px]" style="color: var(--text-muted);">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+            <span class="text-[10px] mt-0.5 font-semibold truncate max-w-full" data-i18n="navIbadahShort">Ibadah</span>
           </button>
-          <button type="button" data-tab="insights" class="nav-item flex flex-col items-center justify-center py-1.5 rounded-2xl tap-btn" style="color: var(--text-muted);">
-            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-            <span class="text-[10px] mt-0.5 font-semibold" data-i18n="navInsightsShort">Masjid</span>
+          <button type="button" data-tab="insights" class="nav-item flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl tap-btn min-h-[52px]" style="color: var(--text-muted);">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 shrink-0"></i>
+            <span class="text-[10px] mt-0.5 font-semibold truncate max-w-full" data-i18n="navInsightsShort">Masjid</span>
           </button>
         </div>
       </nav>
@@ -1667,7 +1690,7 @@
     </div>
   </div>
 
-  <div id="toastEl" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg transition-all max-w-[90vw] text-center" style="background: #0F172A;">
+  <div id="toastEl" class="fixed bottom-20 min-[900px]:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg transition-all max-w-[90vw] text-center" style="background: #0F172A;">
     Saved!
   </div>
 
@@ -3403,32 +3426,35 @@
             const cleanPhone = (m.phone || '').replace(/[^\d+]/g, '');
 
             return `
-              <div class="surface-card p-3.5 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-11 h-11 rounded-2xl surface-soft flex items-center justify-center text-xl shrink-0">${m.avatar || '🕌'}</div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="font-extrabold text-sm truncate">${escapeHtml(m.name)}</span>
-                      ${m.lastCreditedDate === today ? '<span class="emerald-badge px-1.5 py-0.5 rounded-full text-[9px] font-bold">✓ Today</span>' : ''}
-                    </div>
-                    <div class="text-[11px] flex items-center gap-1.5 mt-0.5 flex-wrap" style="color: var(--text-muted);">
-                      <span>${roleLabel}</span><span>•</span>
-                      <span class="font-bold" style="color: var(--brand-gold);">🔥 ${m.streak || 0}d</span><span>•</span>
-                      <span>${m.totalFajrs || 0} Fajrs</span>
+              <div class="surface-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center justify-between gap-2 min-w-0 flex-1">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl surface-soft flex items-center justify-center text-xl shrink-0">${m.avatar || '🕌'}</div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="font-extrabold text-sm truncate">${escapeHtml(m.name)}</span>
+                        ${m.lastCreditedDate === today ? '<span class="emerald-badge px-1.5 py-0.5 rounded-full text-[9px] font-bold">✓ Today</span>' : ''}
+                      </div>
+                      <div class="text-[11px] flex items-center gap-1.5 mt-0.5 flex-wrap" style="color: var(--text-muted);">
+                        <span>${roleLabel}</span><span>•</span>
+                        <span class="font-bold" style="color: var(--brand-gold);">🔥 ${m.streak || 0}d</span><span>•</span>
+                        <span>${m.totalFajrs || 0} Fajrs</span>
+                      </div>
                     </div>
                   </div>
+                  <button type="button" data-cycle-status="${m.id}" class="sm:hidden ${stMeta.cls} px-2.5 py-1.5 rounded-xl text-[11px] font-bold tap-btn shrink-0">${stMeta.label}</button>
                 </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" data-cycle-status="${m.id}" class="${stMeta.cls} px-2.5 py-1.5 rounded-xl text-[11px] font-bold tap-btn">${stMeta.label}</button>
-                  ${cleanPhone ? `<a href="tel:${escapeHtml(cleanPhone)}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Call"><i data-lucide="phone" class="w-3.5 h-3.5" style="color: var(--brand-primary);"></i></a>` : ''}
-                  ${cleanPhone ? `<a href="sms:${escapeHtml(cleanPhone)}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="SMS"><i data-lucide="message-square" class="w-3.5 h-3.5" style="color: var(--text-secondary);"></i></a>` : ''}
-                  <button type="button" data-nudge-member="${m.id}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="WhatsApp Wake-Up Nudge">
+                <div class="flex items-center justify-end gap-1.5 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0" style="border-color: var(--border-subtle);">
+                  <button type="button" data-cycle-status="${m.id}" class="hidden sm:inline-flex ${stMeta.cls} px-2.5 py-1.5 rounded-xl text-[11px] font-bold tap-btn">${stMeta.label}</button>
+                  ${cleanPhone ? `<a href="tel:${escapeHtml(cleanPhone)}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Call"><i data-lucide="phone" class="w-3.5 h-3.5" style="color: var(--brand-primary);"></i></a>` : ''}
+                  ${cleanPhone ? `<a href="sms:${escapeHtml(cleanPhone)}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="SMS"><i data-lucide="message-square" class="w-3.5 h-3.5" style="color: var(--text-secondary);"></i></a>` : ''}
+                  <button type="button" data-nudge-member="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="WhatsApp Wake-Up Nudge">
                     <i data-lucide="message-circle" class="w-4 h-4" style="color: var(--brand-primary);"></i>
                   </button>
-                  <button type="button" data-edit-member="${m.id}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Edit Member">
+                  <button type="button" data-edit-member="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Edit Member">
                     <i data-lucide="pencil" class="w-3.5 h-3.5" style="color: var(--text-secondary);"></i>
                   </button>
-                  <button type="button" data-delete-member="${m.id}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn text-rose-500" title="Remove">
+                  <button type="button" data-delete-member="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn text-rose-500" title="Remove">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
@@ -3500,14 +3526,14 @@
                 <div class="text-xs mt-0.5" style="color: var(--text-secondary);">🔥 ${child.streak || 0}-day streak • ${child.totalFajrs || 0} total Fajrs</div>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <div class="surface-soft px-4 py-2.5 text-center">
-                <div class="text-2xl font-extrabold tabular-nums" style="color: var(--brand-gold);">⭐ ${stars}</div>
+            <div class="grid grid-cols-3 sm:flex items-center gap-2 w-full sm:w-auto">
+              <div class="surface-soft px-3 py-2 sm:px-4 sm:py-2.5 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--brand-gold);">⭐ ${stars}</div>
                 <div class="text-[10px] font-bold uppercase" style="color: var(--text-muted);">Star Bank</div>
               </div>
-              <button type="button" id="deductChildStarBtn" class="surface-soft px-3 py-3.5 rounded-2xl text-xs font-extrabold tap-btn" title="Undo 1 Star">-1</button>
-              <button type="button" id="awardChildStarBtn" class="primary-btn px-4 py-3.5 rounded-2xl text-xs font-extrabold tap-btn shadow-sm">
-                +1 Fajr Star ⭐
+              <button type="button" id="deductChildStarBtn" class="surface-soft px-3 py-3 sm:py-3.5 rounded-2xl text-xs font-extrabold tap-btn" title="Undo 1 Star">-1</button>
+              <button type="button" id="awardChildStarBtn" class="primary-btn px-3 sm:px-4 py-3 sm:py-3.5 rounded-2xl text-xs font-extrabold tap-btn shadow-sm">
+                +1 Star ⭐
               </button>
             </div>
           </div>

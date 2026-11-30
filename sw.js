@@ -1,4 +1,4 @@
-const CACHE = 'rijal-al-fajr-0050fff504';
+const CACHE = 'rijal-al-fajr-bb4d329317';
 const OFFLINE_URL = './index.html';
 const ASSETS = [
   "./",

@@ -172,6 +172,8 @@ def discover_assets(project_dir, priority_entries):
         for file in sorted(files):
             if file in SKIP_FILES:
                 continue
+            if re.search(r"_\d{2}_\d{2}_[AP]M\d*\.(png|jpg|jpeg)$", file, re.IGNORECASE):
+                continue
             ext = os.path.splitext(file)[1].lower()
             if ext not in ALLOWED_ASSET_EXTS:
                 continue
