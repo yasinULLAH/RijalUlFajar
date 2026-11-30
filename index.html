@@ -300,7 +300,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="hidden min-[900px]:flex flex-col justify-between sticky top-0 h-screen p-4 border-r" style="background: var(--bg-surface); border-color: var(--border-subtle);">
+    <aside class="hidden min-[900px]:flex flex-col justify-between sticky top-0 h-screen p-4 border-e" style="background: var(--bg-surface); border-color: var(--border-subtle);">
       <div>
         <div class="flex items-center gap-3 px-2 py-2 mb-6">
           <div class="w-11 h-11 rounded-2xl hero-dawn flex items-center justify-center text-white shadow-sm shrink-0">
@@ -417,7 +417,7 @@
                   <div class="text-[28px] leading-tight sm:text-4xl font-extrabold tracking-tight tabular-nums mt-0.5" id="heroCountdownClock">--:--:--</div>
                   <div class="text-[11px] text-emerald-100/90 mt-0.5 truncate" id="heroNextPrayerSub"></div>
                 </div>
-                <div class="text-right bg-white/12 backdrop-blur-md rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-white/15 shrink-0">
+                <div class="text-end bg-white/12 backdrop-blur-md rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-white/15 shrink-0">
                   <div class="text-[10px] sm:text-[11px] text-emerald-100 font-medium" data-i18n="currentStreak">Fajr Streak</div>
                   <div class="flex items-center justify-end gap-1 mt-0.5">
                     <span class="text-xl sm:text-2xl font-extrabold tabular-nums" id="heroStreakNum">0</span>
@@ -508,20 +508,20 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <label class="surface-soft px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-2 cursor-pointer tap-btn">
-                <span class="text-xs font-semibold flex items-center gap-1.5"><span>⭐</span><span data-i18n="toggleTakbir">Takbir Ula</span></span>
+              <label class="surface-soft px-2.5 sm:px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-1.5 cursor-pointer tap-btn">
+                <span class="text-xs font-semibold flex items-center gap-1.5 min-w-0 leading-tight"><span class="shrink-0">⭐</span><span class="truncate" data-i18n="toggleTakbir">Takbir Ula</span></span>
                 <input type="checkbox" id="chkTakbir" class="w-4 h-4 accent-emerald-700 rounded shrink-0" />
               </label>
-              <label class="surface-soft px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-2 cursor-pointer tap-btn">
-                <span class="text-xs font-semibold flex items-center gap-1.5"><span>🌙</span><span data-i18n="toggleSunnah">2 Sunnah</span></span>
+              <label class="surface-soft px-2.5 sm:px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-1.5 cursor-pointer tap-btn">
+                <span class="text-xs font-semibold flex items-center gap-1.5 min-w-0 leading-tight"><span class="shrink-0">🌙</span><span class="truncate" data-i18n="toggleSunnah">2 Sunnah</span></span>
                 <input type="checkbox" id="chkSunnah" class="w-4 h-4 accent-emerald-700 rounded shrink-0" />
               </label>
-              <label class="surface-soft px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-2 cursor-pointer tap-btn">
-                <span class="text-xs font-semibold flex items-center gap-1.5"><span>📿</span><span data-i18n="toggleAdhkar">Adhkar</span></span>
+              <label class="surface-soft px-2.5 sm:px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-1.5 cursor-pointer tap-btn">
+                <span class="text-xs font-semibold flex items-center gap-1.5 min-w-0 leading-tight"><span class="shrink-0">📿</span><span class="truncate" data-i18n="toggleAdhkar">Adhkar</span></span>
                 <input type="checkbox" id="chkAdhkar" class="w-4 h-4 accent-emerald-700 rounded shrink-0" />
               </label>
-              <label class="surface-soft px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-2 cursor-pointer tap-btn">
-                <span class="text-xs font-semibold flex items-center gap-1.5"><span>☀️</span><span data-i18n="toggleIshraq">Ishraq / Duha</span></span>
+              <label class="surface-soft px-2.5 sm:px-3 py-2.5 min-h-[44px] flex items-center justify-between gap-1.5 cursor-pointer tap-btn">
+                <span class="text-xs font-semibold flex items-center gap-1.5 min-w-0 leading-tight"><span class="shrink-0">☀️</span><span class="truncate" data-i18n="toggleIshraq">Ishraq / Duha</span></span>
                 <input type="checkbox" id="chkIshraq" class="w-4 h-4 accent-emerald-700 rounded shrink-0" />
               </label>
             </div>
@@ -600,9 +600,9 @@
             </div>
 
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" id="toggleFastTodayBtn" class="surface-soft py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]" data-i18n="fastingTodayBtn">🌙 Fasting</button>
-              <button type="button" id="toggleSuhoorBtn" class="surface-soft py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]" data-i18n="suhoorDoneBtn">🥣 Suhoor</button>
-              <button type="button" id="toggleTaraweehBtn" class="surface-soft py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]" data-i18n="taraweehDoneBtn">🕌 Taraweeh</button>
+              <button type="button" id="toggleFastTodayBtn" class="surface-soft py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight tap-btn min-h-[44px]" data-i18n="fastingTodayBtn">🌙 Fasting</button>
+              <button type="button" id="toggleSuhoorBtn" class="surface-soft py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight tap-btn min-h-[44px]" data-i18n="suhoorDoneBtn">🥣 Suhoor</button>
+              <button type="button" id="toggleTaraweehBtn" class="surface-soft py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight tap-btn min-h-[44px]" data-i18n="taraweehDoneBtn">🕌 Taraweeh</button>
             </div>
           </div>
 
@@ -672,31 +672,41 @@
                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--brand-primary-soft); border: 1px solid var(--brand-primary);"></span> <span data-i18n="legendHome">Home</span></span>
                 <span class="flex items-center gap-1">⭐ <span data-i18n="toggleTakbir">Takbir Ula</span></span>
               </div>
-              <button type="button" id="resetChallengeStartBtn" class="font-semibold underline" style="color: var(--brand-primary);" data-i18n="restartChallenge">Restart 40-Day Window</button>
+              <button type="button" id="resetChallengeStartBtn" class="font-semibold underline py-1" style="color: var(--brand-primary);" data-i18n="restartChallenge">Restart 40-Day Window</button>
             </div>
           </div>
 
-          <div class="surface-card p-4 flex items-start gap-3">
-            <div class="w-10 h-10 rounded-2xl gold-badge flex items-center justify-center shrink-0 text-lg">✨</div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--brand-gold);" data-i18n="dailyInspiration">Prophetic Motivation</div>
-              <p class="text-xs sm:text-sm font-medium mt-1 leading-relaxed" id="dailyHadithText">
+          <div class="surface-card p-3.5 sm:p-5 space-y-3" id="propheticMotivationCard">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl gold-badge flex items-center justify-center shrink-0 text-base">✨</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold uppercase tracking-wide truncate" style="color: var(--brand-gold);" data-i18n="dailyInspiration">Prophetic Motivation</div>
+                  <div class="text-[11px] font-semibold truncate" style="color: var(--text-muted);" id="hadithSourceLabel">Sahih Muslim</div>
+                </div>
+              </div>
+              <span id="hadithModeBadge" class="gold-badge px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 whitespace-nowrap">Authentic</span>
+            </div>
+
+            <div class="surface-soft p-3 sm:p-3.5 rounded-2xl">
+              <p class="text-[13px] sm:text-sm font-medium leading-relaxed break-words" style="color: var(--text-primary);" id="dailyHadithText">
                 "The two rak'ahs before the dawn (Fajr) prayer are better than this world and all that it contains." — Sahih Muslim
               </p>
-              <div class="flex items-center gap-4 mt-2">
-                <button type="button" id="nextHadithBtn" class="text-[11px] font-bold flex items-center gap-1 tap-btn" style="color: var(--brand-primary);">
-                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                  <span data-i18n="nextReminder">Next Reminder</span>
-                </button>
-                <button type="button" id="openRemindersModalBtn" class="text-[11px] font-bold flex items-center gap-1 tap-btn" style="color: var(--brand-gold);">
-                  <i data-lucide="plus-circle" class="w-3 h-3"></i>
-                  <span data-i18n="manageRemindersBtn">Add / Edit Reminders</span>
-                </button>
-                <button type="button" id="fetchOnlineHadithBtn" class="text-[11px] font-bold flex items-center gap-1 tap-btn" style="color: var(--text-secondary);">
-                  <i data-lucide="globe" class="w-3 h-3"></i>
-                  <span data-i18n="onlineHadithBtn">Fresh Hadith (Online)</span>
-                </button>
-              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <button type="button" id="nextHadithBtn" class="surface-soft px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 tap-btn min-h-[42px] whitespace-nowrap" style="color: var(--brand-primary);">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate" data-i18n="nextReminder">Next Reminder</span>
+              </button>
+              <button type="button" id="fetchOnlineHadithBtn" class="emerald-badge px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 tap-btn min-h-[42px] whitespace-nowrap">
+                <i data-lucide="globe" class="w-3.5 h-3.5 shrink-0" id="fetchOnlineHadithIcon"></i>
+                <span class="truncate" data-i18n="onlineHadithBtn">Fresh Hadith (Online)</span>
+              </button>
+              <button type="button" id="openRemindersModalBtn" class="gold-badge col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 tap-btn min-h-[42px] whitespace-nowrap">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate" data-i18n="manageRemindersBtn">Add / Edit Reminders</span>
+              </button>
             </div>
           </div>
         </section>
@@ -713,18 +723,18 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="surface-card p-3.5 text-center">
+          <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+            <div class="surface-card p-2.5 sm:p-3.5 text-center">
               <div class="text-xl font-extrabold tabular-nums" id="circleTotalCount">0</div>
-              <div class="text-[11px] font-medium" style="color: var(--text-muted);" data-i18n="squadSize">Squad Size</div>
+              <div class="text-[10px] sm:text-[11px] font-medium leading-tight mt-0.5" style="color: var(--text-muted);" data-i18n="squadSize">Squad Size</div>
             </div>
-            <div class="surface-card p-3.5 text-center">
+            <div class="surface-card p-2.5 sm:p-3.5 text-center">
               <div class="text-xl font-extrabold tabular-nums" style="color: var(--brand-gold);" id="circleAwakeCount">0</div>
-              <div class="text-[11px] font-medium" style="color: var(--text-muted);" data-i18n="awakeNow">Awake Today</div>
+              <div class="text-[10px] sm:text-[11px] font-medium leading-tight mt-0.5" style="color: var(--text-muted);" data-i18n="awakeNow">Awake Today</div>
             </div>
-            <div class="surface-card p-3.5 text-center">
+            <div class="surface-card p-2.5 sm:p-3.5 text-center">
               <div class="text-xl font-extrabold tabular-nums" style="color: var(--brand-primary);" id="circleMasjidCount">0</div>
-              <div class="text-[11px] font-medium" style="color: var(--text-muted);" data-i18n="atMasjidNow">At Masjid 🕌</div>
+              <div class="text-[10px] sm:text-[11px] font-medium leading-tight mt-0.5" style="color: var(--text-muted);" data-i18n="atMasjidNow">At Masjid 🕌</div>
             </div>
           </div>
 
@@ -734,15 +744,15 @@
                 <span>🚶‍♂️</span>
                 <span data-i18n="meetupTitle">Dawn Walk & Meetup Plan</span>
               </h3>
-              <span class="emerald-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold" id="meetupTimeBadge">Leave 05:35</span>
+              <span class="emerald-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 whitespace-nowrap" id="meetupTimeBadge">Leave 05:35</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input type="text" id="meetupSpotInput" class="input-field text-xs sm:col-span-2" data-i18n-placeholder="meetupPlaceholder" placeholder="Meeting point (e.g., Main Gate / Street Corner)" />
               <input type="time" id="meetupTimeInput" class="input-field text-xs font-bold" value="05:35" />
             </div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px]" style="color: var(--text-muted);" data-i18n="meetupNote">Saved locally & auto-included in your WhatsApp wake-up broadcast.</span>
-              <button type="button" id="saveMeetupBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn shrink-0" data-i18n="savePlan">Save Plan</button>
+              <span class="text-[11px] leading-snug" style="color: var(--text-muted);" data-i18n="meetupNote">Saved locally & auto-included in your WhatsApp wake-up broadcast.</span>
+              <button type="button" id="saveMeetupBtn" class="emerald-badge px-3.5 py-2 rounded-xl text-xs font-bold tap-btn shrink-0 min-h-[38px] whitespace-nowrap" data-i18n="savePlan">Save Plan</button>
             </div>
             <div id="meetupWeatherAdvisory" class="hidden surface-soft px-3 py-2 text-[11px] flex items-center justify-between gap-2">
               <span id="meetupWeatherText">Checking dawn weather...</span>
@@ -782,8 +792,8 @@
                 <span data-i18n="sendWhatsapp">Share on WhatsApp</span>
               </button>
             </div>
-            <button type="button" id="openSyncModalBtn" class="w-full emerald-badge py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
-              <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <button type="button" id="openSyncModalBtn" class="w-full emerald-badge py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-center leading-snug tap-btn min-h-[42px]">
+              <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
               <span data-i18n="syncMasjidSquadBtn">Share / Import Masjid & Meetup Code (Zero-Server)</span>
             </button>
           </div>
@@ -805,15 +815,15 @@
           <div id="kidsDetailCard" class="surface-card p-4 sm:p-5 space-y-4"></div>
 
           <div class="surface-card p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
+            <div class="flex items-start sm:items-center justify-between gap-2">
+              <div class="min-w-0">
                 <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
                   <span>🎁</span>
                   <span data-i18n="rewardShopTitle">Fajr Star Rewards</span>
                 </h3>
                 <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="rewardShopSub">Celebrate consistency with family treats and meaningful gifts</p>
               </div>
-              <button type="button" id="openAddRewardBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn" data-i18n="newRewardBtn">+ New Reward</button>
+              <button type="button" id="openAddRewardBtn" class="emerald-badge px-3 py-2 rounded-xl text-xs font-bold tap-btn shrink-0 whitespace-nowrap" data-i18n="newRewardBtn">+ New Reward</button>
             </div>
             <div id="kidsRewardsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             <div id="kidsRedemptionHistory" class="text-[11px] space-y-1 pt-1"></div>
@@ -842,7 +852,7 @@
                 </h3>
                 <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="halqaSub">Record daily Surahs memorized or recited by your kids' dawn circle</p>
               </div>
-              <button type="button" id="halqaToggleAllBtn" class="hidden text-[11px] font-bold underline" style="color: var(--brand-primary);" data-i18n="showAll">Show all</button>
+              <button type="button" id="halqaToggleAllBtn" class="hidden text-[11px] font-bold underline shrink-0 whitespace-nowrap" style="color: var(--brand-primary);" data-i18n="showAll">Show all</button>
             </div>
             <form id="halqaForm" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <select id="halqaChildSelect" class="input-field text-xs font-semibold"></select>
@@ -886,12 +896,12 @@
 
         <section id="view-ibadah" class="tab-view space-y-4">
           <div class="surface-card p-1.5 grid grid-cols-3 sm:grid-cols-6 gap-1" id="ibadahSubNav">
-            <button type="button" data-isub="adhkar" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold nav-pill-active tap-btn" data-i18n="subAdhkar">📿 Adhkar</button>
-            <button type="button" data-isub="tasbih" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subTasbih">🧿 Tasbih</button>
-            <button type="button" data-isub="sleep" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subSleep">😴 Sleep</button>
-            <button type="button" data-isub="alarm" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subAlarm">⏰ Alarm</button>
-            <button type="button" data-isub="quran" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subQuran">📖 Quran</button>
-            <button type="button" data-isub="knowledge" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="subKnowledge">📡 Feeds & Qada</button>
+            <button type="button" data-isub="adhkar" class="isub-btn py-2 px-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight min-h-[42px] nav-pill-active tap-btn" data-i18n="subAdhkar">📿 Adhkar</button>
+            <button type="button" data-isub="tasbih" class="isub-btn py-2 px-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight min-h-[42px] tap-btn" style="color: var(--text-secondary);" data-i18n="subTasbih">🧿 Tasbih</button>
+            <button type="button" data-isub="sleep" class="isub-btn py-2 px-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight min-h-[42px] tap-btn" style="color: var(--text-secondary);" data-i18n="subSleep">😴 Sleep</button>
+            <button type="button" data-isub="alarm" class="isub-btn py-2 px-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight min-h-[42px] tap-btn" style="color: var(--text-secondary);" data-i18n="subAlarm">⏰ Alarm</button>
+            <button type="button" data-isub="quran" class="isub-btn py-2 px-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight min-h-[42px] tap-btn" style="color: var(--text-secondary);" data-i18n="subQuran">📖 Quran</button>
+            <button type="button" data-isub="knowledge" class="isub-btn py-2 px-1.5 rounded-2xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight min-h-[42px] tap-btn" style="color: var(--text-secondary);" data-i18n="subKnowledge">📡 Feeds & Qada</button>
           </div>
 
           <div id="isub-adhkar" class="space-y-3">
@@ -1165,12 +1175,12 @@
                 </select>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="loadSurahBtn" class="primary-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 tap-btn">
-                  <i data-lucide="book-open" class="w-4 h-4"></i>
+              <div class="grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                <button type="button" id="loadSurahBtn" class="primary-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-btn min-h-[42px]">
+                  <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
                   <span data-i18n="loadSurahBtn">Load Surah / Ayah</span>
                 </button>
-                <button type="button" id="addQuranReadToTodayBtn" class="emerald-badge px-3.5 py-2.5 rounded-xl text-xs font-bold tap-btn">
+                <button type="button" id="addQuranReadToTodayBtn" class="emerald-badge px-3.5 py-2.5 rounded-xl text-xs font-bold tap-btn min-h-[42px] text-center">
                   +2 Pages to Today's Fajr
                 </button>
               </div>
@@ -1258,15 +1268,15 @@
             </div>
 
             <div class="surface-card p-4 sm:p-5 space-y-3" id="asmaCardSection">
-              <div class="flex items-center justify-between gap-2">
-                <div>
+              <div class="flex items-start sm:items-center justify-between gap-2">
+                <div class="min-w-0">
                   <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
                     <span>✨</span>
                     <span data-i18n="asmaTitle">Asma ul-Husna (99 Names of Allah)</span>
                   </h3>
                   <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="asmaSub">Daily name reflection — synced via AlAdhan API with offline backup</p>
                 </div>
-                <button type="button" id="nextAsmaBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn">Next Name</button>
+                <button type="button" id="nextAsmaBtn" class="emerald-badge px-3 py-2 rounded-xl text-xs font-bold tap-btn shrink-0 whitespace-nowrap">Next Name</button>
               </div>
               <div class="surface-soft p-4 text-center space-y-1" id="asmaHighlightBox">
                 <div class="font-arabic text-3xl font-bold" style="color: var(--brand-primary);" id="asmaArabic">الرَّحْمَنُ</div>
@@ -1288,7 +1298,7 @@
                 </div>
                 <span id="qadaCompletedBadge" class="emerald-badge px-2.5 py-1 rounded-full text-[11px] font-bold">0 Made Up</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2" id="qadaPrayersGrid"></div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="qadaPrayersGrid"></div>
               <div class="surface-soft p-3 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 text-xs">
                   <span class="font-bold">Quick Add Months:</span>
@@ -1358,15 +1368,15 @@
           </div>
 
           <div class="surface-card p-4 sm:p-5 space-y-3" id="islamicEventsCard">
-            <div class="flex items-center justify-between gap-2">
-              <div>
+            <div class="flex items-start sm:items-center justify-between gap-2">
+              <div class="min-w-0">
                 <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
                   <span>🗓️</span>
                   <span data-i18n="islamicCalendarTitle">Hijri Calendar & Upcoming Islamic Dates</span>
                 </h3>
                 <p class="text-[11px]" style="color: var(--text-muted);" id="islamicMonthSub">Ramadan, White Days (13th–15th), Arafah & Ashura reminders</p>
               </div>
-              <button type="button" id="refreshHijriEventsBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn">Sync Hijri</button>
+              <button type="button" id="refreshHijriEventsBtn" class="emerald-badge px-3 py-2 rounded-xl text-xs font-bold tap-btn shrink-0 whitespace-nowrap">Sync Hijri</button>
             </div>
             <div id="islamicEventsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
           </div>
@@ -1402,20 +1412,20 @@
           </div>
 
           <div class="surface-card p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="min-w-0">
                 <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
                   <span>🕌</span>
                   <span data-i18n="masjidHubTitle">Local Masjid Hub</span>
                 </h3>
                 <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="masjidHubSub">Track Fajr Jama'at times, kids circles & post-Fajr Quran halaqat</p>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="findNearbyMasajidBtn" class="surface-soft px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 tap-btn" title="Discover nearby mosques via OpenStreetMap">
-                  <i data-lucide="radar" class="w-3.5 h-3.5" style="color: var(--brand-primary);"></i>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="findNearbyMasajidBtn" class="surface-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 tap-btn whitespace-nowrap" title="Discover nearby mosques via OpenStreetMap">
+                  <i data-lucide="radar" class="w-3.5 h-3.5 shrink-0" style="color: var(--brand-primary);"></i>
                   <span data-i18n="findNearbyBtn">Nearby (OSM)</span>
                 </button>
-                <button type="button" id="openAddMosqueBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn" data-i18n="addMasjidBtn">+ Add Masjid</button>
+                <button type="button" id="openAddMosqueBtn" class="emerald-badge px-3 py-2 rounded-xl text-xs font-bold tap-btn whitespace-nowrap" data-i18n="addMasjidBtn">+ Add Masjid</button>
               </div>
             </div>
             <div id="nearbyMasajidResults" class="hidden surface-soft p-3 space-y-2 text-xs"></div>
@@ -1423,12 +1433,12 @@
           </div>
 
           <div class="surface-card p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+            <div class="flex items-start sm:items-center justify-between gap-2">
+              <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2 min-w-0">
                 <span>🌍</span>
                 <span data-i18n="storyTitle">The Story of Rijal al-Fajr (رجال الفجر)</span>
               </h3>
-              <span class="gold-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold" data-i18n="verifiedOrigin">Verified Origin</span>
+              <span class="gold-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 whitespace-nowrap" data-i18n="verifiedOrigin">Verified Origin</span>
             </div>
             <p class="text-xs leading-relaxed" style="color: var(--text-secondary);" data-i18n="storyBody">
               Started roughly four years ago at Masjid Abi Bakr al-Siddiq in Bordj Bou Arréridj, eastern Algeria, by Quran teacher Omar Aissaoui with a handful of children from his Quran circle. After videos went viral, the movement spread across the Muslim world under local names including Nashama al-Fajr (Jordan), Fursan al-Fajr (Morocco), and Rijalat al-Fajr (Egypt), reaching Qatar, Syria, Palestine, Turkey, India, Pakistan, Ethiopia, and beyond.
@@ -1659,7 +1669,7 @@
   </div>
 
   <div id="rewardModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="rewardModal">
-    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
+    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-base" data-i18n="rewardModalTitle">Add Kid Reward Goal</h3>
         <button type="button" data-close-modal="rewardModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
@@ -3149,6 +3159,8 @@
         circleFilter: 'all',
         selectedChildId: null,
         hadithIdx: 0,
+        activeOnlineHadith: null,
+        lastOnlineHadithKey: '',
         chartDays: 14,
         halqaShowAll: false,
         liveCompassOn: false,
@@ -3542,9 +3554,7 @@
         const headerTitle = document.getElementById('headerTitle');
         if (headerTitle) headerTitle.textContent = t('appTitle');
 
-        const hadithList = getAllHadiths();
-        const hText = document.getElementById('dailyHadithText');
-        if (hText) hText.textContent = hadithList[state.hadithIdx % hadithList.length];
+        renderPropheticMotivation();
 
         const now = new Date();
         const greg = now.toLocaleDateString(lang === 'ar' ? 'ar-SA' : (lang === 'ur' ? 'ur-PK' : 'en-US'), {
@@ -3567,6 +3577,42 @@
         syncInstallButtonsVisibility();
         updateOnlineDot();
         if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function renderPropheticMotivation() {
+        const lang = state.profile.lang || 'en';
+        const hText = document.getElementById('dailyHadithText');
+        const hSource = document.getElementById('hadithSourceLabel');
+        const hBadge = document.getElementById('hadithModeBadge');
+        if (!hText) return;
+
+        hText.classList.remove('font-arabic', 'font-urdu');
+        if (lang === 'ar') hText.classList.add('font-arabic');
+        else if (lang === 'ur') hText.classList.add('font-urdu');
+
+        if (state.activeOnlineHadith && state.activeOnlineHadith.lang === lang) {
+          hText.textContent = state.activeOnlineHadith.text;
+          if (hSource) hSource.textContent = state.activeOnlineHadith.source;
+          if (hBadge) {
+            hBadge.textContent = state.activeOnlineHadith.fromCache ? 'Cached Online' : 'Online Synced';
+            hBadge.className = 'emerald-badge px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 whitespace-nowrap';
+          }
+          return;
+        }
+
+        const base = HADITHS[lang] || HADITHS.en;
+        const custom = Array.isArray(state.profile.customHadiths) ? state.profile.customHadiths.map(h => h.text).filter(Boolean) : [];
+        const all = [...base, ...custom];
+        const idx = state.hadithIdx % all.length;
+        const raw = all[idx] || '';
+        const isCustom = idx >= base.length;
+        const parts = raw.split(/\s+—\s+/);
+        hText.textContent = parts[0] || raw;
+        if (hSource) hSource.textContent = parts[1] || (isCustom ? 'Personal Reminder' : 'Authentic Hadith');
+        if (hBadge) {
+          hBadge.textContent = isCustom ? 'Custom' : 'Authentic';
+          hBadge.className = 'gold-badge px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 whitespace-nowrap';
+        }
       }
 
       function getAllHadiths() {
@@ -3774,12 +3820,12 @@
         const clearBtn = document.getElementById('clearTodayCheckinBtn');
 
         if (saved && saved.prayedFajr) {
-          badge.className = 'emerald-badge px-2.5 py-1 rounded-full text-[11px] font-bold';
+          badge.className = 'emerald-badge px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 whitespace-nowrap';
           badge.textContent = t('badgeLogged');
           sub.textContent = t('todayLoggedSub');
           clearBtn?.classList.remove('hidden');
         } else {
-          badge.className = 'gold-badge px-2.5 py-1 rounded-full text-[11px] font-bold';
+          badge.className = 'gold-badge px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 whitespace-nowrap';
           badge.textContent = t('badgeReady');
           sub.textContent = t('todayReadySub');
           clearBtn?.classList.add('hidden');
@@ -4020,13 +4066,13 @@
                 <div class="text-xs mt-0.5" style="color: var(--text-secondary);">🔥 ${child.streak || 0}-day streak • ${child.totalFajrs || 0} total Fajrs</div>
               </div>
             </div>
-            <div class="grid grid-cols-3 sm:flex items-center gap-2 w-full sm:w-auto">
-              <div class="surface-soft px-3 py-2 sm:px-4 sm:py-2.5 text-center">
-                <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--brand-gold);">⭐ ${stars}</div>
-                <div class="text-[10px] font-bold uppercase" style="color: var(--text-muted);">Star Bank</div>
+            <div class="grid grid-cols-12 sm:flex items-center gap-2 w-full sm:w-auto">
+              <div class="col-span-5 surface-soft px-2.5 py-2 sm:px-4 sm:py-2.5 text-center">
+                <div class="text-lg sm:text-2xl font-extrabold tabular-nums whitespace-nowrap" style="color: var(--brand-gold);">⭐ ${stars}</div>
+                <div class="text-[10px] font-bold uppercase whitespace-nowrap" style="color: var(--text-muted);">Star Bank</div>
               </div>
-              <button type="button" id="deductChildStarBtn" class="surface-soft px-3 py-3 sm:py-3.5 rounded-2xl text-xs font-extrabold tap-btn" title="Undo 1 Star">-1</button>
-              <button type="button" id="awardChildStarBtn" class="primary-btn px-3 sm:px-4 py-3 sm:py-3.5 rounded-2xl text-xs font-extrabold tap-btn shadow-sm">
+              <button type="button" id="deductChildStarBtn" class="col-span-2 surface-soft px-2 sm:px-3 py-3 sm:py-3.5 rounded-2xl text-xs font-extrabold tap-btn min-h-[44px]" title="Undo 1 Star">-1</button>
+              <button type="button" id="awardChildStarBtn" class="col-span-5 primary-btn px-2.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl text-xs font-extrabold tap-btn shadow-sm min-h-[44px] whitespace-nowrap">
                 +1 Star ⭐
               </button>
             </div>
@@ -4224,7 +4270,7 @@
                 <div class="font-extrabold text-xs sm:text-sm">${escapeHtml(item.title)}</div>
                 <div class="flex items-center gap-1 shrink-0">
                   <span class="${done ? 'emerald-badge' : 'gold-badge'} px-2.5 py-0.5 rounded-full text-[11px] font-bold">${count} / ${item.target}</span>
-                  ${item.isCustom ? `<button type="button" data-edit-dhikr="${escapeHtml(item.id)}" class="w-6 h-6 rounded-lg surface-soft flex items-center justify-center text-[11px] tap-btn" title="Edit">✏️</button><button type="button" data-delete-dhikr="${escapeHtml(item.id)}" class="w-6 h-6 rounded-lg surface-soft text-rose-500 flex items-center justify-center text-[11px] font-bold tap-btn" title="Delete">✕</button>` : ''}
+                  ${item.isCustom ? `<button type="button" data-edit-dhikr="${escapeHtml(item.id)}" class="w-8 h-8 rounded-lg surface-soft flex items-center justify-center text-xs tap-btn" title="Edit">✏️</button><button type="button" data-delete-dhikr="${escapeHtml(item.id)}" class="w-8 h-8 rounded-lg surface-soft text-rose-500 flex items-center justify-center text-xs font-bold tap-btn" title="Delete">✕</button>` : ''}
                 </div>
               </div>
               <div class="font-arabic text-right text-lg sm:text-xl leading-loose whitespace-pre-line" dir="rtl" style="color: var(--text-primary);">${escapeHtml(item.arabic)}</div>
@@ -4407,9 +4453,9 @@
               maintainAspectRatio: false,
               plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 11 } } } },
               scales: {
-                x: { ticks: { color: textColor, maxRotation: 0 }, grid: { color: gridColor } },
+                x: { ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 7 }, grid: { color: gridColor } },
                 y: { beginAtZero: true, max: 3, ticks: { stepSize: 1, color: textColor }, grid: { color: gridColor } },
-                y1: { beginAtZero: true, position: 'right', ticks: { color: textColor }, grid: { drawOnChartArea: false } }
+                y1: { beginAtZero: true, suggestedMax: 4, position: 'right', ticks: { precision: 0, color: textColor }, grid: { drawOnChartArea: false } }
               }
             }
           });
@@ -4676,14 +4722,14 @@
           const shownVal = overrides[s.key] || (effPt[s.key] ? effPt[s.key].h24 : basePt[s.key].h24);
           return `
           <div class="surface-soft p-2.5 grid grid-cols-12 items-center gap-2">
-            <div class="col-span-4 min-w-0">
+            <div class="col-span-12 sm:col-span-4 flex items-center justify-between sm:block min-w-0">
               <div class="text-xs font-extrabold truncate">${s.label}</div>
               <div class="text-[10px]" style="color: var(--text-muted);">Auto: ${basePt[s.key].h12}</div>
             </div>
-            <div class="col-span-5">
+            <div class="col-span-8 sm:col-span-5">
               <input type="time" data-pt-override="${s.key}" data-initial-h24="${shownVal}" data-dirty="${overrides[s.key] ? '1' : '0'}" value="${shownVal}" class="input-field text-xs py-1.5" />
             </div>
-            <div class="col-span-3">
+            <div class="col-span-4 sm:col-span-3">
               <input type="number" data-pt-offset="${s.key}" value="${offsets[s.key] || 0}" min="-120" max="120" class="input-field text-xs py-1.5 text-center" placeholder="±m" title="Minute offset" />
             </div>
           </div>`;
@@ -4725,9 +4771,9 @@
         el.innerHTML = list.map(r => `
           <div class="surface-soft p-2.5 flex items-start justify-between gap-2">
             <div class="flex-1 leading-relaxed">${escapeHtml(r.text)}</div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-edit-reminder="${escapeHtml(r.id)}" class="px-1.5 py-0.5 rounded bg-white/10 tap-btn">✏️</button>
-              <button type="button" data-delete-reminder="${escapeHtml(r.id)}" class="px-1.5 py-0.5 rounded text-rose-500 font-bold tap-btn">✕</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-edit-reminder="${escapeHtml(r.id)}" class="w-8 h-8 rounded-lg surface-card flex items-center justify-center tap-btn" title="Edit">✏️</button>
+              <button type="button" data-delete-reminder="${escapeHtml(r.id)}" class="w-8 h-8 rounded-lg surface-card text-rose-500 font-bold flex items-center justify-center tap-btn" title="Delete">✕</button>
             </div>
           </div>`).join('');
       }
@@ -5082,6 +5128,9 @@
           e.preventDefault();
           const ds = document.getElementById('dayLogDateInput').value;
           const prev = state.checkins[ds];
+          const fallbackDaily = ds === getTodayStr()
+            ? (state.draftCheckin.dailyPrayers || { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' })
+            : { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' };
           const rec = {
             date: ds,
             prayedFajr: true,
@@ -5093,6 +5142,7 @@
             quranPages: Math.max(0, parseInt(document.getElementById('dayLogQuranInput').value, 10) || 0),
             companionIds: Array.isArray(prev?.companionIds) ? prev.companionIds : [],
             note: document.getElementById('dayLogNoteInput').value.trim(),
+            dailyPrayers: prev?.dailyPrayers ? { ...prev.dailyPrayers } : fallbackDaily,
             timestamp: prev?.timestamp || Date.now()
           };
           await dbLayer.put('checkins', rec);
@@ -5106,7 +5156,8 @@
               ishraqDone: rec.ishraqDone,
               quranPages: rec.quranPages,
               companionIds: [...rec.companionIds],
-              note: rec.note
+              note: rec.note,
+              dailyPrayers: { ...rec.dailyPrayers }
             };
           }
           closeModal('dayLogModal');
@@ -5148,8 +5199,12 @@
 
         document.getElementById('nextHadithBtn').addEventListener('click', () => {
           const list = getAllHadiths();
-          state.hadithIdx = (state.hadithIdx + 1) % list.length;
-          document.getElementById('dailyHadithText').textContent = list[state.hadithIdx];
+          if (state.activeOnlineHadith) {
+            state.activeOnlineHadith = null;
+          } else {
+            state.hadithIdx = (state.hadithIdx + 1) % list.length;
+          }
+          renderPropheticMotivation();
         });
 
         document.getElementById('openRemindersModalBtn').addEventListener('click', () => {
@@ -5171,6 +5226,8 @@
             if (item) item.text = text;
           } else {
             state.profile.customHadiths.push({ id: 'rem_' + Date.now(), text });
+            state.activeOnlineHadith = null;
+            state.hadithIdx = Math.max(0, getAllHadiths().length - 1);
           }
           await dbLayer.put('profile', state.profile);
           document.getElementById('reminderForm').reset();
@@ -5988,10 +6045,10 @@
               companionIds: circleList.slice(0, 2).map(m => m.id),
               note: i % 3 === 0 ? 'Surah Al-Mulk after Fajr' : '',
               dailyPrayers: {
-                dhuhr: 'masjid-jamaat',
-                asr: i % 2 === 0 ? 'masjid-jamaat' : 'on-time',
-                maghrib: 'masjid-jamaat',
-                isha: 'masjid-jamaat'
+                dhuhr: 'masjid',
+                asr: i % 2 === 0 ? 'masjid' : 'home',
+                maghrib: 'masjid',
+                isha: 'masjid'
               },
               timestamp: Date.now() - i * 86400000
             };
@@ -6010,6 +6067,7 @@
               childId: firstKid ? firstKid.id : null,
               childName: firstKid ? firstKid.name : 'All Halqa / Circle',
               surah: 'Surah Al-Mulk (1–15)',
+              lessonType: 'reviewed',
               status: 'Reviewed',
               timestamp: Date.now() - 86400000
             });
@@ -6198,14 +6256,15 @@
         { q: 'Which blessed month has Laylatul Qadr and daily fasting?', opts: ['Muharram', 'Ramadan', 'Shawwal'], ans: 1 }
       ];
 
-      async function fetchJsonWithCache(cacheKey, url, ttlMs = 3600000, fetchOpts = {}) {
+      async function fetchJsonWithCache(cacheKey, url, ttlMs = 3600000, fetchOpts = {}, validateFn = null) {
         const cached = await dbLayer.get('onlineCache', cacheKey);
         const now = Date.now();
-        if (cached && cached.data && (now - (cached.updatedAt || 0) < ttlMs)) {
+        const cacheValid = cached && cached.data && (!validateFn || validateFn(cached.data));
+        if (cacheValid && (now - (cached.updatedAt || 0) < ttlMs)) {
           return { data: cached.data, fromCache: true };
         }
         if (state.profile.onlineEnabled === false || !navigator.onLine) {
-          return cached ? { data: cached.data, fromCache: true, offline: true } : { data: null, offline: true };
+          return cacheValid ? { data: cached.data, fromCache: true, offline: true } : { data: null, offline: true };
         }
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 7000);
@@ -6214,11 +6273,12 @@
           clearTimeout(timer);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const json = await res.json();
+          if (validateFn && !validateFn(json)) throw new Error('Invalid payload');
           await dbLayer.put('onlineCache', { key: cacheKey, data: json, updatedAt: now });
           return { data: json, fromCache: false };
         } catch (err) {
           clearTimeout(timer);
-          if (cached && cached.data) return { data: cached.data, fromCache: true, stale: true };
+          if (cacheValid) return { data: cached.data, fromCache: true, stale: true };
           return { data: null, error: true };
         }
       }
@@ -6243,13 +6303,20 @@
         const heroBadge = document.getElementById('heroWeatherBadge');
         const meetupBox = document.getElementById('meetupWeatherAdvisory');
         const meetupTxt = document.getElementById('meetupWeatherText');
-        if (!res.data || !res.data.hourly) return;
+        const temps = res.data?.hourly?.temperature_2m;
+        const codes = res.data?.hourly?.weather_code;
+        if (!Array.isArray(temps) || temps.length === 0 || !Array.isArray(codes) || codes.length === 0) {
+          if (forceRefresh) showToast('Weather unavailable right now');
+          return;
+        }
 
         const fajrHour = state.prayerTimes ? Math.floor(state.prayerTimes.fajr.totalMin / 60) : 5;
-        const idx = Math.min((res.data.hourly.temperature_2m || []).length - 1, Math.max(0, fajrHour));
-        const temp = Math.round(res.data.hourly.temperature_2m[idx]);
-        const code = res.data.hourly.weather_code[idx];
-        const meta = weatherCodeToMeta(code);
+        const idx = Math.min(temps.length - 1, Math.max(0, fajrHour));
+        const rawTemp = temps[idx];
+        const rawCode = codes[idx];
+        if (!Number.isFinite(rawTemp)) return;
+        const temp = Math.round(rawTemp);
+        const meta = weatherCodeToMeta(Number.isFinite(rawCode) ? rawCode : 0);
 
         if (heroBadge) {
           heroBadge.textContent = `${meta.icon} Dawn ${temp}°C`;
@@ -6259,6 +6326,7 @@
           meetupTxt.textContent = `${meta.icon} Fajr Weather: ${temp}°C (${meta.label}) — ${meta.tip}`;
           meetupBox.classList.remove('hidden');
         }
+        if (forceRefresh) showToast('Dawn weather updated!');
       }
 
       /* --- 10.2 Ramadan & Sunnah Fasting Companion --- */
@@ -6321,7 +6389,7 @@
         const styleBtn = (id, active) => {
           const b = document.getElementById(id);
           if (!b) return;
-          b.className = `${active ? 'primary-btn' : 'surface-soft'} py-2.5 px-2 rounded-xl text-xs font-bold tap-btn min-h-[42px]`;
+          b.className = `${active ? 'primary-btn' : 'surface-soft'} py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center text-center leading-tight tap-btn min-h-[44px]`;
         };
         styleBtn('toggleFastTodayBtn', !!log.fasted);
         styleBtn('toggleSuhoorBtn', !!log.suhoor);
@@ -6338,23 +6406,84 @@
         renderFastingCard();
       }
 
-      /* --- 10.3 Online Fresh Hadith (fawazahmed0 Hadith API) --- */
+      const ONLINE_FAJR_HADITHS = [
+        { book: 'bukhari', id: 555, label: 'Sahih al-Bukhari #555' },
+        { book: 'bukhari', id: 574, label: 'Sahih al-Bukhari #574' },
+        { book: 'bukhari', id: 645, label: 'Sahih al-Bukhari #645' },
+        { book: 'bukhari', id: 647, label: 'Sahih al-Bukhari #647' },
+        { book: 'bukhari', id: 657, label: 'Sahih al-Bukhari #657' },
+        { book: 'bukhari', id: 662, label: 'Sahih al-Bukhari #662' },
+        { book: 'muslim', id: 1477, label: 'Sahih Muslim #1477' },
+        { book: 'muslim', id: 1488, label: 'Sahih Muslim #1488' },
+        { book: 'muslim', id: 1491, label: 'Sahih Muslim #1491' },
+        { book: 'muslim', id: 1493, label: 'Sahih Muslim #1493' },
+        { book: 'muslim', id: 1518, label: 'Sahih Muslim #1518' },
+        { book: 'muslim', id: 1688, label: 'Sahih Muslim #1688' }
+      ];
+
+      function isValidHadithPayload(json) {
+        const raw = json?.hadiths?.[0]?.text;
+        if (typeof raw !== 'string') return false;
+        const txt = raw.trim();
+        if (txt.length < 45) return false;
+        if (/chain of transmitters|like this has been narrated/i.test(txt)) return false;
+        return true;
+      }
+
+      function formatHadithText(raw) {
+        let s = String(raw || '').replace(/\s+/g, ' ').trim();
+        s = s.replace(/([a-zA-Z0-9\)]):([A-Za-z"'])/g, '$1: $2');
+        const quoteCount = (s.match(/"/g) || []).length;
+        if (quoteCount % 2 === 1 && !s.endsWith('"')) s += '"';
+        if (!/[.!?؟»"]$/.test(s)) s += '.';
+        return s;
+      }
+
       async function fetchOnlineHadith() {
+        const btn = document.getElementById('fetchOnlineHadithBtn');
+        const icon = document.getElementById('fetchOnlineHadithIcon');
+        if (btn && btn.disabled) return;
         const lang = state.profile.lang || 'en';
-        const edition = lang === 'ur' ? 'urd-muslim' : (lang === 'ar' ? 'ara-muslim' : 'eng-muslim');
-        const fajrIds = [1484, 1485, 1491, 1492, 1493, 1494, 1495, 1500, 1505];
-        const pick = fajrIds[Math.floor(Math.random() * fajrIds.length)];
-        const url = `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${edition}/${pick}.min.json`;
-        showToast('Fetching authentic Hadith...');
-        const res = await fetchJsonWithCache(`hadith_${edition}_${pick}`, url, 86400000 * 7);
-        const hItem = res.data && Array.isArray(res.data.hadiths) ? res.data.hadiths[0] : null;
-        if (hItem && hItem.text) {
-          const clean = `"${hItem.text.trim()}" — Sahih Muslim (#${pick})`;
-          const el = document.getElementById('dailyHadithText');
-          if (el) el.textContent = clean;
-          showToast(res.fromCache ? 'Loaded cached Hadith!' : 'Fresh Hadith loaded & cached!');
-        } else {
-          showToast('Offline or unavailable — showing local authentic Hadiths');
+        const prefix = lang === 'ur' ? 'urd' : (lang === 'ar' ? 'ara' : 'eng');
+        const candidates = ONLINE_FAJR_HADITHS.filter(item => `${item.book}_${item.id}` !== state.lastOnlineHadithKey);
+        const pick = candidates[Math.floor(Math.random() * candidates.length)] || ONLINE_FAJR_HADITHS[0];
+        const edition = `${prefix}-${pick.book}`;
+        const cacheKey = `hadith_v2_${edition}_${pick.id}`;
+        const primaryUrl = `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${edition}/${pick.id}.min.json`;
+        const fallbackUrl = `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/${edition}/${pick.id}.min.json`;
+
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add('opacity-60');
+        }
+        if (icon) icon.classList.add('animate-spin');
+
+        try {
+          showToast('Fetching authentic Hadith...');
+          let res = await fetchJsonWithCache(cacheKey, primaryUrl, 86400000 * 7, {}, isValidHadithPayload);
+          if (!res.data && !res.offline) {
+            res = await fetchJsonWithCache(cacheKey, fallbackUrl, 86400000 * 7, {}, isValidHadithPayload);
+          }
+          const hItem = res.data && Array.isArray(res.data.hadiths) ? res.data.hadiths[0] : null;
+          if (hItem && hItem.text && isValidHadithPayload(res.data)) {
+            state.lastOnlineHadithKey = `${pick.book}_${pick.id}`;
+            state.activeOnlineHadith = {
+              text: formatHadithText(hItem.text),
+              source: pick.label,
+              lang,
+              fromCache: !!res.fromCache
+            };
+            renderPropheticMotivation();
+            showToast(res.fromCache ? 'Loaded cached Hadith!' : 'Fresh Hadith loaded & cached!');
+          } else {
+            showToast('Offline or unavailable — showing local authentic Hadiths');
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('opacity-60');
+          }
+          if (icon) icon.classList.remove('animate-spin');
         }
       }
 
@@ -6479,7 +6608,7 @@
 
         container.innerHTML = `<div class="surface-soft p-4 text-xs text-center">Loading ${escapeHtml(feed.title)}...</div>`;
         const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-        const res = await fetchJsonWithCache(`rss_${feed.id}`, apiUrl, forceRefresh ? 0 : 3600000 * 3);
+        const res = await fetchJsonWithCache(`rss_${feed.id}`, apiUrl, forceRefresh ? 0 : 3600000 * 3, {}, d => d && d.status !== 'error' && Array.isArray(d.items));
         const items = res.data && Array.isArray(res.data.items) ? res.data.items.slice(0, 10) : [];
         if (items.length === 0) {
           container.innerHTML = `<div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">No cached items yet. Connect online and tap Refresh Feed.</div>`;
@@ -6559,12 +6688,12 @@
         grid.innerHTML = prayers.map(p => {
           const val = Number(state.qada[p.key]) || 0;
           return `
-            <div class="surface-soft p-2.5 text-center space-y-1.5">
+            <div class="surface-soft p-2.5 text-center space-y-1.5 ${p.key === 'fajr' ? 'col-span-2 sm:col-span-1' : ''}">
               <div class="text-xs font-extrabold">${p.label}</div>
               <div class="text-xl font-extrabold tabular-nums" style="color: var(--brand-primary);">${val}</div>
-              <div class="grid grid-cols-2 gap-1">
-                <button type="button" data-qada-dec="${p.key}" class="primary-btn py-1.5 rounded-lg text-[11px] font-bold tap-btn" title="Prayed 1 Qada">-1 ✓</button>
-                <button type="button" data-qada-inc="${p.key}" class="surface-card py-1.5 rounded-lg text-[11px] font-bold tap-btn" title="Add 1 Missed">+1</button>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-qada-dec="${p.key}" class="primary-btn py-1.5 rounded-lg text-[11px] font-bold tap-btn min-h-[36px]" title="Prayed 1 Qada">-1 ✓</button>
+                <button type="button" data-qada-inc="${p.key}" class="surface-card py-1.5 rounded-lg text-[11px] font-bold tap-btn min-h-[36px]" title="Add 1 Missed">+1</button>
               </div>
             </div>`;
         }).join('');
