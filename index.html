@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F6B50" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rijal al-Fajr" />
-  <meta name="description" content="Rijal al-Fajr (رجال الفجر) — Mobile-first Islamic community PWA to wake up for Fajr together with friends, family, and children." />
+  <meta name="description" content="Rijal al-Fajr (رجال الفجر) — Production mobile-first Islamic community PWA to wake up for Fajr together with friends, family, and children." />
   <title>Rijal al-Fajr • رجال الفجر — Dawn Prayer Companion</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +25,7 @@
       --bg-canvas: #F4F7F6;
       --bg-surface: #FFFFFF;
       --bg-surface-2: #EEF3F1;
-      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-glass: rgba(255, 255, 255, 0.90);
       --border-subtle: #E2EAE7;
       --text-primary: #0F172A;
       --text-secondary: #475569;
@@ -36,14 +37,14 @@
       --brand-gold-soft: #FEF3C7;
       --hero-grad: linear-gradient(135deg, #0D5C45 0%, #117A5B 55%, #1A8C6A 100%);
       --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-elevated: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --shadow-elevated: 0 12px 32px rgba(15, 23, 42, 0.14);
     }
 
     [data-theme="fajr-night"] {
       --bg-canvas: #0B1220;
       --bg-surface: #131D31;
       --bg-surface-2: #1A2740;
-      --bg-glass: rgba(19, 29, 49, 0.88);
+      --bg-glass: rgba(19, 29, 49, 0.90);
       --border-subtle: #243352;
       --text-primary: #F1F5F9;
       --text-secondary: #CBD5E1;
@@ -55,14 +56,14 @@
       --brand-gold-soft: rgba(251, 191, 36, 0.16);
       --hero-grad: linear-gradient(135deg, #0F2942 0%, #134E4A 60%, #115E59 100%);
       --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
-      --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.48);
     }
 
     [data-theme="emerald-classic"] {
       --bg-canvas: #ECF3F0;
       --bg-surface: #FFFFFF;
       --bg-surface-2: #E4EFEA;
-      --bg-glass: rgba(255, 255, 255, 0.9);
+      --bg-glass: rgba(255, 255, 255, 0.92);
       --border-subtle: #D2E3DC;
       --text-primary: #0B251E;
       --text-secondary: #37574D;
@@ -74,13 +75,10 @@
       --brand-gold-soft: #FDE68A;
       --hero-grad: linear-gradient(135deg, #064E3B 0%, #047857 55%, #059669 100%);
       --shadow-card: 0 2px 10px rgba(6, 78, 59, 0.06);
-      --shadow-elevated: 0 12px 32px rgba(6, 78, 59, 0.14);
+      --shadow-elevated: 0 12px 32px rgba(6, 78, 59, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -93,19 +91,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-arabic {
-      font-family: 'Amiri', 'Traditional Arabic', serif;
-      line-height: 1.9;
-    }
-
-    .font-urdu {
-      font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Inter', sans-serif;
-      line-height: 2.1;
-    }
-
-    [dir="rtl"] body, [dir="rtl"] .rtl-body {
-      font-family: 'Inter', 'Noto Nastaliq Urdu', 'Amiri', sans-serif;
-    }
+    .font-arabic { font-family: 'Amiri', 'Traditional Arabic', serif; line-height: 1.95; }
+    .font-urdu { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Inter', sans-serif; line-height: 2.1; }
+    [dir="rtl"] body { font-family: 'Inter', 'Noto Nastaliq Urdu', 'Amiri', sans-serif; }
 
     .surface-card {
       background: var(--bg-surface);
@@ -147,35 +135,21 @@
       cursor: pointer;
       user-select: none;
     }
+    .tap-btn:active { transform: scale(0.96); }
 
-    .tap-btn:active {
-      transform: scale(0.96);
-    }
-
-    .tab-view {
-      display: none;
-      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .tab-view.active {
-      display: block;
-    }
+    .tab-view { display: none; animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tab-view.active { display: block; }
 
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .bottom-nav {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-    }
-
-    .safe-top {
-      padding-top: max(0.65rem, env(safe-area-inset-top));
-    }
+    .bottom-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    .safe-top { padding-top: max(0.65rem, env(safe-area-inset-top)); }
 
     .modal-backdrop {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
@@ -192,29 +166,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .nav-pill-active {
-      background: var(--brand-primary-soft);
-      color: var(--brand-primary);
-      font-weight: 700;
-    }
-
-    .primary-btn {
-      background: var(--brand-primary);
-      color: #FFFFFF;
-    }
-    .primary-btn:hover {
-      background: var(--brand-primary-dark);
-    }
-
-    .gold-badge {
-      background: var(--brand-gold-soft);
-      color: var(--brand-gold);
-    }
-
-    .emerald-badge {
-      background: var(--brand-primary-soft);
-      color: var(--brand-primary);
-    }
+    .nav-pill-active { background: var(--brand-primary-soft); color: var(--brand-primary); font-weight: 700; }
+    .primary-btn { background: var(--brand-primary); color: #FFFFFF; }
+    .primary-btn:hover { background: var(--brand-primary-dark); }
+    .gold-badge { background: var(--brand-gold-soft); color: var(--brand-gold); }
+    .emerald-badge { background: var(--brand-primary-soft); color: var(--brand-primary); }
 
     .input-field {
       background: var(--bg-surface-2);
@@ -227,10 +183,7 @@
       outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .input-field:focus {
-      border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px var(--brand-primary-soft);
-    }
+    .input-field:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 3px var(--brand-primary-soft); }
 
     .day-cell {
       aspect-ratio: 1 / 1;
@@ -246,19 +199,24 @@
       color: var(--text-muted);
       transition: all 0.15s ease;
     }
-    .day-cell.done-masjid {
-      background: var(--brand-primary);
+    .day-cell.done-masjid { background: var(--brand-primary); color: #FFFFFF; border-color: var(--brand-primary); }
+    .day-cell.done-home { background: var(--brand-primary-soft); color: var(--brand-primary); border-color: var(--brand-primary); }
+    .day-cell.is-today { box-shadow: 0 0 0 2px var(--brand-gold); }
+
+    .tasbih-orb {
+      width: 184px;
+      height: 184px;
+      border-radius: 9999px;
+      background: var(--hero-grad);
       color: #FFFFFF;
-      border-color: var(--brand-primary);
+      box-shadow: 0 14px 32px rgba(15, 107, 80, 0.28), inset 0 2px 10px rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
     }
-    .day-cell.done-home {
-      background: var(--brand-primary-soft);
-      color: var(--brand-primary);
-      border-color: var(--brand-primary);
-    }
-    .day-cell.is-today {
-      box-shadow: 0 0 0 2px var(--brand-gold);
-    }
+    .tasbih-orb:active { transform: scale(0.93); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -266,8 +224,8 @@
     @media (min-width: 900px) {
       .app-shell {
         display: grid;
-        grid-template-columns: 248px 1fr;
-        max-width: 1200px;
+        grid-template-columns: 256px 1fr;
+        max-width: 1220px;
         margin: 0 auto;
         min-height: 100vh;
       }
@@ -275,7 +233,6 @@
   </style>
 </head>
 <body>
-  <!-- App Shell -->
   <div class="app-shell">
     <!-- Desktop Side Rail Navigation (>= 900px) -->
     <aside class="hidden min-[900px]:flex flex-col justify-between sticky top-0 h-screen p-4 border-r" style="background: var(--bg-surface); border-color: var(--border-subtle);">
@@ -309,7 +266,7 @@
           </button>
           <button type="button" data-tab="ibadah" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold tap-btn" style="color: var(--text-secondary);">
             <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
-            <span data-i18n="navIbadah">Adhkar & Sleep</span>
+            <span data-i18n="navIbadah">Ibadah & Alarm</span>
           </button>
           <button type="button" data-tab="insights" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold tap-btn" style="color: var(--text-secondary);">
             <i data-lucide="bar-chart-3" class="w-5 h-5 shrink-0"></i>
@@ -324,9 +281,12 @@
             <span style="color: var(--text-secondary);" data-i18n="dbStatusLabel">Offline DB</span>
             <span class="emerald-badge px-2 py-0.5 rounded-full text-[11px] font-bold" id="desktopDbBadge">IndexedDB</span>
           </div>
-          <div class="text-[11px]" style="color: var(--text-muted);" id="desktopMosquePreview">Primary Masjid</div>
+          <div class="flex items-center justify-between text-[11px]">
+            <span style="color: var(--text-muted);" id="desktopMosquePreview">Primary Masjid</span>
+            <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Online"></span>
+          </div>
         </div>
-        <button type="button" id="desktopInstallBtn" class="hidden w-full primary-btn py-2.5 px-3.5 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 tap-btn">
+        <button type="button" id="desktopInstallBtn" class="w-full primary-btn py-2.5 px-3.5 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 tap-btn shadow-sm">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span data-i18n="installPwa">Install App (PWA)</span>
         </button>
@@ -356,7 +316,7 @@
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="mobileInstallBtn" class="hidden emerald-badge px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 tap-btn" title="Install PWA">
+            <button type="button" id="mobileInstallBtn" class="emerald-badge px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 tap-btn" title="Install PWA App">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline" data-i18n="installShort">Install</span>
             </button>
@@ -364,9 +324,9 @@
               EN
             </button>
             <button type="button" id="themeCycleBtn" class="surface-soft w-9 h-9 rounded-xl flex items-center justify-center tap-btn" style="color: var(--text-primary);" title="Switch Theme">
-              <i data-lucide="sun" class="w-4 h-4" id="themeIcon"></i>
+              <span id="themeIconWrap"><i data-lucide="sun" class="w-4 h-4"></i></span>
             </button>
-            <button type="button" id="openSettingsQuickBtn" class="surface-soft w-9 h-9 rounded-xl flex items-center justify-center tap-btn" style="color: var(--text-primary);" title="Settings & Backup">
+            <button type="button" id="openSettingsQuickBtn" class="surface-soft w-9 h-9 rounded-xl flex items-center justify-center tap-btn" style="color: var(--text-primary);" title="Settings & Prayer Times">
               <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
             </button>
           </div>
@@ -383,9 +343,14 @@
             <div class="relative z-10 flex flex-col gap-4">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold backdrop-blur-sm">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span id="heroLocationLabel">Bannu, PK</span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold backdrop-blur-sm">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+                      <span id="heroLocationLabel">Bannu, PK</span>
+                    </div>
+                    <span id="heroIqamahSourceBadge" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-400/20 text-amber-100 text-[10px] font-bold">
+                      🕌 Masjid Jama'at
+                    </span>
                   </div>
                   <div class="mt-2.5 text-xs text-emerald-100 font-medium" id="heroCountdownLabel" data-i18n="nextFajrIn">Next Fajr Jama'at in</div>
                   <div class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-0.5" id="heroCountdownClock">--:--:--</div>
@@ -400,31 +365,35 @@
                 </div>
               </div>
 
-              <!-- Fajr & Prayer Strip -->
-              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1">
+              <!-- Complete 7-Slot Prayer Strip (Fajr, Jama'at, Sunrise, Dhuhr, Asr, Maghrib, Isha) -->
+              <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 pt-1">
                 <div class="bg-white/18 rounded-2xl p-2 text-center border border-amber-300/40">
-                  <div class="text-[10px] uppercase tracking-wider text-amber-200 font-bold" data-i18n="fajrAdhan">Fajr Adhan</div>
-                  <div class="text-sm font-extrabold tabular-nums mt-0.5" id="ptFajr">--:--</div>
+                  <div class="text-[10px] uppercase tracking-wider text-amber-200 font-bold" data-i18n="fajrAdhan">Fajr</div>
+                  <div class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5" id="ptFajr">--:--</div>
                 </div>
                 <div class="bg-amber-400/25 rounded-2xl p-2 text-center border border-amber-300/60">
                   <div class="text-[10px] uppercase tracking-wider text-amber-100 font-bold" data-i18n="fajrJamaat">Jama'at</div>
-                  <div class="text-sm font-extrabold tabular-nums mt-0.5" id="ptJamaat">--:--</div>
+                  <div class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5" id="ptJamaat">--:--</div>
                 </div>
                 <div class="bg-white/10 rounded-2xl p-2 text-center">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold" data-i18n="sunrise">Sunrise</div>
-                  <div class="text-sm font-bold tabular-nums mt-0.5" id="ptSunrise">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptSunrise">--:--</div>
                 </div>
                 <div class="bg-white/10 rounded-2xl p-2 text-center">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Dhuhr</div>
-                  <div class="text-sm font-bold tabular-nums mt-0.5" id="ptDhuhr">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptDhuhr">--:--</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-2 text-center">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Asr</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptAsr">--:--</div>
                 </div>
                 <div class="bg-white/10 rounded-2xl p-2 text-center">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Maghrib</div>
-                  <div class="text-sm font-bold tabular-nums mt-0.5" id="ptMaghrib">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptMaghrib">--:--</div>
                 </div>
-                <div class="bg-white/10 rounded-2xl p-2 text-center">
+                <div class="bg-white/10 rounded-2xl p-2 text-center col-span-2 sm:col-span-1">
                   <div class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Isha</div>
-                  <div class="text-sm font-bold tabular-nums mt-0.5" id="ptIsha">--:--</div>
+                  <div class="text-xs sm:text-sm font-bold tabular-nums mt-0.5" id="ptIsha">--:--</div>
                 </div>
               </div>
             </div>
@@ -440,10 +409,10 @@
                 </h2>
                 <p class="text-xs mt-0.5" style="color: var(--text-muted);" id="todayCheckinSubtitle">Tap how you prayed Fajr today with your squad</p>
               </div>
-              <span id="todayStatusBadge" class="gold-badge px-2.5 py-1 rounded-full text-[11px] font-bold">Pending</span>
+              <span id="todayStatusBadge" class="gold-badge px-2.5 py-1 rounded-full text-[11px] font-bold">Ready to Log</span>
             </div>
 
-            <!-- Prayer Mode Selector (Segmented React Native Style) -->
+            <!-- Prayer Mode Selector -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="prayerTypeGroup">
               <button type="button" data-ptype="masjid-jamaat" class="ptype-btn surface-soft p-3 text-left tap-btn">
                 <div class="text-lg">🕌</div>
@@ -468,27 +437,22 @@
             </div>
 
             <!-- Spiritual Boosters Toggles -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <label class="surface-soft px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer tap-btn">
-                <span class="text-xs font-semibold flex items-center gap-2">
-                  <span>⭐</span>
-                  <span data-i18n="toggleTakbir">Takbir al-Ula</span>
-                </span>
+                <span class="text-xs font-semibold flex items-center gap-1.5"><span>⭐</span><span data-i18n="toggleTakbir">Takbir Ula</span></span>
                 <input type="checkbox" id="chkTakbir" class="w-4 h-4 accent-emerald-700 rounded" />
               </label>
               <label class="surface-soft px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer tap-btn">
-                <span class="text-xs font-semibold flex items-center gap-2">
-                  <span>🌙</span>
-                  <span data-i18n="toggleSunnah">2 Sunnah Fajr</span>
-                </span>
+                <span class="text-xs font-semibold flex items-center gap-1.5"><span>🌙</span><span data-i18n="toggleSunnah">2 Sunnah</span></span>
                 <input type="checkbox" id="chkSunnah" class="w-4 h-4 accent-emerald-700 rounded" />
               </label>
               <label class="surface-soft px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer tap-btn">
-                <span class="text-xs font-semibold flex items-center gap-2">
-                  <span>📿</span>
-                  <span data-i18n="toggleAdhkar">Morning Adhkar</span>
-                </span>
+                <span class="text-xs font-semibold flex items-center gap-1.5"><span>📿</span><span data-i18n="toggleAdhkar">Adhkar</span></span>
                 <input type="checkbox" id="chkAdhkar" class="w-4 h-4 accent-emerald-700 rounded" />
+              </label>
+              <label class="surface-soft px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer tap-btn">
+                <span class="text-xs font-semibold flex items-center gap-1.5"><span>☀️</span><span data-i18n="toggleIshraq">Ishraq / Duha</span></span>
+                <input type="checkbox" id="chkIshraq" class="w-4 h-4 accent-emerald-700 rounded" />
               </label>
             </div>
 
@@ -511,10 +475,13 @@
                   <span class="text-xs font-bold" data-i18n="prayedWithLabel">Who prayed with you?</span>
                   <button type="button" id="jumpAddMemberFromHome" class="text-[11px] font-bold" style="color: var(--brand-primary);">+ Add</button>
                 </div>
-                <div class="flex flex-wrap gap-1.5" id="homeCompanionsChips">
-                  <!-- Populated dynamically -->
-                </div>
+                <div class="flex flex-wrap gap-1.5" id="homeCompanionsChips"></div>
               </div>
+            </div>
+
+            <!-- Optional Reflection / Dua Note -->
+            <div>
+              <input type="text" id="todayNoteInput" class="input-field text-xs" placeholder="Optional reflection, Surah read, or Dua for today's Fajr..." />
             </div>
 
             <button type="button" id="saveTodayCheckinBtn" class="w-full primary-btn py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm tap-btn">
@@ -539,19 +506,19 @@
               <div class="text-xs font-bold" data-i18n="qaSleepTitle">Sleep Early</div>
               <div class="text-[11px] mt-0.5" style="color: var(--text-muted);" id="qaSleepSub">Target --:--</div>
             </button>
-            <button type="button" id="qaAdhkar" class="surface-card p-3.5 text-left tap-btn">
+            <button type="button" id="qaTasbih" class="surface-card p-3.5 text-left tap-btn">
               <div class="w-9 h-9 rounded-xl emerald-badge flex items-center justify-center mb-2">
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
               </div>
-              <div class="text-xs font-bold" data-i18n="qaAdhkarTitle">Morning Adhkar</div>
+              <div class="text-xs font-bold" data-i18n="qaTasbihTitle">Adhkar & Tasbih</div>
               <div class="text-[11px] mt-0.5" style="color: var(--text-muted);" id="qaAdhkarSub">0 / 6 done</div>
             </button>
-            <button type="button" id="qaShareInvite" class="surface-card p-3.5 text-left tap-btn">
+            <button type="button" id="qaQiblaQuick" class="surface-card p-3.5 text-left tap-btn">
               <div class="w-9 h-9 rounded-xl gold-badge flex items-center justify-center mb-2">
-                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <i data-lucide="compass" class="w-4 h-4"></i>
               </div>
-              <div class="text-xs font-bold" data-i18n="qaShareTitle">Invite Friends</div>
-              <div class="text-[11px] mt-0.5" style="color: var(--text-muted);" data-i18n="qaShareSub">WhatsApp nudge</div>
+              <div class="text-xs font-bold" data-i18n="qaQiblaTitle">Qibla Finder</div>
+              <div class="text-[11px] mt-0.5" style="color: var(--text-muted);" id="qaQiblaSub">--° from N</div>
             </button>
           </div>
 
@@ -577,9 +544,7 @@
               <div id="challenge40Bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--brand-primary);"></div>
             </div>
 
-            <div class="grid grid-cols-8 sm:grid-cols-10 gap-1.5" id="challenge40Grid">
-              <!-- 40 interactive day cells -->
-            </div>
+            <div class="grid grid-cols-8 sm:grid-cols-10 gap-1.5" id="challenge40Grid"></div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]" style="color: var(--text-muted);">
               <div class="flex items-center gap-3">
@@ -636,6 +601,25 @@
             </div>
           </div>
 
+          <!-- Walking / Carpool Meetup Planner -->
+          <div class="surface-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold flex items-center gap-2">
+                <span>🚶‍♂️</span>
+                <span data-i18n="meetupTitle">Dawn Walk & Meetup Plan</span>
+              </h3>
+              <span class="emerald-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold" id="meetupTimeBadge">Leave 05:35</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" id="meetupSpotInput" class="input-field text-xs sm:col-span-2" placeholder="Meeting point (e.g., Main Gate / Street Corner)" />
+              <input type="time" id="meetupTimeInput" class="input-field text-xs font-bold" value="05:35" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px]" style="color: var(--text-muted);">Saved locally & auto-included in your WhatsApp wake-up broadcast.</span>
+              <button type="button" id="saveMeetupBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn shrink-0">Save Plan</button>
+            </div>
+          </div>
+
           <!-- Filter Pills -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="circleFilterBar">
             <button type="button" data-cfilter="all" class="cfilter-btn px-3.5 py-1.5 rounded-full text-xs font-bold nav-pill-active tap-btn shrink-0">All</button>
@@ -646,9 +630,7 @@
           </div>
 
           <!-- Squad Roll Call Cards -->
-          <div id="circleListContainer" class="space-y-2.5">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="circleListContainer" class="space-y-2.5"></div>
 
           <!-- Broadcast Wake-Up Card -->
           <div class="surface-card p-4 space-y-3">
@@ -657,12 +639,9 @@
                 <span>📢</span>
                 <span data-i18n="broadcastTitle">Squad Wake-Up Broadcast</span>
               </h3>
-              <button type="button" id="resetTodayRollCallBtn" class="text-[11px] font-semibold underline" style="color: var(--text-muted);">Reset Today's Roll Call</button>
+              <button type="button" id="resetTodayRollCallBtn" class="text-[11px] font-semibold underline" style="color: var(--text-muted);">Reset Roll Call</button>
             </div>
-            <p class="text-xs" style="color: var(--text-muted);" data-i18n="broadcastDesc">
-              Copy or send a warm Fajr wake-up message to your WhatsApp group or local friends before Jama'at.
-            </p>
-            <div class="surface-soft p-3 text-xs leading-relaxed" id="broadcastPreviewText"></div>
+            <div class="surface-soft p-3 text-xs leading-relaxed whitespace-pre-line" id="broadcastPreviewText"></div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="copyBroadcastBtn" class="surface-soft py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
                 <i data-lucide="copy" class="w-4 h-4"></i>
@@ -689,13 +668,8 @@
             </button>
           </div>
 
-          <!-- Child Selector Pills -->
           <div id="kidsSelectorPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-          <!-- Selected Child Star Jar Hero -->
-          <div id="kidsDetailCard" class="surface-card p-5 space-y-4">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="kidsDetailCard" class="surface-card p-5 space-y-4"></div>
 
           <!-- Rewards Shop -->
           <div class="surface-card p-4 sm:p-5 space-y-3">
@@ -710,6 +684,24 @@
               <button type="button" id="openAddRewardBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-xs font-bold tap-btn">+ New Reward</button>
             </div>
             <div id="kidsRewardsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Kids Quran Halqa Attendance Log (Inspired by Ustadh Omar Aissaoui) -->
+          <div class="surface-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+                  <span>📖</span>
+                  <span>Post-Fajr Quran Halqa Log</span>
+                </h3>
+                <p class="text-[11px]" style="color: var(--text-muted);">Record daily Surahs memorized or recited by your kids' dawn circle</p>
+              </div>
+            </div>
+            <form id="halqaForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" id="halqaSurahInput" required class="input-field text-xs sm:col-span-2" placeholder="Surah / Lesson (e.g., Surah Al-Mulk 1-10)" />
+              <button type="submit" class="primary-btn py-2.5 px-3 rounded-xl text-xs font-bold tap-btn">Log Halqa</button>
+            </form>
+            <div id="halqaListContainer" class="space-y-1.5 text-xs"></div>
           </div>
 
           <!-- Certificate Generator -->
@@ -733,13 +725,14 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 4: IBADAH (ADHKAR, SLEEP, ALARM) ==================== -->
+        <!-- ==================== TAB 4: IBADAH (ADHKAR, TASBIH, SLEEP, ALARM) ==================== -->
         <section id="view-ibadah" class="tab-view space-y-4">
-          <!-- Segmented Control -->
-          <div class="surface-card p-1.5 grid grid-cols-3 gap-1" id="ibadahSubNav">
-            <button type="button" data-isub="adhkar" class="isub-btn py-2.5 rounded-2xl text-xs font-bold nav-pill-active tap-btn">📿 Adhkar</button>
-            <button type="button" data-isub="sleep" class="isub-btn py-2.5 rounded-2xl text-xs font-bold tap-btn" style="color: var(--text-secondary);">😴 Sleep Early</button>
-            <button type="button" data-isub="alarm" class="isub-btn py-2.5 rounded-2xl text-xs font-bold tap-btn" style="color: var(--text-secondary);">⏰ Fajr Alarm</button>
+          <!-- 4-Way Segmented Control -->
+          <div class="surface-card p-1.5 grid grid-cols-4 gap-1" id="ibadahSubNav">
+            <button type="button" data-isub="adhkar" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold nav-pill-active tap-btn">📿 Adhkar</button>
+            <button type="button" data-isub="tasbih" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);">🧿 Tasbih</button>
+            <button type="button" data-isub="sleep" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);">😴 Sleep</button>
+            <button type="button" data-isub="alarm" class="isub-btn py-2.5 rounded-2xl text-[11px] sm:text-xs font-bold tap-btn" style="color: var(--text-secondary);">⏰ Alarm</button>
           </div>
 
           <!-- Sub-view A: Morning Adhkar -->
@@ -759,7 +752,42 @@
             <div id="adhkarListContainer" class="space-y-2.5"></div>
           </div>
 
-          <!-- Sub-view B: Sleep Early & Screen-Off Guard -->
+          <!-- Sub-view B: Digital Tasbih Counter -->
+          <div id="isub-tasbih" class="hidden space-y-4">
+            <div class="surface-card p-5 space-y-5 text-center">
+              <div class="flex items-center justify-between gap-2">
+                <select id="tasbihPresetSelect" class="input-field text-xs font-bold max-w-xs">
+                  <option value="subhanallah|33">سُبْحَانَ اللَّهِ — SubhanAllah (33)</option>
+                  <option value="alhamdulillah|33">الْحَمْدُ لِلَّهِ — Alhamdulillah (33)</option>
+                  <option value="allahuakbar|34">اللَّهُ أَكْبَرُ — Allahu Akbar (34)</option>
+                  <option value="istighfar|100">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah (100)</option>
+                  <option value="durood|100">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ — Durood (100)</option>
+                  <option value="tahlil|100">لَا إِلَهَ إِلَّا اللَّهُ — La ilaha illallah (100)</option>
+                </select>
+                <button type="button" id="tasbihResetBtn" class="surface-soft px-3 py-2.5 rounded-xl text-xs font-bold tap-btn shrink-0">Reset</button>
+              </div>
+
+              <div class="font-arabic text-2xl font-bold" style="color: var(--brand-primary);" id="tasbihArabicDisplay">سُبْحَانَ اللَّهِ</div>
+
+              <button type="button" id="tasbihTapOrb" class="tasbih-orb tap-btn">
+                <span class="text-5xl font-extrabold tabular-nums" id="tasbihCountDisplay">0</span>
+                <span class="text-xs text-emerald-100 mt-1 font-semibold" id="tasbihTargetDisplay">Target: 33</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-2">
+                <div class="surface-soft p-3">
+                  <div class="text-[11px]" style="color: var(--text-muted);">Today's Total Dhikr</div>
+                  <div class="text-lg font-extrabold tabular-nums" style="color: var(--brand-primary);" id="tasbihTodayTotal">0</div>
+                </div>
+                <div class="surface-soft p-3">
+                  <div class="text-[11px]" style="color: var(--text-muted);">Lifetime Dhikr</div>
+                  <div class="text-lg font-extrabold tabular-nums" style="color: var(--brand-gold);" id="tasbihLifetimeTotal">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-view C: Sleep Early & Screen-Off Guard -->
           <div id="isub-sleep" class="hidden space-y-4">
             <div class="surface-card p-4 sm:p-5 space-y-4">
               <div>
@@ -787,7 +815,6 @@
                 </div>
               </div>
 
-              <!-- Log Last Night's Sleep -->
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold mb-1">Bedtime</label>
@@ -799,7 +826,6 @@
                 </div>
               </div>
 
-              <!-- Sunnah Pre-Sleep Checklist -->
               <div class="space-y-2">
                 <div class="text-xs font-bold" style="color: var(--text-secondary);">Sunnah Before Sleep</div>
                 <div class="grid grid-cols-2 gap-2">
@@ -829,7 +855,7 @@
             </div>
           </div>
 
-          <!-- Sub-view C: Fajr Alarm Studio -->
+          <!-- Sub-view D: Fajr Alarm Studio -->
           <div id="isub-alarm" class="hidden space-y-4">
             <div class="surface-card p-5 space-y-4">
               <div class="flex items-start justify-between gap-3">
@@ -839,7 +865,7 @@
                     <span>Fajr Dawn Chime Alarm</span>
                   </h3>
                   <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-                    Gentle synthesized dawn tone with Dhikr-to-Dismiss so you never oversleep. Keep the app open overnight for active web alarm.
+                    Gentle synthesized dawn tone with Dhikr-to-Dismiss & 5-min Snooze. Enable Wake Lock overnight if keeping screen active.
                   </p>
                 </div>
                 <label class="inline-flex items-center cursor-pointer">
@@ -849,7 +875,10 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold mb-1">Wake-Up Time</label>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-xs font-bold">Wake-Up Time</label>
+                    <button type="button" id="syncAlarmToFajrBtn" class="text-[11px] font-bold underline" style="color: var(--brand-primary);">Sync 20m before Fajr</button>
+                  </div>
                   <input type="time" id="alarmTimeInput" value="05:00" class="input-field font-bold text-base" />
                 </div>
                 <div>
@@ -862,14 +891,18 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap gap-2">
-                <button type="button" id="testAlarmSoundBtn" class="flex-1 surface-soft py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" id="testAlarmSoundBtn" class="surface-soft py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                   Preview Sound
                 </button>
-                <button type="button" id="simulateAlarmBtn" class="flex-1 primary-btn py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+                <button type="button" id="simulateAlarmBtn" class="primary-btn py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
                   <i data-lucide="alarm-clock" class="w-4 h-4"></i>
                   Test Dhikr Dismiss
+                </button>
+                <button type="button" id="toggleWakeLockBtn" class="surface-soft py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span id="wakeLockLabel">Screen Wake Lock: Off</span>
                 </button>
               </div>
 
@@ -881,7 +914,7 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 5: INSIGHTS, MASJID & SETTINGS ==================== -->
+        <!-- ==================== TAB 5: INSIGHTS, QIBLA, MASJID & SETTINGS ==================== -->
         <section id="view-insights" class="tab-view space-y-4">
           <!-- KPI Row -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -903,17 +936,46 @@
             </div>
           </div>
 
-          <!-- 14-Day Chart -->
+          <!-- 14-Day Chart + Shareable Streak Card -->
           <div class="surface-card p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="font-extrabold text-sm sm:text-base">14-Day Fajr & Quran Consistency</h3>
                 <p class="text-[11px]" style="color: var(--text-muted);">Masjid Jama'at score & daily post-Fajr Quran pages</p>
               </div>
-              <span class="emerald-badge px-2.5 py-1 rounded-full text-[10px] font-bold">IndexedDB Live</span>
+              <button type="button" id="downloadStreakCardBtn" class="emerald-badge px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 tap-btn shrink-0">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                Share Streak PNG
+              </button>
             </div>
             <div class="relative h-60 w-full">
               <canvas id="fajrAnalyticsChart"></canvas>
+            </div>
+            <canvas id="streakShareCanvas" width="800" height="450" class="hidden"></canvas>
+          </div>
+
+          <!-- Qibla Direction Compass Card -->
+          <div class="surface-card p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4" id="qiblaCardSection">
+            <div class="space-y-1 text-center sm:text-left">
+              <h3 class="font-extrabold text-sm sm:text-base flex items-center justify-center sm:justify-start gap-2">
+                <span>🧭</span>
+                <span>Qibla Direction Finder</span>
+              </h3>
+              <p class="text-xs" style="color: var(--text-muted);" id="qiblaLocationInfo">Bearing to Holy Kaaba (Makkah) from your location</p>
+              <div class="text-2xl font-extrabold tabular-nums pt-1" style="color: var(--brand-primary);" id="qiblaBearingText">--°</div>
+              <div class="text-[11px]" style="color: var(--text-secondary);" id="qiblaDistanceText">Distance: -- km</div>
+            </div>
+            <div class="relative w-32 h-32 rounded-full surface-soft flex items-center justify-center shrink-0 border-2" style="border-color: var(--brand-primary);">
+              <span class="absolute top-1.5 text-[10px] font-extrabold" style="color: var(--text-muted);">N</span>
+              <span class="absolute bottom-1.5 text-[10px] font-bold" style="color: var(--text-muted);">S</span>
+              <span class="absolute right-2 text-[10px] font-bold" style="color: var(--text-muted);">E</span>
+              <span class="absolute left-2 text-[10px] font-bold" style="color: var(--text-muted);">W</span>
+              <div id="qiblaNeedle" class="w-1 h-20 rounded-full transition-transform duration-500 relative" style="transform: rotate(0deg);">
+                <div class="w-3 h-3 rounded-full mx-auto -mt-1 flex items-center justify-center text-[10px]" style="background: var(--brand-primary); color: #FFF;">▲</div>
+                <div class="w-1 h-9 mx-auto" style="background: var(--brand-primary);"></div>
+                <div class="w-1 h-9 mx-auto opacity-30" style="background: var(--text-muted);"></div>
+              </div>
+              <div class="w-3 h-3 rounded-full absolute" style="background: var(--brand-gold);"></div>
             </div>
           </div>
 
@@ -958,10 +1020,13 @@
 
           <!-- Quick Settings & Data Management -->
           <div class="surface-card p-4 sm:p-5 space-y-3">
-            <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
-              <i data-lucide="database" class="w-4 h-4" style="color: var(--brand-primary);"></i>
-              <span>Data, Backup & Demo Tools</span>
-            </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4" style="color: var(--brand-primary);"></i>
+                <span>Data, PWA & Backup Tools</span>
+              </h3>
+              <button type="button" id="openPwaCenterBtn" class="emerald-badge px-2.5 py-1 rounded-xl text-[11px] font-bold tap-btn">PWA Install Center</button>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button type="button" id="loadDemoDataBtn" class="emerald-badge py-2.5 px-3 rounded-xl text-xs font-bold tap-btn">Load 14-Day Demo</button>
               <button type="button" id="exportJsonBtn" class="surface-soft py-2.5 px-3 rounded-xl text-xs font-bold tap-btn">Export JSON</button>
@@ -976,7 +1041,7 @@
 
       </main>
 
-      <!-- Mobile Bottom Navigation Bar (< 900px) — React Native Style -->
+      <!-- Mobile Bottom Navigation Bar (< 900px) -->
       <nav class="min-[900px]:hidden fixed bottom-0 left-0 right-0 z-30 glass-bar border-t bottom-nav px-2 pt-1.5" id="mobileNav">
         <div class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
           <button type="button" data-tab="today" class="nav-item flex flex-col items-center justify-center py-1.5 rounded-2xl tap-btn nav-pill-active">
@@ -1006,8 +1071,62 @@
 
   <!-- ==================== MODALS / BOTTOM SHEETS ==================== -->
 
+  <!-- Modal: PWA Install & Offline Center -->
+  <div id="pwaModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="pwaModal">
+    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <span>📲</span>
+          <span>Install Rijal al-Fajr (PWA)</span>
+        </h3>
+        <button type="button" data-close-modal="pwaModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
+      </div>
+
+      <div class="surface-soft p-3.5 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span style="color: var(--text-muted);">Install Mode</span>
+          <span id="pwaModeStatus" class="emerald-badge px-2 py-0.5 rounded-full text-[11px] font-bold">Checking...</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span style="color: var(--text-muted);">Offline Database</span>
+          <span id="pwaDbDiag" class="font-bold">IndexedDB v2</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span style="color: var(--text-muted);">Manifest & Icons</span>
+          <span class="font-bold text-emerald-600">192px & 512px PNG Ready</span>
+        </div>
+      </div>
+
+      <button type="button" id="pwaNativeInstallActionBtn" class="hidden w-full primary-btn py-3.5 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 tap-btn shadow-sm">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        Install App Now (1-Tap)
+      </button>
+
+      <div id="pwaManualGuide" class="space-y-2.5 text-xs" style="color: var(--text-secondary);">
+        <div class="font-extrabold text-sm" style="color: var(--text-primary);">How to Install on Your Device:</div>
+        <div class="surface-soft p-3 space-y-1">
+          <div class="font-bold" style="color: var(--brand-primary);">Android (Chrome / Edge)</div>
+          <p>Host this file on HTTPS (e.g., GitHub Pages, Netlify, or localhost) → tap the browser menu <strong>⋮</strong> → <strong>Add to Home screen / Install app</strong>.</p>
+        </div>
+        <div class="surface-soft p-3 space-y-1">
+          <div class="font-bold" style="color: var(--brand-primary);">iPhone / iPad (Safari)</div>
+          <p>Tap the <strong>Share</strong> icon (square with arrow) → scroll down and tap <strong>Add to Home Screen</strong> → tap <strong>Add</strong>.</p>
+        </div>
+        <div class="surface-soft p-3 space-y-1">
+          <div class="font-bold" style="color: var(--brand-primary);">Desktop (Chrome / Edge)</div>
+          <p>Click the <strong>Install icon</strong> in the right side of the address bar to launch Rijal al-Fajr as a standalone app window.</p>
+        </div>
+      </div>
+
+      <button type="button" id="downloadSwFileBtn" class="w-full surface-soft py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+        <i data-lucide="file-code" class="w-4 h-4"></i>
+        Download Optional sw.js for HTTPS Hosting
+      </button>
+    </div>
+  </div>
+
   <!-- Modal: Add / Edit Circle Member -->
-  <div id="memberModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="memberModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="memberModal">
     <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-base" id="memberModalTitle">Add Squad Member</h3>
@@ -1051,13 +1170,13 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="w-full primary-btn py-3 rounded-2xl text-sm font-extrabold tap-btn">Save Member</button>
+        <button type="submit" class="w-full primary-btn py-3 rounded-2xl text-sm font-extrabold tap-btn" id="memberSaveBtn">Save Member</button>
       </form>
     </div>
   </div>
 
   <!-- Modal: Add Reward -->
-  <div id="rewardModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="rewardModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="rewardModal">
     <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-base">Add Kid Reward Goal</h3>
@@ -1090,14 +1209,15 @@
     </div>
   </div>
 
-  <!-- Modal: Add Mosque -->
-  <div id="mosqueModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <!-- Modal: Add / Edit Mosque -->
+  <div id="mosqueModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="mosqueModal">
     <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base">Add Local Masjid</h3>
+        <h3 class="font-extrabold text-base" id="mosqueModalTitle">Add Local Masjid</h3>
         <button type="button" data-close-modal="mosqueModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
       </div>
       <form id="mosqueForm" class="space-y-3">
+        <input type="hidden" id="mosqueIdInput" />
         <div>
           <label class="block text-xs font-bold mb-1">Masjid Name</label>
           <input type="text" id="mosqueNameInput" required placeholder="e.g., Masjid Abi Bakr al-Siddiq" class="input-field" />
@@ -1130,7 +1250,7 @@
   </div>
 
   <!-- Modal: Settings & Location -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="settingsModal">
     <div class="sheet-panel w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-base">App Settings & Prayer Times</h3>
@@ -1171,7 +1291,7 @@
             </select>
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div>
             <label class="block text-[11px] font-bold mb-1">Latitude</label>
             <input type="number" step="0.0001" id="setLat" class="input-field text-xs" />
@@ -1181,10 +1301,21 @@
             <input type="number" step="0.0001" id="setLng" class="input-field text-xs" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold mb-1">Jama'at (+min)</label>
+            <label class="block text-[11px] font-bold mb-1">Asr Method</label>
+            <select id="setAsrMethod" class="input-field text-xs">
+              <option value="hanafi">Hanafi (2x)</option>
+              <option value="standard">Standard (1x)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Jama'at (+m)</label>
             <input type="number" min="5" max="60" id="setJamaatOffset" class="input-field text-xs" />
           </div>
         </div>
+        <label class="surface-soft px-3 py-2.5 flex items-center justify-between gap-2 text-xs font-semibold cursor-pointer">
+          <span>Use Primary Masjid's Exact Iqamah Time on Home Card</span>
+          <input type="checkbox" id="setUseMasjidIqamah" class="w-4 h-4 accent-emerald-700" />
+        </label>
         <button type="button" id="detectGpsBtn" class="w-full surface-soft py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
           <i data-lucide="locate-fixed" class="w-4 h-4"></i>
           Use My Device GPS Location
@@ -1227,15 +1358,18 @@
       <button type="button" id="dhikrDismissTapBtn" class="w-full primary-btn py-3.5 rounded-2xl font-extrabold text-sm tap-btn">
         Tap to Recite Dhikr (<span id="dhikrDismissCount">0</span> / 3)
       </button>
+      <button type="button" id="snoozeAlarmBtn" class="w-full surface-soft py-2.5 rounded-xl text-xs font-bold tap-btn">
+        Snooze 5 Minutes
+      </button>
     </div>
   </div>
 
   <!-- Modal: Reset Confirmation -->
-  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" data-backdrop-close="resetConfirmModal">
     <div class="sheet-panel w-full max-w-sm rounded-3xl p-5 space-y-4">
       <h3 class="font-extrabold text-base text-rose-600">Reset All Local Data?</h3>
       <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-        This will clear all Fajr check-ins, squad members, kids rewards, sleep logs, and custom mosques stored in IndexedDB on this device.
+        This will clear all Fajr check-ins, squad members, kids rewards, sleep logs, Tasbih counts, Halqa logs, and custom mosques stored in IndexedDB on this device.
       </p>
       <div class="grid grid-cols-2 gap-2">
         <button type="button" data-close-modal="resetConfirmModal" class="surface-soft py-2.5 rounded-xl text-xs font-bold tap-btn">Cancel</button>
@@ -1245,7 +1379,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastEl" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg transition-all" style="background: #0F172A;">
+  <div id="toastEl" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg transition-all max-w-[90vw] text-center" style="background: #0F172A;">
     Saved!
   </div>
 
@@ -1254,57 +1388,102 @@
       'use strict';
 
       /* =====================================================================
-         1. PWA MANIFEST & SERVICE WORKER (SINGLE-FILE INSTALLABLE)
+         1. PWA MANIFEST (CANVAS PNG ICONS) & INSTALL CENTER
          ===================================================================== */
       let deferredInstallPrompt = null;
+      let wakeLockSentinel = null;
+      let sharedAudioCtx = null;
+
+      function generatePwaPngIcon(size) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext('2d');
+          const r = size * 0.22;
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#0D5C45');
+          grad.addColorStop(1, '#1A8C6A');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(0, 0, size, size, r);
+          ctx.fill();
+
+          // Gold crescent
+          ctx.fillStyle = '#FBBF24';
+          ctx.beginPath();
+          ctx.arc(size * 0.48, size * 0.36, size * 0.20, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#117256';
+          ctx.beginPath();
+          ctx.arc(size * 0.56, size * 0.32, size * 0.17, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mosque dome silhouette
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(size * 0.50, size * 0.72, size * 0.20, Math.PI, 0);
+          ctx.lineTo(size * 0.70, size * 0.80);
+          ctx.lineTo(size * 0.30, size * 0.80);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillRect(size * 0.24, size * 0.80, size * 0.52, size * 0.06);
+          return c.toDataURL('image/png');
+        } catch (e) {
+          return '';
+        }
+      }
 
       function initPWA() {
         try {
-          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D5C45"/><stop offset="100%" stop-color="#1A8C6A"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M268 112a128 128 0 1 0 132 162 104 104 0 1 1-132-162z" fill="#FBBF24"/><path d="M128 384h256v24H128zm28-24v-68c0-36 44-68 100-68s100 32 100 68v68H156z" fill="#FFFFFF" opacity="0.94"/></svg>`;
-          const iconDataUri = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+          const icon192 = generatePwaPngIcon(192);
+          const icon512 = generatePwaPngIcon(512);
 
-          const appleLink = document.createElement('link');
-          appleLink.rel = 'apple-touch-icon';
-          appleLink.href = iconDataUri;
-          document.head.appendChild(appleLink);
+          if (icon192) {
+            const appleLink = document.createElement('link');
+            appleLink.rel = 'apple-touch-icon';
+            appleLink.href = icon192;
+            document.head.appendChild(appleLink);
+
+            const favLink = document.createElement('link');
+            favLink.rel = 'icon';
+            favLink.type = 'image/png';
+            favLink.href = icon192;
+            document.head.appendChild(favLink);
+          }
 
           const manifestObj = {
             name: 'Rijal al-Fajr — رجال الفجر',
             short_name: 'Rijal al-Fajr',
             description: 'Mobile-first Islamic Fajr companion for friends, family, and children.',
-            start_url: './',
+            start_url: location.pathname || './',
+            scope: './',
             display: 'standalone',
             orientation: 'portrait-primary',
             background_color: '#F4F7F6',
             theme_color: '#0F6B50',
             icons: [
-              { src: iconDataUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-              { src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
             ]
           };
-          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
+
+          const manifestUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
           const manifestLink = document.createElement('link');
           manifestLink.rel = 'manifest';
-          manifestLink.href = manifestUrl;
+          manifestLink.href = manifestUri;
           document.head.appendChild(manifestLink);
 
+          // Register external sw.js if hosted alongside this file on HTTPS/localhost
           if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-            const swCode = `
-              const CACHE = 'rijal-al-fajr-v1';
-              self.addEventListener('install', e => { self.skipWaiting(); });
-              self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
-              self.addEventListener('fetch', e => {
-                if (e.request.method !== 'GET') return;
-                e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-              });
-            `;
-            const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
           }
-        } catch (err) {
-          // Graceful fallback in sandboxed preview
+        } catch (err) {}
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+          document.getElementById('mobileInstallBtn')?.classList.add('hidden');
+          document.getElementById('desktopInstallBtn')?.classList.add('hidden');
         }
 
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -1312,38 +1491,93 @@
           deferredInstallPrompt = e;
           document.getElementById('mobileInstallBtn')?.classList.remove('hidden');
           document.getElementById('desktopInstallBtn')?.classList.remove('hidden');
+          document.getElementById('pwaNativeInstallActionBtn')?.classList.remove('hidden');
+          updatePwaModalStatus();
         });
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          document.getElementById('mobileInstallBtn')?.classList.add('hidden');
+          document.getElementById('desktopInstallBtn')?.classList.add('hidden');
+          closeModal('pwaModal');
+          showToast('Alhamdulillah! Rijal al-Fajr installed as PWA 🕌');
+        });
+
+        window.addEventListener('online', updateOnlineDot);
+        window.addEventListener('offline', updateOnlineDot);
       }
 
-      async function triggerPwaInstall() {
+      function updateOnlineDot() {
+        const dot = document.getElementById('onlineStatusDot');
+        if (!dot) return;
+        const online = navigator.onLine;
+        dot.className = `w-2 h-2 rounded-full shrink-0 ${online ? 'bg-emerald-500' : 'bg-amber-500'}`;
+        dot.title = online ? 'Online' : 'Offline Mode (IndexedDB Active)';
+      }
+
+      function updatePwaModalStatus() {
+        const statusEl = document.getElementById('pwaModeStatus');
+        const btnEl = document.getElementById('pwaNativeInstallActionBtn');
+        const dbDiag = document.getElementById('pwaDbDiag');
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+        if (isStandalone) {
+          statusEl.textContent = 'Installed (Standalone)';
+          btnEl.classList.add('hidden');
+        } else if (deferredInstallPrompt) {
+          statusEl.textContent = 'Ready for 1-Tap Install';
+          btnEl.classList.remove('hidden');
+        } else {
+          statusEl.textContent = 'Browser Mode (Manual Install Ready)';
+          btnEl.classList.add('hidden');
+        }
+        if (dbDiag) dbDiag.textContent = dbLayer.useFallback ? 'LocalStorage Fallback' : 'IndexedDB v2 Active';
+      }
+
+      async function triggerPwaInstall(openGuideIfUnavailable = true) {
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
           const res = await deferredInstallPrompt.userChoice;
           if (res.outcome === 'accepted') {
-            showToast('Rijal al-Fajr installed! 🕌');
-            document.getElementById('mobileInstallBtn')?.classList.add('hidden');
-            document.getElementById('desktopInstallBtn')?.classList.add('hidden');
+            showToast('Installing Rijal al-Fajr... 🕌');
           }
           deferredInstallPrompt = null;
-        } else {
-          showToast('Use browser menu → "Add to Home Screen" to install PWA');
+          updatePwaModalStatus();
+        } else if (openGuideIfUnavailable) {
+          updatePwaModalStatus();
+          openModal('pwaModal');
         }
       }
 
+      function downloadCompanionSw() {
+        const swCode = `const CACHE = 'rijal-al-fajr-v2';\nconst ASSETS = ['./', './rijal-al-fajr.html'];\nself.addEventListener('install', e => {\n  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {}));\n  self.skipWaiting();\n});\nself.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });\nself.addEventListener('fetch', e => {\n  if (e.request.method !== 'GET') return;\n  e.respondWith(fetch(e.request).then(res => {\n    const copy = res.clone();\n    caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});\n    return res;\n  }).catch(() => caches.match(e.request)));\n});\n`;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'sw.js';
+        a.click();
+        showToast('Downloaded sw.js — place next to rijal-al-fajr.html on HTTPS!');
+      }
+
       /* =====================================================================
-         2. INDEXEDDB PERSISTENCE LAYER (WITH GRACEFUL FALLBACK)
+         2. INDEXEDDB PERSISTENCE LAYER (v2 WITH GRACEFUL FALLBACK)
          ===================================================================== */
       const DB_NAME = 'RijalAlFajrDB';
-      const DB_VERSION = 1;
-      const STORES = ['profile', 'checkins', 'circle', 'kidsRewards', 'sleepLogs', 'mosques', 'adhkarProgress'];
+      const DB_VERSION = 2;
+      const STORES = ['profile', 'checkins', 'circle', 'kidsRewards', 'sleepLogs', 'mosques', 'adhkarProgress', 'tasbihLogs', 'halqaSessions'];
 
       const dbLayer = {
         db: null,
         useFallback: false,
-        mem: { profile: {}, checkins: {}, circle: {}, kidsRewards: {}, sleepLogs: {}, mosques: {}, adhkarProgress: {} },
-        autoId: { circle: 100, kidsRewards: 100, mosques: 100 },
+        mem: {},
+        autoId: { circle: 100, kidsRewards: 100, mosques: 100, halqaSessions: 100 },
+
+        initMem() {
+          STORES.forEach(s => { if (!this.mem[s]) this.mem[s] = {}; });
+        },
 
         async open() {
+          this.initMem();
           if (this.db || this.useFallback) return;
           return new Promise((resolve) => {
             try {
@@ -1357,16 +1591,11 @@
                 if (!db.objectStoreNames.contains('sleepLogs')) db.createObjectStore('sleepLogs', { keyPath: 'date' });
                 if (!db.objectStoreNames.contains('mosques')) db.createObjectStore('mosques', { keyPath: 'id', autoIncrement: true });
                 if (!db.objectStoreNames.contains('adhkarProgress')) db.createObjectStore('adhkarProgress', { keyPath: 'date' });
+                if (!db.objectStoreNames.contains('tasbihLogs')) db.createObjectStore('tasbihLogs', { keyPath: 'date' });
+                if (!db.objectStoreNames.contains('halqaSessions')) db.createObjectStore('halqaSessions', { keyPath: 'id', autoIncrement: true });
               };
-              req.onsuccess = (e) => {
-                this.db = e.target.result;
-                resolve();
-              };
-              req.onerror = () => {
-                this.useFallback = true;
-                this.loadFallback();
-                resolve();
-              };
+              req.onsuccess = (e) => { this.db = e.target.result; resolve(); };
+              req.onerror = () => { this.useFallback = true; this.loadFallback(); resolve(); };
             } catch (err) {
               this.useFallback = true;
               this.loadFallback();
@@ -1377,21 +1606,18 @@
 
         loadFallback() {
           try {
-            const raw = localStorage.getItem('rijal_fajr_fallback_v1');
-            if (raw) this.mem = JSON.parse(raw);
+            const raw = localStorage.getItem('rijal_fajr_fallback_v2');
+            if (raw) this.mem = { ...this.mem, ...JSON.parse(raw) };
+            this.initMem();
           } catch (e) {}
         },
 
         saveFallback() {
-          try {
-            localStorage.setItem('rijal_fajr_fallback_v1', JSON.stringify(this.mem));
-          } catch (e) {}
+          try { localStorage.setItem('rijal_fajr_fallback_v2', JSON.stringify(this.mem)); } catch (e) {}
         },
 
         async getAll(storeName) {
-          if (this.useFallback) {
-            return Object.values(this.mem[storeName] || {});
-          }
+          if (this.useFallback) return Object.values(this.mem[storeName] || {});
           return new Promise((resolve) => {
             const tx = this.db.transaction(storeName, 'readonly');
             const req = tx.objectStore(storeName).getAll();
@@ -1401,9 +1627,7 @@
         },
 
         async get(storeName, key) {
-          if (this.useFallback) {
-            return (this.mem[storeName] || {})[key] || null;
-          }
+          if (this.useFallback) return (this.mem[storeName] || {})[key] || null;
           return new Promise((resolve) => {
             const tx = this.db.transaction(storeName, 'readonly');
             const req = tx.objectStore(storeName).get(key);
@@ -1414,7 +1638,8 @@
 
         async put(storeName, item) {
           if (this.useFallback) {
-            const kp = storeName === 'profile' ? 'id' : (['checkins', 'sleepLogs', 'adhkarProgress'].includes(storeName) ? 'date' : 'id');
+            const kp = storeName === 'profile' ? 'id'
+              : (['checkins', 'sleepLogs', 'adhkarProgress', 'tasbihLogs'].includes(storeName) ? 'date' : 'id');
             if (!item[kp]) {
               this.autoId[storeName] = (this.autoId[storeName] || 100) + 1;
               item[kp] = this.autoId[storeName];
@@ -1463,7 +1688,7 @@
       };
 
       /* =====================================================================
-         3. ASTRONOMICAL PRAYER TIMES CALCULATOR (NOAA / PRAYTIMES EQUATIONS)
+         3. ASTRONOMICAL PRAYER TIMES (ALL 5 + SUNRISE + ASR HANAFI/STANDARD + QIBLA)
          ===================================================================== */
       const CITY_PRESETS = {
         bannu: { name: 'Bannu, PK', lat: 32.9889, lng: 70.6056, tz: 5, method: 'karachi' },
@@ -1488,7 +1713,25 @@
         egypt: { fajr: 19.5, isha: 17.5 }
       };
 
-      function calculatePrayerTimes(dateObj, lat, lng, methodKey, jamaatOffsetMin, explicitTz) {
+      function parseHHMMToMin(hhmm) {
+        if (!hhmm || !hhmm.includes(':')) return null;
+        const [h, m] = hhmm.split(':').map(Number);
+        if (isNaN(h) || isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function formatMinObj(totalMin) {
+        const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+        const hh = Math.floor(m / 60);
+        const mm = m % 60;
+        return {
+          totalMin: m,
+          h24: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
+          h12: `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`
+        };
+      }
+
+      function calculatePrayerTimes(dateObj, lat, lng, methodKey, jamaatOffsetMin, explicitTz, asrMethod = 'hanafi', primaryIqamahHHMM = null) {
         const rad = Math.PI / 180;
         const deg = 180 / Math.PI;
         const tzOffset = (typeof explicitTz === 'number' && !isNaN(explicitTz)) ? explicitTz : Math.round(lng / 15);
@@ -1508,84 +1751,102 @@
           return Math.acos(cosH) * deg;
         }
 
+        // Asr shadow factor: 2 for Hanafi, 1 for Shafi/Maliki/Hanbali
+        const shadowFactor = asrMethod === 'standard' ? 1 : 2;
+        const asrAlt = Math.atan(1 / (shadowFactor + Math.tan(Math.abs(lat * rad - decl)))) * deg;
+        const asrCosH = (Math.sin(asrAlt * rad) - Math.sin(lat * rad) * Math.sin(decl)) / (Math.cos(lat * rad) * Math.cos(decl));
+        const asrH = asrCosH > 1 ? 0 : (asrCosH < -1 ? 180 : Math.acos(asrCosH) * deg);
+
         const angles = CALC_ANGLES[methodKey] || CALC_ANGLES.karachi;
         const fajrMin = solarNoonMin - 4 * hourAngle(angles.fajr);
         const sunriseMin = solarNoonMin - 4 * hourAngle(0.833);
         const dhuhrMin = solarNoonMin + 2;
+        const asrMin = solarNoonMin + 4 * asrH;
         const maghribMin = solarNoonMin + 4 * hourAngle(0.833);
         const ishaMin = solarNoonMin + 4 * hourAngle(angles.isha);
-        const jamaatMin = fajrMin + (Number(jamaatOffsetMin) || 25);
 
-        function fmt(totalMin) {
-          const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
-          const hh = Math.floor(m / 60);
-          const mm = m % 60;
-          return {
-            totalMin: m,
-            h24: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
-            h12: `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`
-          };
-        }
+        const parsedPrimaryIqamah = primaryIqamahHHMM ? parseHHMMToMin(primaryIqamahHHMM) : null;
+        const jamaatMin = parsedPrimaryIqamah !== null ? parsedPrimaryIqamah : (fajrMin + (Number(jamaatOffsetMin) || 25));
 
         return {
-          fajr: fmt(fajrMin),
-          jamaat: fmt(jamaatMin),
-          sunrise: fmt(sunriseMin),
-          dhuhr: fmt(dhuhrMin),
-          maghrib: fmt(maghribMin),
-          isha: fmt(ishaMin)
+          tz: tzOffset,
+          usingMasjidIqamah: parsedPrimaryIqamah !== null,
+          fajr: formatMinObj(fajrMin),
+          jamaat: formatMinObj(jamaatMin),
+          sunrise: formatMinObj(sunriseMin),
+          dhuhr: formatMinObj(dhuhrMin),
+          asr: formatMinObj(asrMin),
+          maghrib: formatMinObj(maghribMin),
+          isha: formatMinObj(ishaMin)
         };
       }
 
+      function computeQibla(lat, lng) {
+        const kaabaLat = 21.4225 * Math.PI / 180;
+        const kaabaLng = 39.8262 * Math.PI / 180;
+        const phi = lat * Math.PI / 180;
+        const lam = lng * Math.PI / 180;
+        const dLam = kaabaLng - lam;
+        const y = Math.sin(dLam) * Math.cos(kaabaLat);
+        const x = Math.cos(phi) * Math.sin(kaabaLat) - Math.sin(phi) * Math.cos(kaabaLat) * Math.cos(dLam);
+        const bearing = ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+
+        // Haversine distance in km
+        const dPhi = kaabaLat - phi;
+        const a = Math.sin(dPhi / 2) ** 2 + Math.cos(phi) * Math.cos(kaabaLat) * Math.sin(dLam / 2) ** 2;
+        const distKm = Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        return { bearing: Math.round(bearing), distKm };
+      }
+
       /* =====================================================================
-         4. I18N DICTIONARY (ENGLISH / URDU / ARABIC)
+         4. I18N DICTIONARY & AUTHENTIC CONTENT
          ===================================================================== */
       const I18N = {
         en: {
           appTitle: 'Rijal al-Fajr',
-          navToday: 'Today', navCircle: 'Fajr Circle', navKids: 'Kids Heroes', navIbadah: 'Adhkar & Sleep', navInsights: 'Masjid & Stats',
+          navToday: 'Today', navCircle: 'Fajr Circle', navKids: 'Kids Heroes', navIbadah: 'Ibadah & Alarm', navInsights: 'Masjid & Stats',
           navTodayShort: 'Today', navCircleShort: 'Circle', navKidsShort: 'Kids', navIbadahShort: 'Ibadah', navInsightsShort: 'Masjid',
-          nextFajrIn: "Next Fajr Jama'at in", currentStreak: 'Fajr Streak', fajrAdhan: 'Fajr Adhan', fajrJamaat: "Jama'at", sunrise: 'Sunrise',
+          nextFajrIn: "Next Fajr Jama'at in", currentStreak: 'Fajr Streak', fajrAdhan: 'Fajr', fajrJamaat: "Jama'at", sunrise: 'Sunrise',
           todayCheckinTitle: "Today's Fajr Check-In", ptypeMasjid: "Masjid Jama'at", ptypeMasjidLate: 'Masjid (Solo)', ptypeHomeJamaat: "Family Jama'at", ptypeHome: 'Prayed at Home',
-          toggleTakbir: 'Takbir al-Ula', toggleSunnah: '2 Sunnah Fajr', toggleAdhkar: 'Morning Adhkar', quranAfterFajr: 'Post-Fajr Quran', pagesRead: 'Pages recited today',
-          prayedWithLabel: 'Who prayed with you?', saveFajrBtn: "Alhamdulillah — Log Today's Fajr",
-          qaWakeTitle: 'Wake Squad', qaSleepTitle: 'Sleep Early', qaAdhkarTitle: 'Morning Adhkar', qaShareTitle: 'Invite Friends', qaShareSub: 'WhatsApp nudge',
+          toggleTakbir: 'Takbir Ula', toggleSunnah: '2 Sunnah', toggleAdhkar: 'Adhkar', toggleIshraq: 'Ishraq / Duha',
+          quranAfterFajr: 'Post-Fajr Quran', pagesRead: 'Pages recited today', prayedWithLabel: 'Who prayed with you?', saveFajrBtn: "Alhamdulillah — Log Today's Fajr",
+          qaWakeTitle: 'Wake Squad', qaSleepTitle: 'Sleep Early', qaTasbihTitle: 'Adhkar & Tasbih', qaQiblaTitle: 'Qibla Finder',
           challenge40Title: '40-Day Takbir al-Ula Challenge', challenge40Desc: 'Build an unbreakable Fajr habit in 40 consecutive days in congregation.', daysCompleted: 'days logged', restartChallenge: 'Restart 40-Day Window',
           dailyInspiration: 'Prophetic Motivation', nextReminder: 'Next Reminder',
           circleTitle: 'Fajr Circle & Wake Squad', circleSub: "Wake up friends, family & kids together for Jama'at", addCompanion: 'Add Member', squadSize: 'Squad Size', awakeNow: 'Awake Today', atMasjidNow: 'At Masjid 🕌',
-          broadcastTitle: 'Squad Wake-Up Broadcast', broadcastDesc: "Copy or send a warm Fajr wake-up message to your WhatsApp group before Jama'at.", copyMsg: 'Copy Message', sendWhatsapp: 'Share on WhatsApp',
+          meetupTitle: 'Dawn Walk & Meetup Plan', broadcastTitle: 'Squad Wake-Up Broadcast', copyMsg: 'Copy Message', sendWhatsapp: 'Share on WhatsApp',
           kidsTitle: 'Kids Fajr Heroes (أبطال الفجر)', kidsSub: 'Inspire children with stars, badges, rewards & certificates', addChild: 'Add Child', rewardShopTitle: 'Fajr Star Rewards', certTitle: 'Fajr Hero Certificate', downloadPng: 'Download PNG',
           morningAdhkarTitle: 'Morning Adhkar (أذكار الصباح)', sleepCalcTitle: 'Sunnah Early Sleep Calculator', installPwa: 'Install App (PWA)', installShort: 'Install', dbStatusLabel: 'Offline DB'
         },
         ur: {
           appTitle: 'رجال الفجر',
-          navToday: 'آج کا فجر', navCircle: 'رفقائے فجر', navKids: 'بچے (ہیروز)', navIbadah: 'اذکار و نیند', navInsights: 'مسجد و رپورٹ',
+          navToday: 'آج کا فجر', navCircle: 'رفقائے فجر', navKids: 'بچے (ہیروز)', navIbadah: 'عبادت و الارم', navInsights: 'مسجد و رپورٹ',
           navTodayShort: 'آج', navCircleShort: 'رفقاء', navKidsShort: 'بچے', navIbadahShort: 'عبادت', navInsightsShort: 'مسجد',
-          nextFajrIn: 'فجر کی جماعت میں باقی وقت', currentStreak: 'فجر کا تسلسل', fajrAdhan: 'اذانِ فجر', fajrJamaat: 'جماعت', sunrise: 'طلوعِ آفتاب',
+          nextFajrIn: 'فجر کی جماعت میں باقی وقت', currentStreak: 'فجر کا تسلسل', fajrAdhan: 'فجر', fajrJamaat: 'جماعت', sunrise: 'طلوع',
           todayCheckinTitle: 'آج کی نمازِ فجر درج کریں', ptypeMasjid: 'مسجد میں باجماعت', ptypeMasjidLate: 'مسجد (انفرادی)', ptypeHomeJamaat: 'گھر میں جماعت', ptypeHome: 'گھر میں ادا کی',
-          toggleTakbir: 'تکبیرِ اولیٰ', toggleSunnah: 'فجر کی ۲ سنتیں', toggleAdhkar: 'صبح کے اذکار', quranAfterFajr: 'فجر کے بعد تلاوت', pagesRead: 'آج پڑھے گئے صفحات',
-          prayedWithLabel: 'آپ کے ساتھ کس نے نماز پڑھی؟', saveFajrBtn: 'الحمدللہ — آج کی فجر محفوظ کریں',
-          qaWakeTitle: 'ساتھیوں کو جگائیں', qaSleepTitle: 'جلدی سونا', qaAdhkarTitle: 'صبح کے اذکار', qaShareTitle: 'دوستوں کو دعوت', qaShareSub: 'واٹس ایپ پیغام',
+          toggleTakbir: 'تکبیرِ اولیٰ', toggleSunnah: '۲ سنتیں', toggleAdhkar: 'اذکار', toggleIshraq: 'اشراق / چاشت',
+          quranAfterFajr: 'فجر کے بعد تلاوت', pagesRead: 'آج پڑھے گئے صفحات', prayedWithLabel: 'آپ کے ساتھ کس نے نماز پڑھی؟', saveFajrBtn: 'الحمدللہ — آج کی فجر محفوظ کریں',
+          qaWakeTitle: 'ساتھیوں کو جگائیں', qaSleepTitle: 'جلدی سونا', qaTasbihTitle: 'اذکار و تسبیح', qaQiblaTitle: 'سمتِ قبلہ',
           challenge40Title: '۴۰ دن تکبیرِ اولیٰ چیلنج', challenge40Desc: 'مسلسل چالیس دن باجماعت فجر کی پابندی سے مضبوط عادت بنائیں۔', daysCompleted: 'دن مکمل', restartChallenge: '۴۰ دن دوبارہ شروع کریں',
           dailyInspiration: 'نبوی ﷺ ترغیب', nextReminder: 'اگلی حدیث',
           circleTitle: 'حلقۂ فجر اور ساتھی', circleSub: 'دوستوں، اہلِ خانہ اور بچوں کے ساتھ فجر کی تیاری', addCompanion: 'نیا ساتھی', squadSize: 'کل ساتھی', awakeNow: 'جاگ چکے', atMasjidNow: 'مسجد میں 🕌',
-          broadcastTitle: 'فجر بیداری پیغام', broadcastDesc: 'جماعت سے پہلے واٹس ایپ گروپ یا دوستوں کو خوبصورت پیغام بھیجیں۔', copyMsg: 'پیغام کاپی کریں', sendWhatsapp: 'واٹس ایپ پر بھیجیں',
+          meetupTitle: 'اکٹھے مسجد چلنے کا پلان', broadcastTitle: 'فجر بیداری پیغام', copyMsg: 'پیغام کاپی کریں', sendWhatsapp: 'واٹس ایپ پر بھیجیں',
           kidsTitle: 'فجر کے ننھے ہیروز (أبطال الفجر)', kidsSub: 'بچوں کی ستاروں، انعامات اور سرٹیفکیٹ سے حوصلہ افزائی کریں', addChild: 'بچہ شامل کریں', rewardShopTitle: 'بچوں کے انعامات', certTitle: 'فجر ہیرو سرٹیفکیٹ', downloadPng: 'تصویر ڈاؤن لوڈ',
           morningAdhkarTitle: 'صبح کے مسنون اذکار', sleepCalcTitle: 'جلدی سونے کا سنت پلان', installPwa: 'ایپ انسٹال کریں', installShort: 'انسٹال', dbStatusLabel: 'آف لائن ڈیٹا'
         },
         ar: {
           appTitle: 'رجال الفجر',
-          navToday: 'اليوم', navCircle: 'رفقاء الفجر', navKids: 'أبطال الفجر', navIbadah: 'الأذكار والنوم', navInsights: 'المسجد والإحصاء',
+          navToday: 'اليوم', navCircle: 'رفقاء الفجر', navKids: 'أبطال الفجر', navIbadah: 'العبادة والمنبه', navInsights: 'المسجد والإحصاء',
           navTodayShort: 'اليوم', navCircleShort: 'الرفقاء', navKidsShort: 'الأبطال', navIbadahShort: 'العبادة', navInsightsShort: 'المسجد',
-          nextFajrIn: 'الوقت المتبقي لصلاة الفجر', currentStreak: 'سلسلة الفجر', fajrAdhan: 'أذان الفجر', fajrJamaat: 'الإقامة', sunrise: 'الشروق',
+          nextFajrIn: 'الوقت المتبقي لصلاة الفجر', currentStreak: 'سلسلة الفجر', fajrAdhan: 'الفجر', fajrJamaat: 'الإقامة', sunrise: 'الشروق',
           todayCheckinTitle: 'تسجيل صلاة الفجر اليوم', ptypeMasjid: 'جماعة في المسجد', ptypeMasjidLate: 'في المسجد', ptypeHomeJamaat: 'جماعة في البيت', ptypeHome: 'في البيت',
-          toggleTakbir: 'تكبيرة الإحرام', toggleSunnah: 'سنة الفجر', toggleAdhkar: 'أذكار الصباح', quranAfterFajr: 'قرآن بعد الفجر', pagesRead: 'الصفحات المقروءة',
-          prayedWithLabel: 'من صلى معك اليوم؟', saveFajrBtn: 'الحمد لله — حفظ صلاة الفجر',
-          qaWakeTitle: 'إيقاظ الرفقاء', qaSleepTitle: 'النوم المبكر', qaAdhkarTitle: 'أذكار الصباح', qaShareTitle: 'دعوة الأصدقاء', qaShareSub: 'رسالة واتساب',
+          toggleTakbir: 'تكبيرة الإحرام', toggleSunnah: 'سنة الفجر', toggleAdhkar: 'الأذكار', toggleIshraq: 'الإشراق والضحى',
+          quranAfterFajr: 'قرآن بعد الفجر', pagesRead: 'الصفحات المقروءة', prayedWithLabel: 'من صلى معك اليوم؟', saveFajrBtn: 'الحمد لله — حفظ صلاة الفجر',
+          qaWakeTitle: 'إيقاظ الرفقاء', qaSleepTitle: 'النوم المبكر', qaTasbihTitle: 'الأذكار والتسبيح', qaQiblaTitle: 'اتجاه القبلة',
           challenge40Title: 'تحدي ٤٠ يوماً لتكبيرة الإحرام', challenge40Desc: 'حافظ على صلاة الفجر جماعة لمدة أربعين يوماً متتالية.', daysCompleted: 'أيام مسجلة', restartChallenge: 'إعادة التحدي',
           dailyInspiration: 'تحفيز نبوي', nextReminder: 'الحديث التالي',
           circleTitle: 'رفقاء الفجر والإيقاظ', circleSub: 'تعاون مع الأصدقاء والأبناء على صلاة الفجر جماعة', addCompanion: 'إضافة رفيق', squadSize: 'عدد الرفقاء', awakeNow: 'مستيقظون', atMasjidNow: 'في المسجد 🕌',
-          broadcastTitle: 'رسالة إيقاظ جماعية', broadcastDesc: 'أرسل تذكيراً لطيفاً لمجموعة الواتساب قبل إقامة صلاة الفجر.', copyMsg: 'نسخ الرسالة', sendWhatsapp: 'مشاركة واتساب',
+          meetupTitle: 'خطة المشي الجماعي للمسجد', broadcastTitle: 'رسالة إيقاظ جماعية', copyMsg: 'نسخ الرسالة', sendWhatsapp: 'مشاركة واتساب',
           kidsTitle: 'أبطال الفجر الصغار', kidsSub: 'شجّع الأطفال بالنجوم والهدايا وشهادات التقدير', addChild: 'إضافة طفل', rewardShopTitle: 'جوائز النجوم', certTitle: 'شهادة بطل الفجر', downloadPng: 'تحميل الشهادة',
           morningAdhkarTitle: 'أذكار الصباح المسنونة', sleepCalcTitle: 'حاسبة النوم المبكر', installPwa: 'تثبيت التطبيق', installShort: 'تثبيت', dbStatusLabel: 'قاعدة البيانات'
         }
@@ -1603,40 +1864,40 @@
         {
           id: 'kursi',
           title: 'Ayat al-Kursi (آية الكرسي)',
-          arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ...',
-          meaning: 'Protection throughout the day until evening.',
-          urdu: 'صبح سے شام تک اللہ کی حفاظت کا ذریعہ۔',
+          arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+          meaning: 'Whoever recites it in the morning is protected by Allah until the evening.',
+          urdu: 'جو شخص صبح اسے پڑھے گا شام تک اللہ کی حفاظت میں رہے گا۔',
           target: 1
         },
         {
           id: 'quls',
-          title: 'Surah Al-Ikhlas, Al-Falaq & An-Nas',
-          arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ',
-          meaning: 'Recite each three times — sufficient for you against everything.',
-          urdu: 'تین تین مرتبہ پڑھیں، ہر شر سے حفاظت کے لیے کافی ہے۔',
+          title: '3 Quls (Al-Ikhlas, Al-Falaq, An-Nas)',
+          arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ  |  قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ...  |  قُلْ أَعُوذُ بِرَبِّ النَّاسِ...',
+          meaning: 'Recite each three times — sufficient for you against all harm.',
+          urdu: 'تین تین مرتبہ پڑھیں، ہر شر اور تکلیف سے حفاظت کے لیے کافی ہیں۔',
           target: 3
         },
         {
           id: 'sayyid',
           title: 'Sayyid al-Istighfar (سيد الاستغفار)',
-          arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...',
-          meaning: 'The chief prayer for seeking forgiveness with firm conviction.',
-          urdu: 'مغفرت طلب کرنے کی سب سے افضل دعا۔',
+          arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+          meaning: 'The chief supplication for forgiveness, recited with certainty each morning.',
+          urdu: 'مغفرت طلب کرنے کی سب سے افضل اور جامع دعا۔',
           target: 1
         },
         {
           id: 'asbahna',
           title: 'Morning Gratitude (أصبحنا وأصبح الملك لله)',
-          arabic: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...',
-          meaning: 'We have reached the morning and all sovereignty belongs to Allah.',
-          urdu: 'ہم نے صبح کی اور تمام بادشاہت اللہ ہی کے لیے ہے۔',
+          arabic: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+          meaning: 'We have reached the morning and all sovereignty and praise belong to Allah alone.',
+          urdu: 'ہم نے صبح کی اور تمام بادشاہت و تعریف اللہ ہی کے لیے ہے۔',
           target: 1
         },
         {
           id: 'bismillah',
           title: 'Protection from Harm (بسم الله الذي لا يضر)',
           arabic: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
-          meaning: 'Recite 3 times — nothing will harm you.',
+          meaning: 'Recite 3 times — nothing on earth or in the heavens will harm you.',
           urdu: 'تین مرتبہ پڑھیں، ان شاءاللہ کوئی چیز نقصان نہیں پہنچائے گی۔',
           target: 3
         },
@@ -1645,7 +1906,7 @@
           title: 'SubhanAllahi wa bihamdihi',
           arabic: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
           meaning: 'Recite 10 times (or 100 times) for immense forgiveness and light.',
-          urdu: 'صبح و شام کثرت سے پڑھنا گناہوں کی معافی کا سبب ہے۔',
+          urdu: 'صبح و شام کثرت سے پڑھنا گناہوں کی معافی اور نور کا سبب ہے۔',
           target: 10
         }
       ];
@@ -1666,33 +1927,45 @@
           cityName: 'Bannu, PK',
           lat: 32.9889,
           lng: 70.6056,
+          tz: 5,
           calcMethod: 'karachi',
+          asrMethod: 'hanafi',
           jamaatOffset: 25,
+          useMasjidIqamah: false,
           theme: 'daylight',
           lang: 'en',
           challengeStartDate: getTodayStr(),
           sleepGoal: 7.5,
           alarmEnabled: false,
-          alarmTime: '05:00',
-          alarmTone: 'dawn'
+          alarmTime: '05:10',
+          alarmTone: 'dawn',
+          meetupSpot: 'Street Corner / Main Gate',
+          meetupTime: '05:35',
+          lifetimeTasbih: 0
         },
-        checkins: {},       // keyed by YYYY-MM-DD
-        circle: [],         // array of member objects
-        kidsRewards: [],    // array of reward objects
-        sleepLogs: [],      // array of sleep log objects
-        mosques: [],        // array of mosque objects
-        adhkarToday: {},    // map of dhikrId -> current count
+        checkins: {},
+        circle: [],
+        kidsRewards: [],
+        sleepLogs: [],
+        mosques: [],
+        adhkarToday: {},
+        halqaSessions: [],
+        tasbihSessionCount: 0,
+        tasbihTodayCount: 0,
         draftCheckin: {
           prayerType: 'masjid-jamaat',
           takbirUla: true,
           sunnahBefore: true,
           adhkarDone: false,
+          ishraqDone: false,
           quranPages: 2,
-          companionIds: []
+          companionIds: [],
+          note: ''
         },
         prayerTimes: null,
         chartInstance: null,
         alarmTriggeredDate: null,
+        snoozeUntilTs: null,
         dhikrDismissProgress: 0,
         alarmIntervalId: null
       };
@@ -1700,10 +1973,7 @@
       function getTodayStr(offsetDays = 0) {
         const d = new Date();
         d.setDate(d.getDate() + offsetDays);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
       function showToast(msg) {
@@ -1712,29 +1982,34 @@
         el.textContent = msg;
         el.classList.remove('hidden');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
       }
 
       function playTone(kind = 'chime') {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          const ctx = new AudioCtx();
+          if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+          if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+          const ctx = sharedAudioCtx;
           const notes = kind === 'urgent' ? [523.25, 659.25, 783.99, 1046.5]
                       : kind === 'takbir' ? [392.0, 440.0, 523.25, 659.25]
+                      : kind === 'tap' ? [660.0]
                       : [440.0, 554.37, 659.25];
           notes.forEach((freq, i) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = kind === 'urgent' ? 'triangle' : 'sine';
-            osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.16);
-            gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
-            gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.16 + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.42);
+            const t0 = ctx.currentTime + i * 0.14;
+            const dur = kind === 'tap' ? 0.09 : 0.42;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.exponentialRampToValueAtTime(kind === 'tap' ? 0.08 : 0.14, t0 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
-            osc.start(ctx.currentTime + i * 0.16);
-            osc.stop(ctx.currentTime + i * 0.16 + 0.45);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.03);
           });
         } catch (e) {}
       }
@@ -1766,8 +2041,12 @@
         document.body.removeChild(ta);
       }
 
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
       /* =====================================================================
-         6. SEED STARTER DATA (ON FIRST LAUNCH ONLY — NO FAKE PERSONAL HISTORY)
+         6. SEED STARTER DATA & LOAD FROM INDEXEDDB
          ===================================================================== */
       async function seedIfEmpty() {
         const existingProfile = await dbLayer.get('profile', 'main');
@@ -1782,8 +2061,8 @@
           await dbLayer.put('mosques', {
             name: 'Central Jamia Masjid',
             area: state.profile.cityName,
-            fajrAdhan: '05:25',
-            fajrIqamah: '05:50',
+            fajrAdhan: '05:34',
+            fajrIqamah: '05:59',
             postFajrActivity: 'Post-Fajr Quran Halqa & Kids Encouragement',
             hasKidsCircle: true,
             isPrimary: true
@@ -1843,9 +2122,13 @@
         state.kidsRewards = await dbLayer.getAll('kidsRewards');
         state.sleepLogs = (await dbLayer.getAll('sleepLogs')).sort((a, b) => b.date.localeCompare(a.date));
         state.mosques = await dbLayer.getAll('mosques');
+        state.halqaSessions = (await dbLayer.getAll('halqaSessions')).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
         const adhkarRec = await dbLayer.get('adhkarProgress', today);
         state.adhkarToday = adhkarRec ? (adhkarRec.counts || {}) : {};
+
+        const tasbihRec = await dbLayer.get('tasbihLogs', today);
+        state.tasbihTodayCount = tasbihRec ? (Number(tasbihRec.count) || 0) : 0;
 
         if (state.checkins[today]) {
           state.draftCheckin = {
@@ -1853,8 +2136,10 @@
             takbirUla: !!state.checkins[today].takbirUla,
             sunnahBefore: !!state.checkins[today].sunnahBefore,
             adhkarDone: !!state.checkins[today].adhkarDone,
+            ishraqDone: !!state.checkins[today].ishraqDone,
             quranPages: Number(state.checkins[today].quranPages) || 0,
-            companionIds: Array.isArray(state.checkins[today].companionIds) ? [...state.checkins[today].companionIds] : []
+            companionIds: Array.isArray(state.checkins[today].companionIds) ? [...state.checkins[today].companionIds] : [],
+            note: state.checkins[today].note || ''
           };
         }
 
@@ -1865,36 +2150,26 @@
       }
 
       /* =====================================================================
-         7. STREAK & METRICS COMPUTATION
+         7. STREAKS & METRICS
          ===================================================================== */
       function computeStreaks() {
         const dates = Object.keys(state.checkins).filter(d => state.checkins[d].prayedFajr).sort();
         let current = 0;
         let checkDate = getTodayStr(0);
-        if (!state.checkins[checkDate]?.prayedFajr) {
-          checkDate = getTodayStr(-1);
-        }
+        if (!state.checkins[checkDate]?.prayedFajr) checkDate = getTodayStr(-1);
         let cursor = new Date(checkDate + 'T12:00:00');
         while (true) {
           const ds = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
           if (state.checkins[ds]?.prayedFajr) {
             current++;
             cursor.setDate(cursor.getDate() - 1);
-          } else {
-            break;
-          }
+          } else break;
         }
 
-        let best = 0;
-        let run = 0;
-        let prevTime = null;
+        let best = 0, run = 0, prevTime = null;
         for (const d of dates) {
           const t = new Date(d + 'T12:00:00').getTime();
-          if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) {
-            run++;
-          } else {
-            run = 1;
-          }
+          run = (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) ? run + 1 : 1;
           if (run > best) best = run;
           prevTime = t;
         }
@@ -1902,18 +2177,22 @@
       }
 
       /* =====================================================================
-         8. RENDERERS (EVERY TAB & COMPONENT)
+         8. RENDERERS
          ===================================================================== */
       function applyThemeAndLang() {
-        document.documentElement.setAttribute('data-theme', state.profile.theme || 'daylight');
+        const theme = state.profile.theme || 'daylight';
+        document.documentElement.setAttribute('data-theme', theme);
         const lang = state.profile.lang || 'en';
         document.documentElement.lang = lang;
         document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
 
         const themeMeta = document.getElementById('metaThemeColor');
-        if (themeMeta) {
-          themeMeta.content = state.profile.theme === 'fajr-night' ? '#0B1220' : '#0F6B50';
-        }
+        if (themeMeta) themeMeta.content = theme === 'fajr-night' ? '#0B1220' : '#0F6B50';
+
+        // Update theme button icon dynamically
+        const iconName = theme === 'fajr-night' ? 'moon' : (theme === 'emerald-classic' ? 'sparkles' : 'sun');
+        const iconWrap = document.getElementById('themeIconWrap');
+        if (iconWrap) iconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
 
         const langBtn = document.getElementById('langCycleBtn');
         if (langBtn) langBtn.textContent = lang === 'en' ? 'EN' : (lang === 'ur' ? 'اردو' : 'عربي');
@@ -1939,12 +2218,13 @@
         if (dateEl) dateEl.textContent = hijri ? `${greg} • ${hijri}` : greg;
 
         const dbBadge = document.getElementById('desktopDbBadge');
-        if (dbBadge) dbBadge.textContent = dbLayer.useFallback ? 'Local Store' : 'IndexedDB';
+        if (dbBadge) dbBadge.textContent = dbLayer.useFallback ? 'Local Store' : 'IndexedDB v2';
 
         const primaryMosque = state.mosques.find(m => m.isPrimary) || state.mosques[0];
         const mPrev = document.getElementById('desktopMosquePreview');
         if (mPrev) mPrev.textContent = primaryMosque ? `🕌 ${primaryMosque.name}` : state.profile.cityName;
 
+        updateOnlineDot();
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
@@ -1952,21 +2232,46 @@
         const now = new Date();
         const activePreset = CITY_PRESETS[state.profile.cityPreset];
         const activeTz = activePreset ? activePreset.tz : (typeof state.profile.tz === 'number' ? state.profile.tz : Math.round(state.profile.lng / 15));
-        state.prayerTimes = calculatePrayerTimes(now, state.profile.lat, state.profile.lng, state.profile.calcMethod, state.profile.jamaatOffset, activeTz);
-        state.prayerTimes.tz = activeTz;
+        const primaryMosque = state.mosques.find(m => m.isPrimary) || state.mosques[0];
+        const masjidIqamah = (state.profile.useMasjidIqamah && primaryMosque?.fajrIqamah) ? primaryMosque.fajrIqamah : null;
+
+        state.prayerTimes = calculatePrayerTimes(
+          now,
+          state.profile.lat,
+          state.profile.lng,
+          state.profile.calcMethod,
+          state.profile.jamaatOffset,
+          activeTz,
+          state.profile.asrMethod || 'hanafi',
+          masjidIqamah
+        );
         const pt = state.prayerTimes;
 
         document.getElementById('heroLocationLabel').textContent = state.profile.cityName || 'Custom Location';
+        const srcBadge = document.getElementById('heroIqamahSourceBadge');
+        if (srcBadge) {
+          srcBadge.textContent = pt.usingMasjidIqamah ? `🕌 ${primaryMosque.name}` : `⏱ Auto +${state.profile.jamaatOffset || 25}m`;
+        }
+
         document.getElementById('ptFajr').textContent = pt.fajr.h12;
         document.getElementById('ptJamaat').textContent = pt.jamaat.h12;
         document.getElementById('ptSunrise').textContent = pt.sunrise.h12;
         document.getElementById('ptDhuhr').textContent = pt.dhuhr.h12;
+        document.getElementById('ptAsr').textContent = pt.asr.h12;
         document.getElementById('ptMaghrib').textContent = pt.maghrib.h12;
         document.getElementById('ptIsha').textContent = pt.isha.h12;
 
         const streaks = computeStreaks();
         document.getElementById('heroStreakNum').textContent = String(streaks.current);
         document.getElementById('heroBestStreak').textContent = `Best: ${streaks.best}d`;
+
+        // Update Qibla widget
+        const q = computeQibla(state.profile.lat, state.profile.lng);
+        document.getElementById('qaQiblaSub').textContent = `${q.bearing}° from N`;
+        document.getElementById('qiblaBearingText').textContent = `${q.bearing}° from North`;
+        document.getElementById('qiblaDistanceText').textContent = `Distance to Holy Kaaba: ${q.distKm.toLocaleString()} km`;
+        const needle = document.getElementById('qiblaNeedle');
+        if (needle) needle.style.transform = `rotate(${q.bearing}deg)`;
 
         updateCountdownTick();
         renderSleepCalculator();
@@ -1990,9 +2295,18 @@
           clockEl.textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
         }
 
-        // Check Web Alarm trigger
+        // Check Snooze trigger
+        if (state.snoozeUntilTs && Date.now() >= state.snoozeUntilTs) {
+          state.snoozeUntilTs = null;
+          openAlarmRinging();
+          return;
+        }
+
+        // Check Daily Web Alarm trigger using selected city's local time
         if (state.profile.alarmEnabled && state.profile.alarmTime) {
-          const curHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const cityH = Math.floor(nowSec / 3600);
+          const cityM = Math.floor((nowSec % 3600) / 60);
+          const curHHMM = `${String(cityH).padStart(2, '0')}:${String(cityM).padStart(2, '0')}`;
           const today = getTodayStr();
           if (curHHMM === state.profile.alarmTime && state.alarmTriggeredDate !== today) {
             state.alarmTriggeredDate = today;
@@ -2026,7 +2340,9 @@
         document.getElementById('chkTakbir').checked = !!state.draftCheckin.takbirUla;
         document.getElementById('chkSunnah').checked = !!state.draftCheckin.sunnahBefore;
         document.getElementById('chkAdhkar').checked = !!state.draftCheckin.adhkarDone;
+        document.getElementById('chkIshraq').checked = !!state.draftCheckin.ishraqDone;
         document.getElementById('quranPagesVal').textContent = String(state.draftCheckin.quranPages || 0);
+        document.getElementById('todayNoteInput').value = state.draftCheckin.note || '';
 
         const chipsWrap = document.getElementById('homeCompanionsChips');
         if (state.circle.length === 0) {
@@ -2038,12 +2354,11 @@
           }).join('');
         }
 
-        // Quick Action summary badges
         const awakeOrMasjid = state.circle.filter(m => m.statusToday === 'awake' || m.statusToday === 'masjid').length;
         document.getElementById('qaWakeSub').textContent = `${awakeOrMasjid}/${state.circle.length} ready`;
 
         const adhkarDoneCount = MORNING_ADHKAR.filter(a => (state.adhkarToday[a.id] || 0) >= a.target).length;
-        document.getElementById('qaAdhkarSub').textContent = `${adhkarDoneCount} / ${MORNING_ADHKAR.length} done`;
+        document.getElementById('qaAdhkarSub').textContent = `${adhkarDoneCount}/${MORNING_ADHKAR.length} • ${state.tasbihTodayCount} dhikr`;
 
         render40DayGrid();
       }
@@ -2085,10 +2400,11 @@
         document.getElementById('circleAwakeCount').textContent = String(awake);
         document.getElementById('circleMasjidCount').textContent = String(masjid);
 
-        const filtered = state.circleFilter === 'all'
-          ? state.circle
-          : state.circle.filter(m => m.role === state.circleFilter);
+        document.getElementById('meetupSpotInput').value = state.profile.meetupSpot || '';
+        document.getElementById('meetupTimeInput').value = state.profile.meetupTime || '05:35';
+        document.getElementById('meetupTimeBadge').textContent = `Leave ${state.profile.meetupTime || '05:35'}`;
 
+        const filtered = state.circleFilter === 'all' ? state.circle : state.circle.filter(m => m.role === state.circleFilter);
         const sorted = [...filtered].sort((a, b) => (b.streak || 0) - (a.streak || 0));
         const wrap = document.getElementById('circleListContainer');
 
@@ -2104,33 +2420,31 @@
             const st = m.statusToday || 'sleeping';
             const stMeta = st === 'masjid'
               ? { label: 'At Masjid 🕌', cls: 'emerald-badge' }
-              : st === 'awake'
-                ? { label: 'Awake ☀️', cls: 'gold-badge' }
-                : { label: 'Sleeping 😴', cls: 'surface-soft' };
-
+              : st === 'awake' ? { label: 'Awake ☀️', cls: 'gold-badge' } : { label: 'Sleeping 😴', cls: 'surface-soft' };
             const roleLabel = m.role === 'child' ? `Child${m.age ? ` • ${m.age}y` : ''}`
               : m.role === 'imam' ? 'Imam / Teacher'
               : m.role === 'family' ? 'Family' : 'Friend';
 
             return `
-              <div class="surface-card p-3.5 flex items-center justify-between gap-3">
+              <div class="surface-card p-3.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="w-11 h-11 rounded-2xl surface-soft flex items-center justify-center text-xl shrink-0">${m.avatar || '🕌'}</div>
                   <div class="min-w-0">
                     <div class="font-extrabold text-sm truncate">${escapeHtml(m.name)}</div>
-                    <div class="text-[11px] flex items-center gap-2 mt-0.5" style="color: var(--text-muted);">
-                      <span>${roleLabel}</span>
-                      <span>•</span>
-                      <span class="font-bold" style="color: var(--brand-gold);">🔥 ${m.streak || 0}d</span>
-                      <span>•</span>
+                    <div class="text-[11px] flex items-center gap-1.5 mt-0.5 flex-wrap" style="color: var(--text-muted);">
+                      <span>${roleLabel}</span><span>•</span>
+                      <span class="font-bold" style="color: var(--brand-gold);">🔥 ${m.streak || 0}d</span><span>•</span>
                       <span>${m.totalFajrs || 0} Fajrs</span>
                     </div>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1 shrink-0">
                   <button type="button" data-cycle-status="${m.id}" class="${stMeta.cls} px-2.5 py-1.5 rounded-xl text-[11px] font-bold tap-btn">${stMeta.label}</button>
-                  <button type="button" data-nudge-member="${m.id}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Send WhatsApp Wake-Up Nudge">
+                  <button type="button" data-nudge-member="${m.id}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="WhatsApp Wake-Up Nudge">
                     <i data-lucide="message-circle" class="w-4 h-4" style="color: var(--brand-primary);"></i>
+                  </button>
+                  <button type="button" data-edit-member="${m.id}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Edit Member">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5" style="color: var(--text-secondary);"></i>
                   </button>
                   <button type="button" data-delete-member="${m.id}" class="w-8 h-8 rounded-xl surface-soft flex items-center justify-center tap-btn text-rose-500" title="Remove">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -2141,9 +2455,10 @@
         }
 
         const primaryMosque = state.mosques.find(m => m.isPrimary) || state.mosques[0];
-        const jTime = state.prayerTimes ? state.prayerTimes.jamaat.h12 : '05:50 AM';
+        const jTime = state.prayerTimes ? state.prayerTimes.jamaat.h12 : '05:59 AM';
         const mName = primaryMosque ? primaryMosque.name : 'our local Masjid';
-        const msg = `Assalamu Alaikum Rijal al-Fajr Squad! 🕌✨\nFajr Jama'at at ${mName} is at ${jTime}. Let's wake up, make wudu, and walk together for Barakah & Takbir al-Ula! 🌙`;
+        const spotLine = state.profile.meetupSpot ? `\n🚶‍♂️ Meetup: ${state.profile.meetupSpot} at ${state.profile.meetupTime || '05:35'}` : '';
+        const msg = `Assalamu Alaikum Rijal al-Fajr Squad! 🕌✨\nFajr Jama'at at ${mName} is at ${jTime}.${spotLine}\nLet's wake up, make wudu, and walk together for Barakah & Takbir al-Ula! 🌙`;
         document.getElementById('broadcastPreviewText').textContent = msg;
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -2170,13 +2485,12 @@
               <p class="text-xs" style="color: var(--text-muted);">Tap "Add Child" above to track stars, rewards, and printable certificates for your children.</p>
             </div>`;
           renderKidsRewards(null);
+          renderHalqaLog();
           drawCertificate(null);
           return;
         }
 
-        if (!kids.some(k => k.id === state.selectedChildId)) {
-          state.selectedChildId = kids[0].id;
-        }
+        if (!kids.some(k => k.id === state.selectedChildId)) state.selectedChildId = kids[0].id;
         const child = kids.find(k => k.id === state.selectedChildId) || kids[0];
         const stars = Number(child.stars ?? child.totalFajrs ?? 0);
         const lvl = getChildLevel(stars);
@@ -2219,7 +2533,25 @@
         `;
 
         renderKidsRewards(child);
+        renderHalqaLog();
         drawCertificate(child);
+      }
+
+      function renderHalqaLog() {
+        const el = document.getElementById('halqaListContainer');
+        if (!el) return;
+        if (state.halqaSessions.length === 0) {
+          el.innerHTML = `<div style="color: var(--text-muted);">No post-Fajr Quran halqa lessons logged yet.</div>`;
+          return;
+        }
+        el.innerHTML = state.halqaSessions.slice(0, 6).map(h => `
+          <div class="surface-soft px-3 py-2 flex items-center justify-between gap-2">
+            <div>
+              <span class="font-bold">${escapeHtml(h.surah)}</span>
+              <span class="text-[11px] ml-1.5" style="color: var(--text-muted);">• ${h.date}</span>
+            </div>
+            <button type="button" data-delete-halqa="${h.id}" class="text-rose-500 text-xs font-bold px-1.5 tap-btn">✕</button>
+          </div>`).join('');
       }
 
       function renderKidsRewards(child) {
@@ -2254,30 +2586,25 @@
         const canvas = document.getElementById('certCanvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
+        const w = canvas.width, h = canvas.height;
 
-        // Background
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, '#0B4D3A');
         grad.addColorStop(1, '#127356');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Inner cream card
         ctx.fillStyle = '#FCFBF7';
         ctx.beginPath();
         ctx.roundRect(28, 28, w - 56, h - 56, 22);
         ctx.fill();
 
-        // Gold border
         ctx.strokeStyle = '#D97706';
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.roundRect(42, 42, w - 84, h - 84, 16);
         ctx.stroke();
 
-        // Header Arabic & Title
         ctx.fillStyle = '#0F6B50';
         ctx.textAlign = 'center';
         ctx.font = 'bold 34px Amiri, serif';
@@ -2291,13 +2618,11 @@
         ctx.font = '500 18px Inter, sans-serif';
         ctx.fillText('This proud award is presented to', w / 2, 212);
 
-        // Child Name
         const name = child ? child.name : 'Young Fajr Hero';
         ctx.fillStyle = '#0F172A';
         ctx.font = '800 46px Inter, sans-serif';
         ctx.fillText(name, w / 2, 275);
 
-        // Line under name
         ctx.strokeStyle = '#E2EAE7';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -2305,7 +2630,6 @@
         ctx.lineTo(w / 2 + 200, 294);
         ctx.stroke();
 
-        // Achievement text
         const stars = child ? Number(child.stars ?? child.totalFajrs ?? 0) : 0;
         const streak = child ? (child.streak || 0) : 0;
         const primaryMosque = state.mosques.find(m => m.isPrimary) || state.mosques[0];
@@ -2313,12 +2637,11 @@
 
         ctx.fillStyle = '#334155';
         ctx.font = '600 19px Inter, sans-serif';
-        ctx.fillText(`For waking up early for Fajr prayer with dedication and love for the Masjid`, w / 2, 342);
+        ctx.fillText('For waking up early for Fajr prayer with dedication and love for the Masjid', w / 2, 342);
         ctx.fillStyle = '#0F6B50';
         ctx.font = '700 21px Inter, sans-serif';
         ctx.fillText(`⭐ ${stars} Fajr Stars   •   🔥 ${streak}-Day Streak   •   🕌 ${mosqueName}`, w / 2, 386);
 
-        // Footer
         ctx.fillStyle = '#64748B';
         ctx.font = '500 16px Inter, sans-serif';
         ctx.fillText(`Issued on ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}  |  Rijal al-Fajr Community`, w / 2, 488);
@@ -2349,6 +2672,20 @@
         document.getElementById('adhkarProgressBar').style.width = `${Math.round((completed / MORNING_ADHKAR.length) * 100)}%`;
       }
 
+      function renderTasbih() {
+        const sel = document.getElementById('tasbihPresetSelect');
+        if (!sel) return;
+        const text = sel.options[sel.selectedIndex]?.text || '';
+        const arabicPart = text.split('—')[0]?.trim() || 'سُبْحَانَ اللَّهِ';
+        const target = parseInt(sel.value.split('|')[1], 10) || 33;
+
+        document.getElementById('tasbihArabicDisplay').textContent = arabicPart;
+        document.getElementById('tasbihCountDisplay').textContent = String(state.tasbihSessionCount);
+        document.getElementById('tasbihTargetDisplay').textContent = `Target: ${target}`;
+        document.getElementById('tasbihTodayTotal').textContent = String(state.tasbihTodayCount);
+        document.getElementById('tasbihLifetimeTotal').textContent = String(state.profile.lifetimeTasbih || 0);
+      }
+
       function renderSleepCalculator() {
         const goal = Number(state.profile.sleepGoal) || 7.5;
         document.getElementById('sleepGoalSlider').value = String(goal);
@@ -2358,14 +2695,9 @@
           const wakeMin = state.prayerTimes.fajr.totalMin - 20;
           const bedMin = ((wakeMin - goal * 60) % 1440 + 1440) % 1440;
           const screenMin = ((bedMin - 30) % 1440 + 1440) % 1440;
-          const fmt12 = (m) => {
-            const hh = Math.floor(m / 60);
-            const mm = Math.round(m % 60);
-            return `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`;
-          };
-          const bedStr = fmt12(bedMin);
+          const bedStr = formatMinObj(bedMin).h12;
           document.getElementById('recommendedBedtime').textContent = bedStr;
-          document.getElementById('recommendedScreenOff').textContent = `Put phone away by ${fmt12(screenMin)}`;
+          document.getElementById('recommendedScreenOff').textContent = `Put phone away by ${formatMinObj(screenMin).h12}`;
           document.getElementById('qaSleepSub').textContent = `Bed by ${bedStr}`;
         }
 
@@ -2386,10 +2718,10 @@
 
       function renderAlarmUI() {
         document.getElementById('alarmEnabledToggle').checked = !!state.profile.alarmEnabled;
-        document.getElementById('alarmTimeInput').value = state.profile.alarmTime || '05:00';
+        document.getElementById('alarmTimeInput').value = state.profile.alarmTime || '05:10';
         document.getElementById('alarmToneSelect').value = state.profile.alarmTone || 'dawn';
         document.getElementById('alarmStatusLabel').textContent = state.profile.alarmEnabled
-          ? `Active for ${state.profile.alarmTime} daily`
+          ? `Active for ${state.profile.alarmTime} daily (${state.profile.cityName})`
           : 'Off';
       }
 
@@ -2405,10 +2737,7 @@
         document.getElementById('statTakbirRate').textContent = total > 0 ? `${Math.round((takbirCount / total) * 100)}%` : '0%';
         document.getElementById('statQuranPages').textContent = String(totalQuran);
 
-        // 14-Day Chart.js
-        const labels = [];
-        const prayerScores = [];
-        const quranData = [];
+        const labels = [], prayerScores = [], quranData = [];
         for (let i = 13; i >= 0; i--) {
           const ds = getTodayStr(-i);
           labels.push(ds.slice(5));
@@ -2430,23 +2759,8 @@
             data: {
               labels,
               datasets: [
-                {
-                  label: 'Fajr Level (3=Jama\'at, 1=Home)',
-                  data: prayerScores,
-                  backgroundColor: '#0F6B50',
-                  borderRadius: 6,
-                  yAxisID: 'y'
-                },
-                {
-                  label: 'Quran Pages',
-                  data: quranData,
-                  type: 'line',
-                  borderColor: '#D97706',
-                  backgroundColor: 'rgba(217, 119, 6, 0.15)',
-                  tension: 0.35,
-                  fill: true,
-                  yAxisID: 'y1'
-                }
+                { label: "Fajr Level (3=Jama'at, 1=Home)", data: prayerScores, backgroundColor: '#0F6B50', borderRadius: 6, yAxisID: 'y' },
+                { label: 'Quran Pages', data: quranData, type: 'line', borderColor: '#D97706', backgroundColor: 'rgba(217, 119, 6, 0.15)', tension: 0.35, fill: true, yAxisID: 'y1' }
               ]
             },
             options: {
@@ -2461,7 +2775,6 @@
           });
         }
 
-        // Local Mosques
         const mWrap = document.getElementById('mosquesListContainer');
         if (state.mosques.length === 0) {
           mWrap.innerHTML = `<div class="text-xs" style="color: var(--text-muted);">No mosques added yet.</div>`;
@@ -2479,10 +2792,57 @@
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${!m.isPrimary ? `<button type="button" data-set-primary-mosque="${m.id}" class="surface-card px-2.5 py-1.5 rounded-xl text-[11px] font-bold tap-btn">Set Primary</button>` : ''}
+                <button type="button" data-edit-mosque="${m.id}" class="w-8 h-8 rounded-xl surface-card flex items-center justify-center tap-btn" title="Edit Masjid">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
                 <button type="button" data-delete-mosque="${m.id}" class="w-8 h-8 rounded-xl surface-card flex items-center justify-center text-rose-500 tap-btn">✕</button>
               </div>
             </div>`).join('');
         }
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function generateAndDownloadStreakPng() {
+        const canvas = document.getElementById('streakShareCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width, h = canvas.height;
+        const streaks = computeStreaks();
+        const total = streaks.total;
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#0A4B38');
+        grad.addColorStop(1, '#148160');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.10)';
+        ctx.beginPath();
+        ctx.roundRect(36, 36, w - 72, h - 72, 28);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = 'bold 34px Amiri, serif';
+        ctx.fillText('رجال الفجر • RIJAL AL-FAJR', w / 2, 110);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 88px Inter, sans-serif';
+        ctx.fillText(`🔥 ${streaks.current} Days`, w / 2, 232);
+
+        ctx.fillStyle = '#D1FAE5';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText(`Fajr Prayer Streak  •  ${total} Total Fajrs  •  Best: ${streaks.best}d`, w / 2, 290);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '500 18px Inter, sans-serif';
+        ctx.fillText(`📍 ${state.profile.cityName}  |  Join us at Fajr Jama'at tomorrow! 🕌`, w / 2, 362);
+
+        const a = document.createElement('a');
+        a.download = `Rijal-Al-Fajr-Streak-${streaks.current}d.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Streak Share Card downloaded! 📲');
       }
 
       function renderAll() {
@@ -2492,12 +2852,9 @@
         renderCircle();
         renderKidsHub();
         renderAdhkar();
+        renderTasbih();
         renderAlarmUI();
         renderInsightsAndMosques();
-      }
-
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
       }
 
       /* =====================================================================
@@ -2511,8 +2868,7 @@
         document.querySelectorAll('.nav-item').forEach(btn => {
           const active = btn.getAttribute('data-tab') === tabName;
           btn.classList.toggle('nav-pill-active', active);
-          if (!active) btn.style.color = 'var(--text-muted)';
-          else btn.style.color = 'var(--brand-primary)';
+          btn.style.color = active ? 'var(--brand-primary)' : 'var(--text-muted)';
         });
 
         if (tabName === 'insights') renderInsightsAndMosques();
@@ -2522,7 +2878,7 @@
 
       function switchIbadahSub(sub) {
         state.activeIbadahSub = sub;
-        ['adhkar', 'sleep', 'alarm'].forEach(k => {
+        ['adhkar', 'tasbih', 'sleep', 'alarm'].forEach(k => {
           document.getElementById(`isub-${k}`)?.classList.toggle('hidden', k !== sub);
         });
         document.querySelectorAll('.isub-btn').forEach(btn => {
@@ -2532,13 +2888,8 @@
         });
       }
 
-      function openModal(id) {
-        document.getElementById(id)?.classList.remove('hidden');
-      }
-
-      function closeModal(id) {
-        document.getElementById(id)?.classList.add('hidden');
-      }
+      function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+      function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
 
       function openAlarmRinging() {
         state.dhikrDismissProgress = 0;
@@ -2553,53 +2904,62 @@
          10. EVENT BINDINGS
          ===================================================================== */
       function bindEvents() {
-        // Tab navigation (both mobile & desktop)
         document.querySelectorAll('.nav-item').forEach(btn => {
           btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
         });
-
-        // Ibadah sub-tabs
         document.querySelectorAll('.isub-btn').forEach(btn => {
           btn.addEventListener('click', () => switchIbadahSub(btn.getAttribute('data-isub')));
         });
-
-        // Close modals
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
         });
 
-        // PWA Install buttons
-        document.getElementById('mobileInstallBtn').addEventListener('click', triggerPwaInstall);
-        document.getElementById('desktopInstallBtn').addEventListener('click', triggerPwaInstall);
+        // Backdrop click & Escape key to close non-alarm modals
+        document.querySelectorAll('[data-backdrop-close]').forEach(el => {
+          el.addEventListener('click', (e) => {
+            if (e.target === el) closeModal(el.getAttribute('data-backdrop-close'));
+          });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            ['pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'].forEach(closeModal);
+          }
+        });
 
-        // Quick Language Cycle
+        // PWA Install & Center
+        document.getElementById('mobileInstallBtn').addEventListener('click', () => triggerPwaInstall(true));
+        document.getElementById('desktopInstallBtn').addEventListener('click', () => triggerPwaInstall(true));
+        document.getElementById('openPwaCenterBtn').addEventListener('click', () => { updatePwaModalStatus(); openModal('pwaModal'); });
+        document.getElementById('pwaNativeInstallActionBtn').addEventListener('click', () => triggerPwaInstall(false));
+        document.getElementById('downloadSwFileBtn').addEventListener('click', downloadCompanionSw);
+
+        // Language & Theme quick cycles
         document.getElementById('langCycleBtn').addEventListener('click', async () => {
           const order = ['en', 'ur', 'ar'];
-          const next = order[(order.indexOf(state.profile.lang || 'en') + 1) % order.length];
-          state.profile.lang = next;
+          state.profile.lang = order[(order.indexOf(state.profile.lang || 'en') + 1) % order.length];
           await dbLayer.put('profile', state.profile);
           renderAll();
-          showToast(next === 'ur' ? 'اردو زبان فعال ہو گئی' : next === 'ar' ? 'تم تفعيل اللغة العربية' : 'Language: English');
+          showToast(state.profile.lang === 'ur' ? 'اردو زبان فعال ہو گئی' : state.profile.lang === 'ar' ? 'تم تفعيل اللغة العربية' : 'Language: English');
         });
 
-        // Quick Theme Cycle
         document.getElementById('themeCycleBtn').addEventListener('click', async () => {
           const order = ['daylight', 'fajr-night', 'emerald-classic'];
-          const next = order[(order.indexOf(state.profile.theme || 'daylight') + 1) % order.length];
-          state.profile.theme = next;
+          state.profile.theme = order[(order.indexOf(state.profile.theme || 'daylight') + 1) % order.length];
           await dbLayer.put('profile', state.profile);
           applyThemeAndLang();
-          showToast(`Theme: ${next.replace('-', ' ')}`);
+          showToast(`Theme: ${state.profile.theme.replace('-', ' ')}`);
         });
 
-        // Open Settings Modal
+        // Settings Modal
         document.getElementById('openSettingsQuickBtn').addEventListener('click', () => {
           document.getElementById('setUserName').value = state.profile.userName || '';
           document.getElementById('setCityPreset').value = state.profile.cityPreset || 'bannu';
           document.getElementById('setCalcMethod').value = state.profile.calcMethod || 'karachi';
+          document.getElementById('setAsrMethod').value = state.profile.asrMethod || 'hanafi';
           document.getElementById('setLat').value = state.profile.lat;
           document.getElementById('setLng').value = state.profile.lng;
           document.getElementById('setJamaatOffset').value = state.profile.jamaatOffset || 25;
+          document.getElementById('setUseMasjidIqamah').checked = !!state.profile.useMasjidIqamah;
           document.getElementById('setTheme').value = state.profile.theme || 'daylight';
           document.getElementById('setLang').value = state.profile.lang || 'en';
           openModal('settingsModal');
@@ -2615,15 +2975,13 @@
         });
 
         document.getElementById('detectGpsBtn').addEventListener('click', () => {
-          if (!navigator.geolocation) {
-            showToast('GPS not available on this device');
-            return;
-          }
+          if (!navigator.geolocation) { showToast('GPS not available on this device'); return; }
           navigator.geolocation.getCurrentPosition(
             (pos) => {
               document.getElementById('setLat').value = pos.coords.latitude.toFixed(4);
               document.getElementById('setLng').value = pos.coords.longitude.toFixed(4);
               document.getElementById('setCityPreset').value = 'custom';
+              state.profile.tz = -new Date().getTimezoneOffset() / 60;
               showToast('GPS coordinates updated!');
             },
             () => showToast('Could not access GPS — select a city preset instead.')
@@ -2639,8 +2997,11 @@
           state.profile.cityName = preset ? preset.name : 'Custom Location';
           state.profile.lat = parseFloat(document.getElementById('setLat').value) || 32.9889;
           state.profile.lng = parseFloat(document.getElementById('setLng').value) || 70.6056;
+          state.profile.tz = preset ? preset.tz : Math.round(state.profile.lng / 15);
           state.profile.calcMethod = document.getElementById('setCalcMethod').value;
+          state.profile.asrMethod = document.getElementById('setAsrMethod').value;
           state.profile.jamaatOffset = parseInt(document.getElementById('setJamaatOffset').value, 10) || 25;
+          state.profile.useMasjidIqamah = document.getElementById('setUseMasjidIqamah').checked;
           state.profile.theme = document.getElementById('setTheme').value;
           state.profile.lang = document.getElementById('setLang').value;
           await dbLayer.put('profile', state.profile);
@@ -2649,7 +3010,7 @@
           showToast('Settings saved to IndexedDB!');
         });
 
-        // Today Check-in Controls
+        // Today Check-In Controls
         document.querySelectorAll('.ptype-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             state.draftCheckin.prayerType = btn.getAttribute('data-ptype');
@@ -2660,6 +3021,8 @@
         document.getElementById('chkTakbir').addEventListener('change', (e) => { state.draftCheckin.takbirUla = e.target.checked; });
         document.getElementById('chkSunnah').addEventListener('change', (e) => { state.draftCheckin.sunnahBefore = e.target.checked; });
         document.getElementById('chkAdhkar').addEventListener('change', (e) => { state.draftCheckin.adhkarDone = e.target.checked; });
+        document.getElementById('chkIshraq').addEventListener('change', (e) => { state.draftCheckin.ishraqDone = e.target.checked; });
+        document.getElementById('todayNoteInput').addEventListener('input', (e) => { state.draftCheckin.note = e.target.value; });
 
         document.getElementById('quranDecBtn').addEventListener('click', () => {
           state.draftCheckin.quranPages = Math.max(0, (state.draftCheckin.quranPages || 0) - 1);
@@ -2680,15 +3043,15 @@
           renderTodayCheckin();
         });
 
-        document.getElementById('jumpAddMemberFromHome').addEventListener('click', () => {
-          document.getElementById('memberForm').reset();
-          document.getElementById('memberIdInput').value = '';
-          openModal('memberModal');
-        });
+        document.getElementById('jumpAddMemberFromHome').addEventListener('click', () => openMemberModalForAdd());
 
+        // Fixed Companion Delta Reconciliation on Save
         document.getElementById('saveTodayCheckinBtn').addEventListener('click', async () => {
           const today = getTodayStr();
-          const wasAlreadyLogged = !!state.checkins[today]?.prayedFajr;
+          const prevRecord = state.checkins[today];
+          const prevCompIds = Array.isArray(prevRecord?.companionIds) ? prevRecord.companionIds : [];
+          const newCompIds = [...state.draftCheckin.companionIds];
+
           const record = {
             date: today,
             prayedFajr: true,
@@ -2696,16 +3059,18 @@
             takbirUla: !!state.draftCheckin.takbirUla,
             sunnahBefore: !!state.draftCheckin.sunnahBefore,
             adhkarDone: !!state.draftCheckin.adhkarDone,
+            ishraqDone: !!state.draftCheckin.ishraqDone,
             quranPages: Number(state.draftCheckin.quranPages) || 0,
-            companionIds: [...state.draftCheckin.companionIds],
+            companionIds: newCompIds,
+            note: (state.draftCheckin.note || '').trim(),
             timestamp: Date.now()
           };
           await dbLayer.put('checkins', record);
           state.checkins[today] = record;
 
-          // Credit companions who prayed together (only increment once per day)
-          if (!wasAlreadyLogged) {
-            for (const cid of record.companionIds) {
+          // Credit newly added companions
+          for (const cid of newCompIds) {
+            if (!prevCompIds.includes(cid)) {
               const member = state.circle.find(m => m.id === cid);
               if (member) {
                 member.statusToday = 'masjid';
@@ -2717,28 +3082,37 @@
               }
             }
           }
+          // Revert removed companions cleanly
+          for (const cid of prevCompIds) {
+            if (!newCompIds.includes(cid)) {
+              const member = state.circle.find(m => m.id === cid);
+              if (member) {
+                member.totalFajrs = Math.max(0, (member.totalFajrs || 0) - 1);
+                member.streak = Math.max(0, (member.streak || 0) - 1);
+                if (member.role === 'child') member.stars = Math.max(0, (member.stars || 0) - 1);
+                await dbLayer.put('circle', member);
+              }
+            }
+          }
 
           playTone('chime');
           fireConfetti();
           renderAll();
-          showToast('Alhamdulillah! Fajr logged & streak updated 🕌');
+          showToast('Alhamdulillah! Fajr logged & squad synced 🕌');
         });
 
-        // 40-Day Grid click (toggle any past or current day)
+        // 40-Day Grid click
         document.getElementById('challenge40Grid').addEventListener('click', async (e) => {
           const btn = e.target.closest('[data-day-date]');
           if (!btn) return;
           const ds = btn.getAttribute('data-day-date');
-          if (ds > getTodayStr()) {
-            showToast('Future day — come back at Fajr, In sha Allah!');
-            return;
-          }
+          if (ds > getTodayStr()) { showToast('Future day — come back at Fajr, In sha Allah!'); return; }
           if (state.checkins[ds]?.prayedFajr) {
             await dbLayer.delete('checkins', ds);
             delete state.checkins[ds];
             showToast(`Removed log for ${ds}`);
           } else {
-            const rec = { date: ds, prayedFajr: true, prayerType: 'masjid-jamaat', takbirUla: true, sunnahBefore: true, adhkarDone: true, quranPages: 2, companionIds: [], timestamp: Date.now() };
+            const rec = { date: ds, prayedFajr: true, prayerType: 'masjid-jamaat', takbirUla: true, sunnahBefore: true, adhkarDone: true, ishraqDone: false, quranPages: 2, companionIds: [], note: '', timestamp: Date.now() };
             await dbLayer.put('checkins', rec);
             state.checkins[ds] = rec;
             showToast(`Logged Masjid Fajr for ${ds} ⭐`);
@@ -2756,19 +3130,27 @@
         // Quick Actions
         document.getElementById('qaWakeSquad').addEventListener('click', () => switchTab('circle'));
         document.getElementById('qaSleepGuard').addEventListener('click', () => { switchTab('ibadah'); switchIbadahSub('sleep'); });
-        document.getElementById('qaAdhkar').addEventListener('click', () => { switchTab('ibadah'); switchIbadahSub('adhkar'); });
-        document.getElementById('qaShareInvite').addEventListener('click', () => {
-          const txt = document.getElementById('broadcastPreviewText').textContent;
-          window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+        document.getElementById('qaTasbih').addEventListener('click', () => { switchTab('ibadah'); switchIbadahSub('tasbih'); });
+        document.getElementById('qaQiblaQuick').addEventListener('click', () => {
+          switchTab('insights');
+          setTimeout(() => document.getElementById('qiblaCardSection')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
         });
 
-        // Daily Hadith cycle
         document.getElementById('nextHadithBtn').addEventListener('click', () => {
           state.hadithIdx = (state.hadithIdx + 1) % HADITHS.length;
           document.getElementById('dailyHadithText').textContent = HADITHS[state.hadithIdx];
         });
 
-        // Circle Filters & Actions
+        // Circle Meetup Planner
+        document.getElementById('saveMeetupBtn').addEventListener('click', async () => {
+          state.profile.meetupSpot = document.getElementById('meetupSpotInput').value.trim();
+          state.profile.meetupTime = document.getElementById('meetupTimeInput').value || '05:35';
+          await dbLayer.put('profile', state.profile);
+          renderCircle();
+          showToast('Dawn meetup plan saved!');
+        });
+
+        // Circle Filters & Member Add/Edit
         document.getElementById('circleFilterBar').addEventListener('click', (e) => {
           const btn = e.target.closest('.cfilter-btn');
           if (!btn) return;
@@ -2781,23 +3163,41 @@
           renderCircle();
         });
 
-        document.getElementById('openAddMemberBtn').addEventListener('click', () => {
+        function openMemberModalForAdd(defaultRole = 'friend', defaultAvatar = '🕌') {
           document.getElementById('memberForm').reset();
           document.getElementById('memberIdInput').value = '';
+          document.getElementById('memberModalTitle').textContent = 'Add Squad Member';
+          document.getElementById('memberSaveBtn').textContent = 'Save Member';
+          document.getElementById('memberRoleInput').value = defaultRole;
+          document.getElementById('memberAvatarInput').value = defaultAvatar;
           openModal('memberModal');
-        });
+        }
 
-        document.getElementById('addChildQuickBtn').addEventListener('click', () => {
-          document.getElementById('memberForm').reset();
-          document.getElementById('memberIdInput').value = '';
-          document.getElementById('memberRoleInput').value = 'child';
-          document.getElementById('memberAvatarInput').value = '👦';
-          openModal('memberModal');
-        });
+        document.getElementById('openAddMemberBtn').addEventListener('click', () => openMemberModalForAdd());
+        document.getElementById('addChildQuickBtn').addEventListener('click', () => openMemberModalForAdd('child', '👦'));
 
         document.getElementById('memberForm').addEventListener('submit', async (e) => {
           e.preventDefault();
+          const editIdRaw = document.getElementById('memberIdInput').value;
+          const editId = editIdRaw ? Number(editIdRaw) : null;
           const role = document.getElementById('memberRoleInput').value;
+
+          if (editId) {
+            const existing = state.circle.find(m => m.id === editId);
+            if (existing) {
+              existing.name = document.getElementById('memberNameInput').value.trim();
+              existing.role = role;
+              existing.age = parseInt(document.getElementById('memberAgeInput').value, 10) || null;
+              existing.phone = document.getElementById('memberPhoneInput').value.trim();
+              existing.avatar = document.getElementById('memberAvatarInput').value;
+              await dbLayer.put('circle', existing);
+              closeModal('memberModal');
+              renderAll();
+              showToast(`${existing.name} updated!`);
+              return;
+            }
+          }
+
           const member = {
             name: document.getElementById('memberNameInput').value.trim(),
             role,
@@ -2810,10 +3210,9 @@
             statusToday: 'sleeping',
             lastStatusDate: getTodayStr()
           };
-          const newId = await dbLayer.put('circle', member);
-          member.id = newId;
+          member.id = await dbLayer.put('circle', member);
           state.circle.push(member);
-          if (role === 'child') state.selectedChildId = newId;
+          if (role === 'child') state.selectedChildId = member.id;
           closeModal('memberModal');
           renderAll();
           showToast(`${member.name} added to your Fajr Circle!`);
@@ -2835,6 +3234,23 @@
             return;
           }
 
+          const editBtn = e.target.closest('[data-edit-member]');
+          if (editBtn) {
+            const id = Number(editBtn.getAttribute('data-edit-member'));
+            const m = state.circle.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('memberIdInput').value = String(m.id);
+            document.getElementById('memberModalTitle').textContent = 'Edit Squad Member';
+            document.getElementById('memberSaveBtn').textContent = 'Update Member';
+            document.getElementById('memberNameInput').value = m.name || '';
+            document.getElementById('memberRoleInput').value = m.role || 'friend';
+            document.getElementById('memberAgeInput').value = m.age || '';
+            document.getElementById('memberPhoneInput').value = m.phone || '';
+            document.getElementById('memberAvatarInput').value = m.avatar || '🕌';
+            openModal('memberModal');
+            return;
+          }
+
           const nudgeBtn = e.target.closest('[data-nudge-member]');
           if (nudgeBtn) {
             const id = Number(nudgeBtn.getAttribute('data-nudge-member'));
@@ -2843,8 +3259,7 @@
             const jTime = state.prayerTimes ? state.prayerTimes.jamaat.h12 : 'Fajr';
             const msg = `Assalamu Alaikum ${m.name}! 🕌 Time to wake up for Fajr! Jama'at is at ${jTime}. Let's walk to the masjid together — Rijal al-Fajr! 🌙`;
             if (m.phone) {
-              const cleanPhone = m.phone.replace(/[^\d]/g, '');
-              window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+              window.open(`https://wa.me/${m.phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
             } else {
               copyText(msg);
             }
@@ -2856,6 +3271,7 @@
             const id = Number(delBtn.getAttribute('data-delete-member'));
             await dbLayer.delete('circle', id);
             state.circle = state.circle.filter(x => x.id !== id);
+            state.draftCheckin.companionIds = state.draftCheckin.companionIds.filter(cid => cid !== id);
             renderAll();
             showToast('Member removed');
           }
@@ -2872,16 +3288,12 @@
           showToast("Today's roll call reset");
         });
 
-        document.getElementById('copyBroadcastBtn').addEventListener('click', () => {
-          copyText(document.getElementById('broadcastPreviewText').textContent);
-        });
-
+        document.getElementById('copyBroadcastBtn').addEventListener('click', () => copyText(document.getElementById('broadcastPreviewText').textContent));
         document.getElementById('whatsappBroadcastBtn').addEventListener('click', () => {
-          const txt = document.getElementById('broadcastPreviewText').textContent;
-          window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+          window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById('broadcastPreviewText').textContent)}`, '_blank', 'noopener');
         });
 
-        // Kids Hub Interactions
+        // Kids Hub & Halqa
         document.getElementById('kidsSelectorPills').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-select-child]');
           if (!btn) return;
@@ -2903,6 +3315,27 @@
             renderCircle();
             showToast(`MashaAllah! +1 Fajr Star awarded to ${child.name} ⭐`);
           }
+        });
+
+        document.getElementById('halqaForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const surah = document.getElementById('halqaSurahInput').value.trim();
+          if (!surah) return;
+          const rec = { surah, date: getTodayStr(), timestamp: Date.now() };
+          rec.id = await dbLayer.put('halqaSessions', rec);
+          state.halqaSessions.unshift(rec);
+          document.getElementById('halqaSurahInput').value = '';
+          renderHalqaLog();
+          showToast('Halqa lesson logged! 📖');
+        });
+
+        document.getElementById('halqaListContainer').addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-delete-halqa]');
+          if (!btn) return;
+          const id = Number(btn.getAttribute('data-delete-halqa'));
+          await dbLayer.delete('halqaSessions', id);
+          state.halqaSessions = state.halqaSessions.filter(h => h.id !== id);
+          renderHalqaLog();
         });
 
         document.getElementById('openAddRewardBtn').addEventListener('click', () => {
@@ -2944,7 +3377,6 @@
             showToast(`🎉 ${child.name} redeemed "${reward.title}"!`);
             return;
           }
-
           const delBtn = e.target.closest('[data-delete-reward]');
           if (delBtn) {
             const rid = Number(delBtn.getAttribute('data-delete-reward'));
@@ -2985,6 +3417,34 @@
           showToast('Adhkar counters reset');
         });
 
+        // Digital Tasbih
+        document.getElementById('tasbihPresetSelect').addEventListener('change', () => {
+          state.tasbihSessionCount = 0;
+          renderTasbih();
+        });
+
+        document.getElementById('tasbihResetBtn').addEventListener('click', () => {
+          state.tasbihSessionCount = 0;
+          renderTasbih();
+        });
+
+        document.getElementById('tasbihTapOrb').addEventListener('click', async () => {
+          const target = parseInt(document.getElementById('tasbihPresetSelect').value.split('|')[1], 10) || 33;
+          state.tasbihSessionCount++;
+          state.tasbihTodayCount++;
+          state.profile.lifetimeTasbih = (state.profile.lifetimeTasbih || 0) + 1;
+          try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+          playTone(state.tasbihSessionCount === target ? 'chime' : 'tap');
+          if (state.tasbihSessionCount === target) {
+            fireConfetti();
+            showToast(`MashaAllah! Completed ${target} Dhikr ✨`);
+          }
+          await dbLayer.put('tasbihLogs', { date: getTodayStr(), count: state.tasbihTodayCount });
+          await dbLayer.put('profile', state.profile);
+          renderTasbih();
+          renderTodayCheckin();
+        });
+
         // Sleep Early
         document.getElementById('sleepGoalSlider').addEventListener('input', async (e) => {
           state.profile.sleepGoal = parseFloat(e.target.value);
@@ -3007,7 +3467,7 @@
           showToast('Sleep routine saved! May Allah wake you for Fajr 🌙');
         });
 
-        // Fajr Alarm
+        // Fajr Alarm & Wake Lock
         document.getElementById('alarmEnabledToggle').addEventListener('change', async (e) => {
           state.profile.alarmEnabled = e.target.checked;
           await dbLayer.put('profile', state.profile);
@@ -3026,11 +3486,40 @@
           await dbLayer.put('profile', state.profile);
         });
 
-        document.getElementById('testAlarmSoundBtn').addEventListener('click', () => {
-          playTone(state.profile.alarmTone || 'dawn');
+        document.getElementById('syncAlarmToFajrBtn').addEventListener('click', async () => {
+          if (!state.prayerTimes) return;
+          const targetMin = ((state.prayerTimes.fajr.totalMin - 20) % 1440 + 1440) % 1440;
+          state.profile.alarmTime = formatMinObj(targetMin).h24;
+          state.profile.alarmEnabled = true;
+          await dbLayer.put('profile', state.profile);
+          renderAlarmUI();
+          showToast(`Alarm synced to ${state.profile.alarmTime} (20m before Fajr)!`);
         });
 
+        document.getElementById('testAlarmSoundBtn').addEventListener('click', () => playTone(state.profile.alarmTone || 'dawn'));
         document.getElementById('simulateAlarmBtn').addEventListener('click', openAlarmRinging);
+
+        document.getElementById('toggleWakeLockBtn').addEventListener('click', async () => {
+          const lbl = document.getElementById('wakeLockLabel');
+          if (wakeLockSentinel) {
+            try { await wakeLockSentinel.release(); } catch (e) {}
+            wakeLockSentinel = null;
+            lbl.textContent = 'Screen Wake Lock: Off';
+            showToast('Wake Lock released');
+            return;
+          }
+          if (!('wakeLock' in navigator)) {
+            showToast('Wake Lock not supported in this browser');
+            return;
+          }
+          try {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            lbl.textContent = 'Screen Wake Lock: On';
+            showToast('Screen will stay awake for Fajr alarm!');
+          } catch (err) {
+            showToast('Could not enable Wake Lock');
+          }
+        });
 
         document.getElementById('dhikrDismissTapBtn').addEventListener('click', () => {
           state.dhikrDismissProgress++;
@@ -3043,14 +3532,44 @@
           }
         });
 
-        // Mosques
+        document.getElementById('snoozeAlarmBtn').addEventListener('click', () => {
+          clearInterval(state.alarmIntervalId);
+          state.snoozeUntilTs = Date.now() + 5 * 60 * 1000;
+          closeModal('alarmRingModal');
+          showToast('Alarm snoozed for 5 minutes');
+        });
+
+        // Shareable Streak Card
+        document.getElementById('downloadStreakCardBtn').addEventListener('click', generateAndDownloadStreakPng);
+
+        // Mosques (Add / Edit / Set Primary / Delete)
         document.getElementById('openAddMosqueBtn').addEventListener('click', () => {
           document.getElementById('mosqueForm').reset();
+          document.getElementById('mosqueIdInput').value = '';
+          document.getElementById('mosqueModalTitle').textContent = 'Add Local Masjid';
           openModal('mosqueModal');
         });
 
         document.getElementById('mosqueForm').addEventListener('submit', async (e) => {
           e.preventDefault();
+          const editIdRaw = document.getElementById('mosqueIdInput').value;
+          const editId = editIdRaw ? Number(editIdRaw) : null;
+          if (editId) {
+            const existing = state.mosques.find(m => m.id === editId);
+            if (existing) {
+              existing.name = document.getElementById('mosqueNameInput').value.trim();
+              existing.area = document.getElementById('mosqueAreaInput').value.trim();
+              existing.fajrAdhan = document.getElementById('mosqueAdhanInput').value;
+              existing.fajrIqamah = document.getElementById('mosqueIqamahInput').value;
+              existing.postFajrActivity = document.getElementById('mosqueActivityInput').value.trim();
+              existing.hasKidsCircle = document.getElementById('mosqueKidsCircleInput').checked;
+              await dbLayer.put('mosques', existing);
+              closeModal('mosqueModal');
+              renderAll();
+              showToast('Masjid updated! 🕌');
+              return;
+            }
+          }
           const m = {
             name: document.getElementById('mosqueNameInput').value.trim(),
             area: document.getElementById('mosqueAreaInput').value.trim(),
@@ -3079,6 +3598,22 @@
             showToast('Primary Masjid updated');
             return;
           }
+          const editBtn = e.target.closest('[data-edit-mosque]');
+          if (editBtn) {
+            const id = Number(editBtn.getAttribute('data-edit-mosque'));
+            const m = state.mosques.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('mosqueIdInput').value = String(m.id);
+            document.getElementById('mosqueModalTitle').textContent = 'Edit Masjid';
+            document.getElementById('mosqueNameInput').value = m.name || '';
+            document.getElementById('mosqueAreaInput').value = m.area || '';
+            document.getElementById('mosqueAdhanInput').value = m.fajrAdhan || '05:25';
+            document.getElementById('mosqueIqamahInput').value = m.fajrIqamah || '05:50';
+            document.getElementById('mosqueActivityInput').value = m.postFajrActivity || '';
+            document.getElementById('mosqueKidsCircleInput').checked = !!m.hasKidsCircle;
+            openModal('mosqueModal');
+            return;
+          }
           const delBtn = e.target.closest('[data-delete-mosque]');
           if (delBtn) {
             const id = Number(delBtn.getAttribute('data-delete-mosque'));
@@ -3094,7 +3629,7 @@
           state.profile.challengeStartDate = getTodayStr(-13);
           await dbLayer.put('profile', state.profile);
           for (let i = 13; i >= 1; i--) {
-            if (i === 9) continue; // realistic 1 missed day
+            if (i === 9) continue;
             const ds = getTodayStr(-i);
             const rec = {
               date: ds,
@@ -3103,8 +3638,10 @@
               takbirUla: i % 3 !== 0,
               sunnahBefore: true,
               adhkarDone: i % 2 === 0,
+              ishraqDone: i % 3 === 0,
               quranPages: (i % 4) + 1,
               companionIds: state.circle.slice(0, 2).map(m => m.id),
+              note: '',
               timestamp: Date.now() - i * 86400000
             };
             await dbLayer.put('checkins', rec);
@@ -3118,19 +3655,21 @@
         document.getElementById('exportJsonBtn').addEventListener('click', () => {
           const payload = {
             exportedAt: new Date().toISOString(),
+            version: 2,
             profile: state.profile,
             checkins: Object.values(state.checkins),
             circle: state.circle,
             kidsRewards: state.kidsRewards,
             sleepLogs: state.sleepLogs,
-            mosques: state.mosques
+            mosques: state.mosques,
+            halqaSessions: state.halqaSessions
           };
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
           a.download = `rijal-al-fajr-backup-${getTodayStr()}.json`;
           a.click();
-          showToast('Backup exported!');
+          showToast('Full IndexedDB Backup exported!');
         });
 
         document.getElementById('importJsonInput').addEventListener('change', async (e) => {
@@ -3145,6 +3684,7 @@
             for (const r of (data.kidsRewards || [])) await dbLayer.put('kidsRewards', r);
             for (const s of (data.sleepLogs || [])) await dbLayer.put('sleepLogs', s);
             for (const q of (data.mosques || [])) await dbLayer.put('mosques', q);
+            for (const h of (data.halqaSessions || [])) await dbLayer.put('halqaSessions', h);
             await loadAllFromDB();
             renderAll();
             showToast('Backup restored successfully!');
@@ -3163,6 +3703,9 @@
           state.sleepLogs = [];
           state.mosques = [];
           state.adhkarToday = {};
+          state.halqaSessions = [];
+          state.tasbihSessionCount = 0;
+          state.tasbihTodayCount = 0;
           await seedIfEmpty();
           await loadAllFromDB();
           closeModal('resetConfirmModal');
