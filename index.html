@@ -1272,12 +1272,16 @@
               <div class="flex items-start sm:items-center justify-between gap-2">
                 <div class="min-w-0">
                   <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
-                    <span>✨</span>
-                    <span data-i18n="asmaTitle">Asma ul-Husna (99 Names of Allah)</span>
+                    <span id="asmaHeaderIcon">✨</span>
+                    <span id="asmaCardTitle" data-i18n="asmaTitle">Asma ul-Husna (99 Names of Allah)</span>
                   </h3>
-                  <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="asmaSub">Daily name reflection — synced via AlAdhan API with offline backup</p>
+                  <p class="text-[11px]" style="color: var(--text-muted);" id="asmaCardSub" data-i18n="asmaSub">Daily name reflection — synced via AlAdhan API with offline backup</p>
                 </div>
                 <button type="button" id="nextAsmaBtn" class="emerald-badge px-3 py-2 rounded-xl text-xs font-bold tap-btn shrink-0 whitespace-nowrap">Next Name</button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 surface-soft p-1 rounded-xl" id="asmaTabBar">
+                <button type="button" data-asma-tab="allah" class="asma-tab-btn py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold nav-pill-active tap-btn min-h-[38px]" data-i18n="asmaTabAllah">✨ 99 Names of Allah</button>
+                <button type="button" data-asma-tab="prophet" class="asma-tab-btn py-2 px-2 rounded-lg text-[11px] sm:text-xs font-bold tap-btn min-h-[38px]" style="color: var(--text-secondary);" data-i18n="asmaTabProphet">💚 99 Names of Prophet ﷺ</button>
               </div>
               <div class="surface-soft p-4 text-center space-y-1" id="asmaHighlightBox">
                 <div class="font-arabic text-3xl font-bold" style="color: var(--brand-primary);" id="asmaArabic">الرَّحْمَنُ</div>
@@ -2694,6 +2698,10 @@
           addCustomRssBtn: '+ Custom RSS',
           asmaTitle: 'Asma ul-Husna (99 Names of Allah)',
           asmaSub: 'Daily name reflection — synced via AlAdhan API with offline backup',
+          asmaTabAllah: '✨ 99 Names of Allah',
+          asmaTabProphet: '💚 99 Names of Prophet ﷺ',
+          asmaProphetTitle: 'Asma un-Nabi ﷺ (99 Names of Prophet Muhammad)',
+          asmaProphetSub: 'Noble names and blessed titles of Messenger of Allah ﷺ (100% offline)',
           qadaTitle: 'Qada (Missed Prayer) Catch-Up Tracker',
           qadaSub: 'Track and steadily make up past missed prayers (100% offline)',
           islamicCalendarTitle: 'Hijri Calendar & Upcoming Islamic Dates',
@@ -2838,6 +2846,10 @@
           addCustomRssBtn: '+ نئی RSS فیڈ',
           asmaTitle: 'اسمائے حسنیٰ (اللہ کے 99 نام)',
           asmaSub: 'روزانہ ایک بابرکت نام اور معنی (آف لائن بیک اپ کے ساتھ)',
+          asmaTabAllah: '✨ اسمائے حسنیٰ (اللہ)',
+          asmaTabProphet: '💚 اسمائے نبوی ﷺ',
+          asmaProphetTitle: 'اسمائے نبوی ﷺ (نبی کریم ﷺ کے 99 اسمائے مبارکہ)',
+          asmaProphetSub: 'حضور نبی اکرم ﷺ کے مبارک نام اور القابات (مکمل آف لائن)',
           qadaTitle: 'قضا نمازوں کا ٹریکر',
           qadaSub: 'گزشتہ قضا نمازوں کا حساب رکھیں اور آہستہ آہستہ ادا کریں',
           islamicCalendarTitle: 'ہجری کیلنڈر اور اہم اسلامی تاریخیں',
@@ -2982,6 +2994,10 @@
           addCustomRssBtn: '+ إضافة RSS',
           asmaTitle: 'أسماء الله الحسنى',
           asmaSub: 'تأمل يومي في أسماء الله الحسنى مع نسخة محلية',
+          asmaTabAllah: '✨ أسماء الله الحسنى',
+          asmaTabProphet: '💚 أسماء النبي ﷺ',
+          asmaProphetTitle: 'الأسماء الشريفة للنبي محمد ﷺ (٩٩ اسماً)',
+          asmaProphetSub: 'أسماء وألقاب رسول الله ﷺ المباركة (بدون إنترنت)',
           qadaTitle: 'متابعة صلوات القضاء الفائتة',
           qadaSub: 'أحصِ وتابع قضاء الصلوات الفائتة بدون إنترنت',
           islamicCalendarTitle: 'التقويم الهجري والمناسبات الإسلامية',
@@ -3251,7 +3267,9 @@
         fastingLogs: {},
         qada: { id: 'main', fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, completedTotal: 0 },
         asmaList: [],
+        asmaTab: 'allah',
         asmaIdx: Math.floor(Date.now() / 86400000) % 99,
+        prophetIdx: Math.floor(Date.now() / 86400000) % 99,
         quizState: { qIndex: 0, score: 0, questions: [] },
         circle: [],
         kidsRewards: [],
@@ -3526,6 +3544,7 @@
         state.activeOnlineHadith = null;
         state.hadithIdx = Math.floor(Date.now() / 86400000) % HADITHS.en.length;
         state.asmaIdx = Math.floor(Date.now() / 86400000) % 99;
+        state.prophetIdx = Math.floor(Date.now() / 86400000) % 99;
         state.quizState = { qIndex: 0, score: 0, questions: [] };
         if (!state.checkins[newToday]) {
           state.draftCheckin = {
@@ -3597,6 +3616,7 @@
         if (headerTitle) headerTitle.textContent = t('appTitle');
 
         renderPropheticMotivation();
+        if (typeof renderAsmaCard === 'function') renderAsmaCard();
 
         const now = new Date();
         const greg = now.toLocaleDateString(lang === 'ar' ? 'ar-SA' : (lang === 'ur' ? 'ur-PK' : 'en-US'), {
@@ -5247,6 +5267,7 @@
             state.hadithIdx = (state.hadithIdx + 1) % list.length;
           }
           renderPropheticMotivation();
+        if (typeof renderAsmaCard === 'function') renderAsmaCard();
         });
 
         document.getElementById('openRemindersModalBtn').addEventListener('click', () => {
@@ -6450,7 +6471,298 @@
         { cat: 'Adab & Duas', q: 'What do we say after finishing a meal to thank Allah?', opts: ['Alhamdulillah', 'Inna lillah', 'SubhanAllah only'], ans: 0 },
         { cat: 'Adab & Duas', q: 'With which foot do we step when entering the Masjid?', opts: ['Right foot with a Dua', 'Left foot', 'Jump with both feet'], ans: 0 },
         { cat: 'Adab & Duas', q: 'What greeting did the Prophet (ﷺ) teach us to spread peace among Muslims?', opts: ['Assalamu Alaikum', 'Marhaban only', 'Good day'], ans: 0 },
-        { cat: 'Adab & Duas', q: 'How did Prophet Muhammad (ﷺ) describe smiling at your brother or sister?', opts: ['It is charity (Sadaqah)', 'It is not important', 'Only for adults'], ans: 0 }
+        { cat: 'Adab & Duas', q: 'How did Prophet Muhammad (ﷺ) describe smiling at your brother or sister?', opts: ['It is charity (Sadaqah)', 'It is not important', 'Only for adults'], ans: 0 },
+
+        { cat: 'Fajr & Salah', q: 'How many Fard rak\'ahs are in Dhuhr prayer?', opts: ['4 Rak\'ahs', '2 Rak\'ahs', '3 Rak\'ahs'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'How many Fard rak\'ahs are in Asr prayer?', opts: ['4 Rak\'ahs', '3 Rak\'ahs', '2 Rak\'ahs'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'How many Fard rak\'ahs are in Isha prayer?', opts: ['4 Rak\'ahs', '2 Rak\'ahs', '3 Rak\'ahs'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'Which odd-numbered Sunnah prayer do we pray as the final prayer of the night?', opts: ['Salat al-Witr', 'Salat al-Duha', 'Salat al-Ishraq'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What is the short call made right before starting the congregation in Salah?', opts: ['Iqamah', 'Adhan', 'Takbir'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'Who was the Imam of all the Prophets during the night journey of Al-Isra?', opts: ['Prophet Muhammad (ﷺ)', 'Prophet Musa (AS)', 'Prophet Dawud (AS)'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What do we recite in every rak\'ah of Salah without which Salah is incomplete?', opts: ['Surah Al-Fatihah', 'Surah Al-Kahf', 'Surah Al-Mulk'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What do we say when rising up from Ruku\'?', opts: ['Sami\'Allahu liman hamidah', 'Allahu Akbar only', 'Subhana Rabbiyal A\'la'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What do we say right after Sami\'Allahu liman hamidah while standing straight?', opts: ['Rabbana wa lakal hamd', 'Astaghfirullah', 'SubhanAllah only'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'In which position of Salah is a believer closest to Allah for making Dua?', opts: ['During Sujood (prostration)', 'During walking to the Masjid', 'Only after Wudu'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'How do we end every Salah cleanly to the right and to the left?', opts: ['Taslim (Assalamu Alaikum wa Rahmatullah)', 'Two claps', 'One Takbir'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What was the very first Qiblah that early Muslims faced before the Kaaba?', opts: ['Masjid al-Aqsa in Jerusalem', 'Madinah', 'Ta\'if'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'Why do we pray Qiyam / Tahajjud in the last third of the night?', opts: ['Allah descends to the lowest heaven and answers Duas', 'Because Fajr is cancelled', 'To skip Dhuhr'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What is the silent opening Dua recited after Takbiratul Ihram before Al-Fatihah called?', opts: ['Dua al-Istiftah (Subhanakallahumma...)', 'Qunut', 'Tashahhud'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What special prayer is performed during a solar or lunar eclipse?', opts: ['Salat al-Kusuf / al-Khusuf', 'Salat al-Istisqa', 'Salat al-Janazah'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What special prayer do Muslims pray when seeking rain during drought?', opts: ['Salat al-Istisqa', 'Salat al-Tarawih', 'Salat al-Eid'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What voluntary night prayer is prayed in congregation during the nights of Ramadan?', opts: ['Tarawih', 'Duha', 'Witr only'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What are the Sunnah mu\'akkadah prayers prayed regularly around the 5 daily prayers?', opts: ['As-Sunan ar-Rawatib (12 daily rak\'ahs)', 'Only 2 rak\'ahs weekly', 'Fard Kifayah'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'How many total rak\'ahs are in the 12 daily Sunan Rawatib prayers?', opts: ['12 Rak\'ahs (4+2 before/after Dhuhr, 2 after Maghrib, 2 after Isha, 2 before Fajr)', '5 Rak\'ahs', '20 Rak\'ahs'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'Which two rak\'ahs of prayer do we offer as soon as we enter a Masjid before sitting down?', opts: ['Tahiyyatul Masjid (Greeting the Masjid)', 'Janazah', 'Istikharah'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'Which prayer do we pray when asking Allah to guide a good life choice?', opts: ['Salat al-Istikharah', 'Salat al-Kusuf', 'Salat al-Eid'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'During Fajr, Maghrib, and Isha congregation, how does the Imam recite Quran in the first 2 rak\'ahs?', opts: ['Aloud (audibly)', 'Silently', 'Only after Salam'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'During Dhuhr and Asr prayers, how does the Imam recite Surah Al-Fatihah and the Surah?', opts: ['Silently', 'Loudly over loudspeakers', 'Only in the 4th rak\'ah'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'What do the 2 extra prostrations at the end of Salah fix when someone makes an accidental mistake in prayer?', opts: ['Sujud as-Sahw (Prostration of Forgetfulness)', 'Sujud at-Tilawah', 'Sujud ash-Shukr'], ans: 0 },
+        { cat: 'Fajr & Salah', q: 'When a traveler shortens 4-rak\'ah Fard prayers to 2 rak\'ahs, what is that called?', opts: ['Qasr (shortening prayer)', 'Jumu\'ah', 'Tahajjud'], ans: 0 },
+
+        { cat: 'Wudu & Taharah', q: 'When should we say "Bismillah" when making Wudu?', opts: ['At the very beginning', 'Only after drying off', 'Only at night'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'How many times is it Sunnah to wash each limb in Wudu?', opts: ['Up to 3 times', '7 times always', '10 times'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'In Wudu, up to which joint do we wash our arms?', opts: ['Including the elbows', 'Only the fingertips', 'Only the wrists'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'In Wudu, up to which bone do we wash our feet?', opts: ['Including the ankles', 'Only the toes', 'Up to the knees'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'Which tooth-cleaning twig was beloved to the Prophet (ﷺ) before Wudu and Salah?', opts: ['Miswak (Siwak)', 'A sharp stone', 'Nothing at all'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'What do we wipe with wet hands during Wudu instead of pouring buckets of water over it?', opts: ['The head (Masah) and inside/back of ears', 'The knees', 'The shoulders'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'What pure dry earth purification can be performed if water is unavailable or harmful?', opts: ['Tayammum', 'Iftar', 'Qurbani'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'Which Dua do we recite after completing Wudu while looking up?', opts: ['Ash-hadu alla ilaha illAllah... Allahummaj\'alni minat-tawwabeen', 'Subhana Rabbiyal \'Azim', 'Sami\'Allahu liman hamidah'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'Why did the Prophet (ﷺ) teach us not to waste water even if making Wudu by a flowing river?', opts: ['Islam teaches moderation and saving water', 'Because rivers dry every hour', 'Only for winter'], ans: 0 },
+        { cat: 'Wudu & Taharah', q: 'What did Prophet Muhammad (ﷺ) say cleanliness (At-Tahur) is?', opts: ['Half of Iman (Faith)', 'Optional on weekends', 'Only for Eid'], ans: 0 },
+
+        { cat: 'Noble Quran', q: 'Which Surah is known as "The Heart of the Quran" in Islamic tradition?', opts: ['Surah Yasin (Surah 36)', 'Surah Al-Qari\'ah', 'Surah Al-Asr'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah starts with "Alif-Lam-Mim. That is the Book about which there is no doubt"?', opts: ['Surah Al-Baqarah', 'Surah Al-Fatihah', 'Surah Al-Ikhlas'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which two final Surahs of the Quran are called Al-Mu\'awwidhatayn (Surahs of Refuge)?', opts: ['Surah Al-Falaq and Surah An-Nas', 'Surah Al-Fil and Quraish', 'Surah Al-Asr and Al-Kawthar'], ans: 0 },
+        { cat: 'Noble Quran', q: 'How many Ajza (parts) is the Noble Quran divided into for easy monthly reading?', opts: ['30 Juz', '12 Juz', '50 Juz'], ans: 0 },
+        { cat: 'Noble Quran', q: 'In which blessed night did the Noble Quran begin to be revealed?', opts: ['Laylatul Qadr in Ramadan', '1st of Muharram', '10th of Dhul-Hijjah'], ans: 0 },
+        { cat: 'Noble Quran', q: 'What was the very first word revealed to Prophet Muhammad (ﷺ) in Surah Al-Alaq?', opts: ['Iqra (Read!)', 'Uktub (Write!)', 'Salli (Pray!)'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah is named after a small insect whose community works diligently together?', opts: ['Surah An-Naml (The Ant)', 'Surah Al-Baqarah', 'Surah Al-Fil'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah is named after the Honeybee that receives guidance to make healing honey?', opts: ['Surah An-Nahl (The Bee)', 'Surah Al-Ankabut', 'Surah Al-Qamar'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah takes its name from the Year of the Elephant when Allah protected the Kaaba?', opts: ['Surah Al-Fil', 'Surah Al-Ma\'un', 'Surah At-Takathur'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah teaches us that "Indeed, with hardship comes ease" twice?', opts: ['Surah Ash-Sharh (Al-Inshirah)', 'Surah Al-Kafirun', 'Surah Al-Humazah'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which short Surah warns that mankind is in loss except those who believe, do good, and advise truth and patience?', opts: ['Surah Al-Asr', 'Surah Quraish', 'Surah At-Tin'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah repeats the question: "Then which of the favors of your Lord will you deny?"', opts: ['Surah Ar-Rahman', 'Surah Al-Muzzammil', 'Surah Al-Qiyamah'], ans: 0 },
+        { cat: 'Noble Quran', q: 'What is the name of the preserved heavenly tablet where the Quran is kept by Allah?', opts: ['Al-Lawh al-Mahfuz', 'Bait al-Hikmah', 'Sidratul Muntaha'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah tells the beautiful complete story of Prophet Yusuf (AS)?', opts: ['Surah Yusuf (Surah 12)', 'Surah Ibrahim', 'Surah Luqman'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah mentions wise advice from a pious father named Luqman to his son?', opts: ['Surah Luqman (Surah 31)', 'Surah Nuh', 'Surah Hud'], ans: 0 },
+        { cat: 'Noble Quran', q: 'How many verses (Ayat) are in Surah Al-Fatihah including Bismillah / the 7 oft-repeated verses?', opts: ['7 Ayat', '12 Ayat', '3 Ayat'], ans: 0 },
+        { cat: 'Noble Quran', q: 'What do we say right after finishing reciting Surah Al-Fatihah in Salah?', opts: ['Ameen', 'SubhanAllah', 'Allahu Akbar'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Prophet is mentioned the greatest number of times by name in the Noble Quran?', opts: ['Prophet Musa (AS)', 'Prophet Dawud (AS)', 'Prophet Idris (AS)'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which blessed woman has an entire Surah of the Quran named after her?', opts: ['Maryam (mother of Isa AS)', 'Khadijah (RA)', 'Aishah (RA)'], ans: 0 },
+        { cat: 'Noble Quran', q: 'What do we say before beginning to recite the Noble Quran as taught in Surah An-Nahl?', opts: ['A\'udhu billahi minash-shaytanir-rajim', 'Inna lillah', 'SubhanAllah only'], ans: 0 },
+        { cat: 'Noble Quran', q: 'What is the science of reciting every letter of the Quran clearly with its proper rules called?', opts: ['Tajwid', 'Tafsir', 'Fiqh'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Who receives double reward according to the Hadith when reciting the Quran?', opts: ['The one who struggles and stammers while trying hard to read it', 'Someone who never tries', 'Someone reading silently without effort'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah opens by addressing Prophet Muhammad (ﷺ) who was wrapped in garments praying at night?', opts: ['Surah Al-Muzzammil (and Al-Muddaththir)', 'Surah Al-Qalam', 'Surah Al-Haqqah'], ans: 0 },
+        { cat: 'Noble Quran', q: 'Which Surah reminds us that whoever does an atom\'s weight of good will see it?', opts: ['Surah Az-Zalzalah', 'Surah Al-Qadr', 'Surah Al-Ma\'un'], ans: 0 },
+
+        { cat: 'Prophets', q: 'Which Prophet was given the Tawrah (Torah) on Mount Tur?', opts: ['Prophet Musa (AS)', 'Prophet Isa (AS)', 'Prophet Dawud (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet was given the Injil (Gospel)?', opts: ['Prophet Isa (AS)', 'Prophet Musa (AS)', 'Prophet Sulaiman (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'What is the title of Prophet Ibrahim (AS), meaning the Intimate Friend of Allah?', opts: ['Khalilullah', 'Kalimullah', 'Ruhullah'], ans: 0 },
+        { cat: 'Prophets', q: 'What is the title of Prophet Musa (AS) because Allah spoke directly to him?', opts: ['Kalimullah', 'Khalilullah', 'Dhun-Nun'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet is called "Dhun-Nun" (the Companion of the Whale) in the Quran?', opts: ['Prophet Yunus (AS)', 'Prophet Ilyas (AS)', 'Prophet Alyasa (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Who were the two sons of Prophet Ibrahim (AS) who also became Prophets?', opts: ['Prophet Ismail (AS) and Prophet Ishaq (AS)', 'Harun and Musa', 'Dawud and Sulaiman'], ans: 0 },
+        { cat: 'Prophets', q: 'Which miracle spring of pure water burst beneath baby Ismail\'s feet in Makkah?', opts: ['Well of Zamzam', 'River Nile', 'Euphrates'], ans: 0 },
+        { cat: 'Prophets', q: 'Who was the faithful mother of Prophet Ismail (AS) who ran between Safa and Marwah seeking water?', opts: ['Lady Hajar (AS)', 'Lady Asiyah (AS)', 'Lady Sarah (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet fasted every alternate day, known as the best voluntary fast?', opts: ['Prophet Dawud (AS)', 'Prophet Yunus (AS)', 'Prophet Shu\'aib (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet was sent to the people of Thamud with the miracle of the She-Camel?', opts: ['Prophet Salih (AS)', 'Prophet Hud (AS)', 'Prophet Lut (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet was sent to the ancient mighty people of \'Ad?', opts: ['Prophet Hud (AS)', 'Prophet Salih (AS)', 'Prophet Nuh (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet was gifted the wisdom to solve disputes even as a young boy alongside his father Prophet Dawud (AS)?', opts: ['Prophet Sulaiman (AS)', 'Prophet Yusuf (AS)', 'Prophet Yahya (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which elderly Prophet prayed earnestly for a righteous heir and was blessed with Prophet Yahya (AS)?', opts: ['Prophet Zakariya (AS)', 'Prophet Idris (AS)', 'Prophet Ilyas (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet was the father of Prophet Yusuf (AS) and kept beautiful patience (Sabrun Jamil)?', opts: ['Prophet Ya\'qub (AS)', 'Prophet Nuh (AS)', 'Prophet Harun (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet stood bravely as brother and helper beside Prophet Musa (AS) before Pharaoh?', opts: ['Prophet Harun (AS)', 'Prophet Shu\'aib (AS)', 'Prophet Lut (AS)'], ans: 0 },
+        { cat: 'Prophets', q: 'Where did Prophet Nuh\'s Ark come to rest after the great flood subsided?', opts: ['Mount Judi', 'Mount Sinai', 'Mount Uhud'], ans: 0 },
+        { cat: 'Prophets', q: 'Which five Great Messengers are known as "Ulul-\'Azm" (Messengers of Firm Resolve)?', opts: ['Nuh, Ibrahim, Musa, Isa, and Muhammad (peace be upon them all)', 'Adam, Idris, Lut, Salih, Hud', 'Yusuf, Dawud, Yunus, Harun, Yahya'], ans: 0 },
+        { cat: 'Prophets', q: 'How many Prophets are explicitly mentioned by name in the Noble Quran?', opts: ['25 Prophets', '10 Prophets', '99 Prophets'], ans: 0 },
+        { cat: 'Prophets', q: 'Who was the brave righteous wife of Pharaoh who cared for baby Musa (AS) and prayed for a house in Jannah?', opts: ['Lady Asiyah bint Muzahim (AS)', 'Lady Hajar (AS)', 'Queen Bilqis'], ans: 0 },
+        { cat: 'Prophets', q: 'Which Prophet is mentioned in Surah Al-Kahf as meeting a wise servant of Allah where the two seas meet?', opts: ['Prophet Musa (AS) with Al-Khidr', 'Prophet Ibrahim (AS)', 'Prophet Isa (AS)'], ans: 0 },
+
+        { cat: 'Seerah & Companions', q: 'What honest nickname did the people of Makkah give Prophet Muhammad (ﷺ) even before Prophethood?', opts: ['As-Sadiq al-Amin (The Truthful, The Trustworthy)', 'Al-Malik', 'Al-Katib'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'What were the names of the parents of Prophet Muhammad (ﷺ)?', opts: ['Abdullah ibn Abdul Muttalib & Aminah bint Wahb', 'Abu Talib & Fatimah', 'Abbas & Safiyyah'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which loving grandfather raised Prophet Muhammad (ﷺ) after his mother passed away?', opts: ['Abdul Muttalib', 'Abu Lahab', 'Al-Harith'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which supportive uncle protected Prophet Muhammad (ﷺ) throughout his years in Makkah?', opts: ['Abu Talib', 'Hamzah only', 'Abu Jahl'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which wet-nurse from Banu Sa\'d cared for Prophet Muhammad (ﷺ) in the desert as an infant?', opts: ['Halimah as-Sa\'diyyah (RA)', 'Umm Ayman', 'Thuwaybah only'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'In which cave outside Makkah did the Prophet (ﷺ) and Abu Bakr (RA) shelter during Hijrah?', opts: ['Cave Thawr', 'Cave Hira', 'Cave of Uhud'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'What song of joy did the children and Ansar of Madinah sing when welcoming the Prophet (ﷺ)?', opts: ['Tala\'al Badru \'Alayna', 'Labbaik Allahumma Labbaik', 'Allahu Akbar Kabira'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'What did the residents of Madinah who welcomed and helped the immigrants become famously called?', opts: ['Al-Ansar (The Helpers)', 'Al-Muhajirun', 'Al-Ashab al-Kahf'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'What were the Makkans who migrated to Madinah for the sake of Allah called?', opts: ['Al-Muhajirun (The Emigrants)', 'Al-Ansar', 'Al-Tabi\'un'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Who were the 4 Rightly Guided Caliphs (Al-Khulafa ar-Rashidun) after the Prophet (ﷺ)?', opts: ['Abu Bakr, Umar, Uthman, and Ali (RA)', 'Mu\'awiyah, Hasan, Bilal, Zayd', 'Hamzah, Abbas, Ja\'far, Khalid'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which Companion earned the title "Al-Faruq" (Distinguisher between Truth and Falsehood)?', opts: ['Umar ibn al-Khattab (RA)', 'Uthman ibn Affan (RA)', 'Abu Bakr (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which Companion earned the title "Dhun-Nurayn" (Possessor of Two Lights) and compiled the standard Mushaf?', opts: ['Uthman ibn Affan (RA)', 'Ali ibn Abi Talib (RA)', 'Talhah ibn Ubaydillah (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which Companion was nicknamed "Sayfullah al-Maslul" (The Drawn Sword of Allah)?', opts: ['Khalid ibn al-Walid (RA)', 'Salman al-Farsi (RA)', 'Abu Hurayrah (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which Persian Companion suggested digging the protective Trench (Al-Khandaq) around Madinah?', opts: ['Salman al-Farsi (RA)', 'Suhayb ar-Rumi (RA)', 'Abu Dharr (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which noble Companion narrated the largest number of Hadiths and loved kittens?', opts: ['Abu Hurayrah (RA)', 'Ibn Mas\'ud (RA)', 'Zayd ibn Thabit (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Who was the Mother of the Believers famous for teaching thousands of Hadiths and Islamic rulings?', opts: ['Aishah bint Abi Bakr (RA)', 'Khadijah (RA) after Hijrah', 'Safiyyah'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Who were the two beloved grandsons of Prophet Muhammad (ﷺ), leaders of the youth of Paradise?', opts: ['Al-Hasan and Al-Husayn (RA)', 'Qasim and Ibrahim', 'Zayd and Usamah'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'What was the name of the Prophet\'s she-camel that knelt where Masjid an-Nabawi was built?', opts: ['Al-Qaswa', 'Al-Buraq', 'Duldul'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which faithful young servant worked for Prophet Muhammad (ﷺ) for 10 years and said the Prophet never once scolded him?', opts: ['Anas ibn Malik (RA)', 'Bilal ibn Rabah (RA)', 'Ammar ibn Yasir (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Who was the only Companion whose actual name is mentioned explicitly in the Noble Quran (Surah Al-Ahzab)?', opts: ['Zayd ibn Harithah (RA)', 'Abu Bakr (RA)', 'Umar (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'Which Companion bought the Well of Rumah and donated its fresh water free to all Muslims in Madinah?', opts: ['Uthman ibn Affan (RA)', 'Abdur-Rahman ibn Awf (RA)', 'Sa\'d ibn Abi Waqqas (RA)'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'What was the peaceful treaty in the 6th year of Hijrah that opened hearts across Arabia to Islam?', opts: ['Treaty of Hudaybiyyah', 'Battle of Badr', 'Conquest of Khaybar'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'During the peaceful Conquest of Makkah (Fath Makkah), how did Prophet Muhammad (ﷺ) treat his former enemies?', opts: ['He forgave them saying: Go, you are free', 'He imprisoned everyone', 'He forced heavy taxes'], ans: 0 },
+        { cat: 'Seerah & Companions', q: 'At which mountain near Arafah did the Prophet (ﷺ) deliver his Farewell Sermon (Khutbatul Wada)?', opts: ['Mount Arafah (Jabal ar-Rahmah)', 'Mount Sinai', 'Mount Thawr'], ans: 0 },
+
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The Most Merciful" whose mercy encompasses everything?', opts: ['Ar-Rahman', 'Al-Qahhar', 'Al-Muntaqim'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The Peace and Source of Safety"?', opts: ['As-Salam', 'Al-Jabbar', 'Al-Mu\'akhkhir'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The All-Hearing" who hears every silent whisper and Dua?', opts: ['As-Sami\'', 'Al-Basir', 'Al-Khaliq'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The All-Seeing" who sees even a black ant on a dark rock at night?', opts: ['Al-Basir', 'Al-Hakim', 'Al-Latif'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The Creator" who created the heavens, stars, oceans, and us?', opts: ['Al-Khaliq', 'Al-Qabid', 'Al-Warith'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The Most Forgiving" who loves when we repent?', opts: ['Al-Ghaffar / Al-Ghafur', 'Ad-Daarr', 'Al-Mutakabbir'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The Provider" who gives sustenance to every bird, fish, and person?', opts: ['Ar-Razzaq', 'Al-Muhsi', 'Al-Mumeet'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'Which Name of Allah means "The Loving" whose love fills believers\' hearts?', opts: ['Al-Wadud', 'Al-Qawi', 'Al-Majeed'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'What does the blessed name "Muhammad (ﷺ)" literally mean?', opts: ['The Praised One (Frequently Praised)', 'The Hidden One', 'The First King'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'By which name ("Ahmad") did Prophet Isa (AS) give glad tidings of Prophet Muhammad (ﷺ) in Surah As-Saff?', opts: ['Ahmad (The Most Praiseworthy)', 'Yasin', 'Taha'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'What does the Prophet\'s title "Khatam an-Nabiyyin" mean?', opts: ['Seal of the Prophets (the final Prophet)', 'Leader of Makkah', 'Traveler by Night'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'What does the Prophet\'s title "Rahmatun lil-\'Alamin" mean in Surah Al-Anbiya?', opts: ['A Mercy to all the Worlds', 'A King over Rome', 'Master of Oceans'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'What does the Prophet\'s noble name "Al-Muzzammil" mean?', opts: ['The Enwrapped One (in garments praying at night)', 'The Bright Star', 'The Conqueror'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'What does the Prophet\'s noble name "Al-Amin" mean?', opts: ['The Trustworthy and Faithful', 'The Quiet One', 'The Rich Merchant'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'What does the Prophet\'s noble name "Habibullah" mean?', opts: ['The Beloved of Allah', 'The Strong One', 'The Speaker'], ans: 0 },
+        { cat: 'Names of Allah & Prophet ﷺ', q: 'What phrase do Muslims lovingly say whenever we hear or mention Prophet Muhammad (ﷺ)?', opts: ['Sallallahu \'alayhi wa sallam (May Allah send peace and blessings upon him)', 'RadhiyAllahu \'anhu only', 'Alayhis-salam only'], ans: 0 },
+
+        { cat: 'Pillars & Faith', q: 'What are the 6 Articles of Iman (Faith)?', opts: ['Belief in Allah, Angels, Books, Messengers, Last Day, and Qadr', 'Belief only in Salah and Zakah', 'Belief only in stories'], ans: 0 },
+        { cat: 'Pillars & Faith', q: 'Which noble Angel is entrusted with blowing the Trumpet (As-Sur) on the Day of Resurrection?', opts: ['Angel Israfil (AS)', 'Angel Jibreel (AS)', 'Angel Malik (AS)'], ans: 0 },
+        { cat: 'Pillars & Faith', q: 'Which noble Angel is responsible for rain and plant sustenance by Allah\'s command?', opts: ['Angel Mika\'il (AS)', 'Angel Israfil (AS)', 'Angel Ridwan (AS)'], ans: 0 },
+        { cat: 'Pillars & Faith', q: 'What are the honorable recording angels sitting on our right and left shoulders called?', opts: ['Kiraman Katibin', 'Hamalatul Arsh', 'Munkar and Nakir'], ans: 0 },
+        { cat: 'Pillars & Faith', q: 'What does "La ilaha illAllah, Muhammadur-Rasulullah" declare?', opts: ['There is none worthy of worship except Allah, and Muhammad is His Messenger', 'We should only pray on Fridays', 'There are many gods'], ans: 0 },
+        { cat: 'Pillars & Faith', q: 'What is the annual obligatory Zakah percentage on qualifying saved gold, silver, and cash?', opts: ['2.5%', '25%', '50%'], ans: 0 },
+        { cat: 'Pillars & Faith', q: 'According to the Prophet (ﷺ), what happens to a person\'s wealth when they give charity (Sadaqah)?', opts: ['Allah blesses and increases it (charity never decreases wealth)', 'It vanishes forever', 'It becomes forbidden'], ans: 0 },
+        { cat: 'Pillars & Faith', q: 'Who is the keeper angel of Paradise (Jannah) mentioned in Islamic tradition?', opts: ['Angel Ridwan (AS)', 'Angel Malik (AS)', 'Angel Mika\'il (AS)'], ans: 0 },
+
+        { cat: 'Ramadan & Hajj', q: 'How many days can an Islamic lunar month have?', opts: ['29 or 30 days', '28 or 31 days', '32 days'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'In Surah Al-Qadr, Laylatul Qadr (The Night of Decree) is better than how many months?', opts: ['Better than a thousand months (over 83 years)', 'Better than 10 months', 'Better than 12 days'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'Which charity is given before the Eid al-Fitr prayer so everyone can celebrate happily?', opts: ['Zakat al-Fitr (Fitrana)', 'Kaffarah', 'Jizyah'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'In which Hijri month is Hajj performed?', opts: ['Dhul-Hijjah (the 12th month)', 'Ramadan', 'Sha\'ban'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'What are the two simple white unstitched cloths worn by male pilgrims in Ihram called?', opts: ['Izar and Rida (Ihram garments)', 'Jubbah and Turban', 'Abaya only'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'What is the joyful chant pilgrims recite during Hajj and Umrah ("Here I am, O Allah...")?', opts: ['Talbiyah (Labbaik Allahumma Labbaik)', 'Qunut', 'Tashahhud'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'How many circuits (rounds) around the Kaaba make up one Tawaf?', opts: ['7 rounds', '3 rounds', '10 rounds'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'From which corner of the Kaaba does Tawaf begin and end?', opts: ['Al-Hajar al-Aswad (The Black Stone)', 'The Western Wall', 'Mount Marwah'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'Walking seven times between the hills of Safa and Marwah is called what?', opts: ['Sa\'i', 'Wuquf', 'Ramy'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'Which single day is called the core pillar of Hajj ("Al-Hajju Arafah")?', opts: ['Day of Arafah (9th of Dhul-Hijjah)', '1st of Shawwal', '10th of Muharram'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'Fasting the Day of Arafah (for those NOT at Hajj) wipes out sins of which years?', opts: ['The past year and the coming year', 'Only one hour', 'Only 10 days'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'Which special day is the 10th of Muharram when Prophet Musa (AS) was saved from Pharaoh?', opts: ['Day of Ashura', 'Eid al-Fitr', 'Day of Arafah'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'Fasting 6 days in which month right after Ramadan equals the reward of fasting a full year?', opts: ['Shawwal', 'Rajab', 'Safar'], ans: 0 },
+        { cat: 'Ramadan & Hajj', q: 'Which Feast/Eid celebrates Prophet Ibrahim\'s willingness to obey Allah on 10th Dhul-Hijjah?', opts: ['Eid al-Adha', 'Eid al-Fitr', 'Mawlid'], ans: 0 },
+
+        { cat: 'Adab & Duas', q: 'With which hand did Prophet Muhammad (ﷺ) teach us to eat and drink?', opts: ['Right hand', 'Left hand', 'Both hands holding a fork only'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What should we say if we forget to say Bismillah before starting a meal and remember halfway?', opts: ['Bismillahi awwalahu wa akhirahu', 'Stop eating immediately forever', 'Say nothing'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What should a Muslim say when sneezing?', opts: ['Alhamdulillah', 'YarhamukAllah first', 'SubhanAllah only'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'How should someone nearby reply when a Muslim sneezes and says Alhamdulillah?', opts: ['YarhamukAllah (May Allah have mercy on you)', 'Alhamdulillah again', 'Excuse me'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What did Prophet Muhammad (ﷺ) recommend saying when feeling angry?', opts: ['Say A\'udhu billahi minash-shaytanir-rajim, sit down, or make Wudu', 'Shout loudly', 'Break something'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What short phrase do we say before stepping out of the house putting our trust in Allah?', opts: ['Bismillah, tawakkaltu \'alAllah, la hawla wa la quwwata illa billah', 'Subhana Rabbiyal \'Azim', 'Alhamdulillah after eating'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'With which foot do we step when entering the restroom/toilet, after reading the protection Dua?', opts: ['Left foot', 'Right foot', 'Either foot running'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'With which foot do we step OUT when leaving the Masjid or leaving the restroom?', opts: ['Right foot out of the restroom (and left foot out of the Masjid)', 'Always jump', 'Backwards'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What should we say when admiring something amazing so Allah protects it with blessings?', opts: ['MashaAllah la quwwata illa billah / Allahumma barik', 'Inna lillahi wa inna ilayhi raji\'un', 'Astaghfirullah only'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What short phrase do we say when hearing sad news or facing a loss?', opts: ['Inna lillahi wa inna ilayhi raji\'un', 'MashaAllah', 'Alhamdulillah \'ala Eid'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What phrase do we say when intending or promising to do something in the future?', opts: ['InshaAllah (If Allah wills)', 'Yesterday', 'Definitely without Allah'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'How should we treat our parents according to Surah Al-Isra?', opts: ['With kindness, gentleness, and not even saying "Uff" to them', 'Only listen when convenient', 'Ignore them'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'Which three Surahs did the Prophet (ﷺ) recite into his cupped hands and wipe over himself before sleeping?', opts: ['Al-Ikhlas, Al-Falaq, and An-Nas (3 times)', 'Al-Fil, Al-Asr, Quraish', 'At-Tawbah, Al-Baqarah, Nuh'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What light Dhikr phrase did Prophet Muhammad (ﷺ) say makes Jannah grow palm trees for us?', opts: ['SubhanAllahi wa bihamdihi / SubhanAllahil \'Azim', 'Singing songs', 'Sleeping late'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What are the four most beloved words to Allah mentioned in Sahih Muslim?', opts: ['SubhanAllah, Alhamdulillah, La ilaha illAllah, Allahu Akbar', 'Monday, Tuesday, Wednesday, Thursday', 'East, West, North, South'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'How did the Prophet (ﷺ) teach us to thank a person who does a favor for us?', opts: ['JazakAllahu khayran (May Allah reward you with goodness)', 'Say nothing', 'Hide away'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'When walking past a grave or visiting a cemetery, what do Muslims say?', opts: ['Assalamu alaikum ya ahlad-diyar (Peace be upon you, dwellers of these abodes)', 'Tell jokes loudly', 'Run quickly in fear'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'Which animal was loved and gently cared for in the Prophetic household, described as pure ("from those who go around among you")?', opts: ['A cat (Hirrah)', 'A crocodile', 'A scorpion'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What reward did Allah promise a man in a famous Hadith who gave water to a thirsty dog in a desert well?', opts: ['Allah thanked him and forgave his sins', 'He lost his Hajj', 'Nothing at all'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What is the Islamic rule about wasting food left on our plate?', opts: ['Take only what we can eat and finish respectfully for Allah\'s Barakah', 'Throw half away every meal', 'Hide vegetables under the table'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What did the Prophet (ﷺ) say about the best among you in character?', opts: ['"The best among you are those who have the best manners and character"', '"The tallest person"', '"The richest merchant"'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'Who has the highest right to our kindness, service, and good companionship according to the Prophet (ﷺ)?', opts: ['"Your mother, your mother, your mother, then your father"', '"Only strangers"', '"Only friends at school"'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'What simple daily act on a road did Prophet Muhammad (ﷺ) describe as a branch of Iman?', opts: ['Removing a harmful obstacle from the path', 'Leaving trash on the street', 'Honking loudly'], ans: 0 },
+        { cat: 'Adab & Duas', q: 'Which beautiful Dua for knowledge did Allah teach Prophet Muhammad (ﷺ) in Surah Taha?', opts: ['Rabbi zidni \'ilma (My Lord, increase me in knowledge)', 'Rabbi la tu\'akhidhni only', 'Bismika Allahumma amutu'], ans: 0 },
+
+        { cat: 'Islamic History & Masajid', q: 'Which three Masajid are uniquely blessed to travel specifically to visit in Islam?', opts: ['Masjid al-Haram (Makkah), Masjid an-Nabawi (Madinah), Masjid al-Aqsa (Jerusalem)', 'Any shopping mall', 'Only neighborhood masajid'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'How much greater is the reward of one prayer inside Masjid al-Haram in Makkah?', opts: ['100,000 times more than elsewhere', '10 times more', '2 times more'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'How much greater is the reward of one prayer inside Masjid an-Nabawi in Madinah?', opts: ['1,000 times more than elsewhere (except Makkah)', '5 times more', '50 times more'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'Which month is the very first month of the Islamic Hijri calendar?', opts: ['Muharram', 'Ramadan', 'Dhul-Hijjah'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'Whose historic event marks Year 1 of the Islamic Hijri calendar?', opts: ['The Hijrah (migration) of Prophet Muhammad (ﷺ) to Madinah', 'The Battle of Uhud', 'The building of Baghdad'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'What is the black silk cloth covering the Holy Kaaba with gold-embroidered Quran verses called?', opts: ['The Kiswah', 'The Minbar', 'The Mihrab'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'What is the golden spout on the roof of the Kaaba that channels rainwater into Hijr Ismail called?', opts: ['Mizab ar-Rahmah (Spout of Mercy)', 'Maqam Ibrahim', 'Rukn al-Yamani'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'What is the glass-encased stone near the Kaaba holding the blessed footprints of Prophet Ibrahim (AS)?', opts: ['Maqam Ibrahim (Station of Ibrahim)', 'Hajar al-Aswad', 'Hill of Safa'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'What is the curved semi-circular wall next to the Kaaba where part of the original foundation lies?', opts: ['Hijr Ismail (Al-Hatim)', 'Al-Mas\'a', 'Mount Uhud'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'Which bright green area inside Masjid an-Nabawi did the Prophet (ﷺ) call "a garden from the gardens of Paradise"?', opts: ['Ar-Rawdah ash-Sharifah', 'Al-Baki Cemetery', 'Bab as-Salam street'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'Which mountain in Madinah did Prophet Muhammad (ﷺ) say "loves us and we love it"?', opts: ['Mount Uhud', 'Mount Hira', 'Mount Safa'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'Praying 2 rak\'ahs in Masjid Quba in Madinah equals the reward of what act of worship?', opts: ['An Umrah', 'Fasting 60 days', 'Building a bridge'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'What is the curved niche in the front wall of every Masjid showing the Qiblah direction?', opts: ['Mihrab', 'Minaret', 'Sahn'], ans: 0 },
+        { cat: 'Islamic History & Masajid', q: 'What are the 4 Sacred Months in Islam in which Allah especially honored peace and good deeds?', opts: ['Dhul-Qa\'dah, Dhul-Hijjah, Muharram, and Rajab', 'Safar, Shawwal, Ramadan, Rabi', 'Only Friday nights'], ans: 0 }
+      ];
+
+      const PROPHET_NAMES = [
+        { number: 1, name: 'مُحَمَّدٌ ﷺ', transliteration: 'Muhammad', meaning: 'The Praised One' },
+        { number: 2, name: 'أَحْمَدُ ﷺ', transliteration: 'Ahmad', meaning: 'The Most Praiseworthy' },
+        { number: 3, name: 'حَامِدٌ ﷺ', transliteration: 'Haamid', meaning: 'The One Who Praises Allah' },
+        { number: 4, name: 'مَحْمُودٌ ﷺ', transliteration: 'Mahmood', meaning: 'The Praised & Commended' },
+        { number: 5, name: 'قَاسِمٌ ﷺ', transliteration: 'Qaasim', meaning: 'The Distributor of Blessings' },
+        { number: 6, name: 'عَاقِبٌ ﷺ', transliteration: 'Aaqib', meaning: 'The Last Prophet to Come' },
+        { number: 7, name: 'فَاتِحٌ ﷺ', transliteration: 'Faatih', meaning: 'The Opener of Hearts & Truth' },
+        { number: 8, name: 'شَاهِدٌ ﷺ', transliteration: 'Shaahid', meaning: 'The Witness' },
+        { number: 9, name: 'حَاشِرٌ ﷺ', transliteration: 'Haashir', meaning: 'The Gatherer (of Humanity)' },
+        { number: 10, name: 'رَشِيدٌ ﷺ', transliteration: 'Rasheed', meaning: 'The Rightly Guided & Wise' },
+        { number: 11, name: 'مَشْهُودٌ ﷺ', transliteration: 'Mashhood', meaning: 'The Witnessed One' },
+        { number: 12, name: 'بَشِيرٌ ﷺ', transliteration: 'Basheer', meaning: 'The Bringer of Glad Tidings' },
+        { number: 13, name: 'نَذِيرٌ ﷺ', transliteration: 'Nadheer', meaning: 'The Warner' },
+        { number: 14, name: 'دَاعٍ ﷺ', transliteration: 'Daa\'in', meaning: 'The Caller to Allah' },
+        { number: 15, name: 'شَافٍ ﷺ', transliteration: 'Shaafin', meaning: 'The Healer of Hearts' },
+        { number: 16, name: 'هَادٍ ﷺ', transliteration: 'Haadin', meaning: 'The Guide to Truth' },
+        { number: 17, name: 'مَهْدِيٌّ ﷺ', transliteration: 'Mahdiyy', meaning: 'The Divinely Guided One' },
+        { number: 18, name: 'مَاحٍ ﷺ', transliteration: 'Maahin', meaning: 'The Eraser of Disbelief' },
+        { number: 19, name: 'مُنْجٍ ﷺ', transliteration: 'Munjin', meaning: 'The Deliverer / Savior' },
+        { number: 20, name: 'نَاهٍ ﷺ', transliteration: 'Naahin', meaning: 'The Forbidder of Wrong' },
+        { number: 21, name: 'رَسُولٌ ﷺ', transliteration: 'Rasool', meaning: 'The Messenger of Allah' },
+        { number: 22, name: 'نَبِيٌّ ﷺ', transliteration: 'Nabiyy', meaning: 'The Prophet of Allah' },
+        { number: 23, name: 'أُمِّيٌّ ﷺ', transliteration: 'Ummiyy', meaning: 'The Unlettered Prophet (Taught Directly by Allah)' },
+        { number: 24, name: 'تِهَامِيٌّ ﷺ', transliteration: 'Tihaamiyy', meaning: 'From the Land of Tihamah (Makkah)' },
+        { number: 25, name: 'هَاشِمِيٌّ ﷺ', transliteration: 'Haashimiyy', meaning: 'Of the Noble Clan of Hashim' },
+        { number: 26, name: 'أَبْطَحِيٌّ ﷺ', transliteration: 'Abtahiyy', meaning: 'Of the Valley of Makkah' },
+        { number: 27, name: 'عَزِيزٌ ﷺ', transliteration: '\'Azeez', meaning: 'The Noble & Honored' },
+        { number: 28, name: 'حَرِيصٌ عَلَيْكُمْ ﷺ', transliteration: 'Hareesun \'Alaykum', meaning: 'Deeply Concerned for Your Good' },
+        { number: 29, name: 'رَؤُوفٌ ﷺ', transliteration: 'Ra\'oof', meaning: 'The Most Compassionate & Gentle' },
+        { number: 30, name: 'رَحِيمٌ ﷺ', transliteration: 'Raheem', meaning: 'The Most Merciful to Believers' },
+        { number: 31, name: 'طَهَ ﷺ', transliteration: 'Taa-Haa', meaning: 'Taha (Pure Guide of the Ummah)' },
+        { number: 32, name: 'يَس ﷺ', transliteration: 'Yaa-Seen', meaning: 'Yasin (Noble Messenger)' },
+        { number: 33, name: 'مُزَّمِّلٌ ﷺ', transliteration: 'Muzzammil', meaning: 'The Enwrapped in Garments' },
+        { number: 34, name: 'مُدَّثِّرٌ ﷺ', transliteration: 'Muddaththir', meaning: 'The Cloaked One Who Rises to Call' },
+        { number: 35, name: 'عَبْدُ اللَّهِ ﷺ', transliteration: '\'Abdullah', meaning: 'The Devoted Servant of Allah' },
+        { number: 36, name: 'حَبِيبُ اللَّهِ ﷺ', transliteration: 'Habeebullah', meaning: 'The Beloved of Allah' },
+        { number: 37, name: 'صَفِيُّ اللَّهِ ﷺ', transliteration: 'Safiyyullah', meaning: 'The Sincere Chosen Friend of Allah' },
+        { number: 38, name: 'نَجِيُّ اللَّهِ ﷺ', transliteration: 'Najiyyullah', meaning: 'The Confidant of Allah' },
+        { number: 39, name: 'كَلِيمُ اللَّهِ ﷺ', transliteration: 'Kaleemullah', meaning: 'Spoken To Directly by Allah (at Mi\'raj)' },
+        { number: 40, name: 'خَاتَمُ الْأَنْبِيَاءِ ﷺ', transliteration: 'Khaatam ul-Anbiya\'', meaning: 'The Seal of All Prophets' },
+        { number: 41, name: 'خَاتَمُ الرُّسُلِ ﷺ', transliteration: 'Khaatam ur-Rusul', meaning: 'The Seal of All Messengers' },
+        { number: 42, name: 'مُحْيِي ﷺ', transliteration: 'Muhyi', meaning: 'The Reviver of Hearts with Faith' },
+        { number: 43, name: 'مُذَكِّرٌ ﷺ', transliteration: 'Mudhakkir', meaning: 'The Reminder of Allah' },
+        { number: 44, name: 'نَاصِرٌ ﷺ', transliteration: 'Naasir', meaning: 'The Helper of Truth' },
+        { number: 45, name: 'مَنْصُورٌ ﷺ', transliteration: 'Mansoor', meaning: 'The Victorious Aided by Allah' },
+        { number: 46, name: 'نَبِيُّ الرَّحْمَةِ ﷺ', transliteration: 'Nabiyy ur-Rahmah', meaning: 'The Prophet of Mercy' },
+        { number: 47, name: 'نَبِيُّ التَّوْبَةِ ﷺ', transliteration: 'Nabiyy ut-Tawbah', meaning: 'The Prophet of Repentance' },
+        { number: 48, name: 'حَفِيٌّ ﷺ', transliteration: 'Hafiyy', meaning: 'The Kind & Welcoming' },
+        { number: 49, name: 'مَعْلُومٌ ﷺ', transliteration: 'Ma\'loom', meaning: 'Well-Known in the Scriptures' },
+        { number: 50, name: 'شَهِيرٌ ﷺ', transliteration: 'Shaheer', meaning: 'Renowned Throughout Humanity' },
+        { number: 51, name: 'شَهِيدٌ ﷺ', transliteration: 'Shaheed', meaning: 'The Ever-Truthful Witness' },
+        { number: 52, name: 'مُبَشِّرٌ ﷺ', transliteration: 'Mubashshir', meaning: 'The Giver of Joyful News' },
+        { number: 53, name: 'مُنْذِرٌ ﷺ', transliteration: 'Mundhir', meaning: 'The Gentle & Clear Warner' },
+        { number: 54, name: 'نُورٌ ﷺ', transliteration: 'Noor', meaning: 'The Guiding Light' },
+        { number: 55, name: 'سِرَاجٌ ﷺ', transliteration: 'Siraaj', meaning: 'The Illuminating Lamp' },
+        { number: 56, name: 'مِصْبَاحٌ ﷺ', transliteration: 'Misbaah', meaning: 'The Lantern in Darkness' },
+        { number: 57, name: 'هُدًى ﷺ', transliteration: 'Hudan', meaning: 'The Embodiment of Guidance' },
+        { number: 58, name: 'مُنِيرٌ ﷺ', transliteration: 'Muneer', meaning: 'The Radiant & Shining One' },
+        { number: 59, name: 'مَدْعُوٌّ ﷺ', transliteration: 'Mad\'uww', meaning: 'The Called One to Prophethood' },
+        { number: 60, name: 'مُجِيبٌ ﷺ', transliteration: 'Mujeeb', meaning: 'The Responsive to Needs' },
+        { number: 61, name: 'مُجَابٌ ﷺ', transliteration: 'Mujaab', meaning: 'Whose Supplications Are Answered' },
+        { number: 62, name: 'عَفُوٌّ ﷺ', transliteration: '\'Afuww', meaning: 'The Ever-Pardoning' },
+        { number: 63, name: 'وَلِيٌّ ﷺ', transliteration: 'Waliyy', meaning: 'The Close Guardian & Friend' },
+        { number: 64, name: 'حَقٌّ ﷺ', transliteration: 'Haqq', meaning: 'Bearer of Absolute Truth' },
+        { number: 65, name: 'قَوِيٌّ ﷺ', transliteration: 'Qawiyy', meaning: 'The Firm & Steadfast' },
+        { number: 66, name: 'أَمِينٌ ﷺ', transliteration: 'Ameen', meaning: 'The Trustworthy Custodian' },
+        { number: 67, name: 'مَأْمُونٌ ﷺ', transliteration: 'Ma\'moon', meaning: 'The Trusted & Safe Refuge' },
+        { number: 68, name: 'كَرِيمٌ ﷺ', transliteration: 'Kareem', meaning: 'The Generous & Noble' },
+        { number: 69, name: 'مُكَرَّمٌ ﷺ', transliteration: 'Mukarram', meaning: 'The Honored by Allah' },
+        { number: 70, name: 'مَكِينٌ ﷺ', transliteration: 'Makeen', meaning: 'Firmly Established in Honor' },
+        { number: 71, name: 'مَتِينٌ ﷺ', transliteration: 'Mateen', meaning: 'The Unshakeable in Faith' },
+        { number: 72, name: 'مُبِينٌ ﷺ', transliteration: 'Mubeen', meaning: 'The Clear Explainer of Revelation' },
+        { number: 73, name: 'مُؤَمِّلٌ ﷺ', transliteration: 'Mu\'ammil', meaning: 'Source of Hope & Mercy' },
+        { number: 74, name: 'وَصُولٌ ﷺ', transliteration: 'Wasool', meaning: 'Preserver of Family & Ties' },
+        { number: 75, name: 'ذُو قُوَّةٍ ﷺ', transliteration: 'Dhu Quwwah', meaning: 'Possessor of Spiritual Strength' },
+        { number: 76, name: 'ذُو حُرْمَةٍ ﷺ', transliteration: 'Dhu Hurmah', meaning: 'Possessor of Sacred Honor' },
+        { number: 77, name: 'ذُو مَكَانَةٍ ﷺ', transliteration: 'Dhu Makaanah', meaning: 'Possessor of High Station' },
+        { number: 78, name: 'ذُو عِزٍّ ﷺ', transliteration: 'Dhu \'Izz', meaning: 'Possessor of Dignity' },
+        { number: 79, name: 'ذُو فَضْلٍ ﷺ', transliteration: 'Dhu Fadl', meaning: 'Possessor of Abundant Grace' },
+        { number: 80, name: 'مُطَاعٌ ﷺ', transliteration: 'Mutaa\'', meaning: 'The One Rightfully Obeyed' },
+        { number: 81, name: 'مُطِيعٌ ﷺ', transliteration: 'Mutee\'', meaning: 'Most Obedient to Allah' },
+        { number: 82, name: 'قَدَمُ صِدْقٍ ﷺ', transliteration: 'Qadamu Sidq', meaning: 'Footing of Truth & Sincerity' },
+        { number: 83, name: 'رَحْمَةٌ لِلْعَالَمِينَ ﷺ', transliteration: 'Rahmatun lil-\'Alamin', meaning: 'Mercy to All the Worlds' },
+        { number: 84, name: 'بُشْرَى ﷺ', transliteration: 'Bushraa', meaning: 'The Glad Tidings' },
+        { number: 85, name: 'غَوْثٌ ﷺ', transliteration: 'Ghawth', meaning: 'The Aid in Distress' },
+        { number: 86, name: 'غَيْثٌ ﷺ', transliteration: 'Ghayth', meaning: 'Like Life-Giving Rain of Mercy' },
+        { number: 87, name: 'نِعْمَةُ اللَّهِ ﷺ', transliteration: 'Ni\'matullah', meaning: 'The Great Blessing of Allah' },
+        { number: 88, name: 'هَدِيَّةُ اللَّهِ ﷺ', transliteration: 'Hadiyyatullah', meaning: 'The Precious Gift of Allah' },
+        { number: 89, name: 'صِرَاطٌ مُسْتَقِيمٌ ﷺ', transliteration: 'Siraatum Mustaqeem', meaning: 'Guide to the Straight Path' },
+        { number: 90, name: 'سَيْفُ اللَّهِ ﷺ', transliteration: 'Sayfullah', meaning: 'Champion of Truth' },
+        { number: 91, name: 'النَّجْمُ الثَّاقِبُ ﷺ', transliteration: 'An-Najm uth-Thaaqib', meaning: 'The Brightly Piercing Star' },
+        { number: 92, name: 'مُصْطَفًى ﷺ', transliteration: 'Mustafaa', meaning: 'The Purely Chosen One' },
+        { number: 93, name: 'مُجْتَبًى ﷺ', transliteration: 'Mujtabaa', meaning: 'The Elect Among Creation' },
+        { number: 94, name: 'مُخْتَارٌ ﷺ', transliteration: 'Mukhtaar', meaning: 'The Selected Messenger' },
+        { number: 95, name: 'صَادِقٌ ﷺ', transliteration: 'Saadiq', meaning: 'The Utterly Truthful' },
+        { number: 96, name: 'مَصْدُوقٌ ﷺ', transliteration: 'Masdooq', meaning: 'Confirmed in Revelation' },
+        { number: 97, name: 'سَيِّدُ الْمُرْسَلِينَ ﷺ', transliteration: 'Sayyid ul-Mursalin', meaning: 'Leader of All Messengers' },
+        { number: 98, name: 'إِمَامُ الْمُتَّقِينَ ﷺ', transliteration: 'Imam ul-Muttaqin', meaning: 'Leader of the God-Conscious' },
+        { number: 99, name: 'شَفِيعُ الْمُذْنِبِينَ ﷺ', transliteration: 'Shafee\' ul-Mudhnibin', meaning: 'The Intercessor by Allah\'s Leave' }
       ];
 
       async function fetchJsonWithCache(cacheKey, url, ttlMs = 3600000, fetchOpts = {}, validateFn = null) {
@@ -6688,6 +7000,7 @@
               fromCache: !!res.fromCache
             };
             renderPropheticMotivation();
+        if (typeof renderAsmaCard === 'function') renderAsmaCard();
             showToast(res.fromCache ? 'Loaded cached Hadith!' : 'Fresh Hadith loaded & cached!');
           } else {
             showToast('Offline or unavailable — showing local authentic Hadiths');
@@ -6864,9 +7177,27 @@
       }
 
       function renderAsmaCard() {
-        const list = state.asmaList.length ? state.asmaList : DEFAULT_ASMA;
-        const item = list[state.asmaIdx % list.length];
+        const isProphet = state.asmaTab === 'prophet';
+        const list = isProphet
+          ? PROPHET_NAMES
+          : (state.asmaList.length ? state.asmaList : DEFAULT_ASMA);
+        const idx = isProphet ? (state.prophetIdx || 0) : (state.asmaIdx || 0);
+        const item = list[idx % list.length];
         if (!item) return;
+
+        const iconEl = document.getElementById('asmaHeaderIcon');
+        const titleEl = document.getElementById('asmaCardTitle');
+        const subEl = document.getElementById('asmaCardSub');
+        if (iconEl) iconEl.textContent = isProphet ? '💚' : '✨';
+        if (titleEl) titleEl.textContent = t(isProphet ? 'asmaProphetTitle' : 'asmaTitle');
+        if (subEl) subEl.textContent = t(isProphet ? 'asmaProphetSub' : 'asmaSub');
+
+        document.querySelectorAll('#asmaTabBar [data-asma-tab]').forEach(btn => {
+          const active = btn.getAttribute('data-asma-tab') === (isProphet ? 'prophet' : 'allah');
+          btn.classList.toggle('nav-pill-active', active);
+          btn.style.color = active ? '' : 'var(--text-secondary)';
+        });
+
         const arEl = document.getElementById('asmaArabic');
         const trEl = document.getElementById('asmaTranslit');
         const mnEl = document.getElementById('asmaMeaning');
@@ -7277,9 +7608,20 @@
           }
         });
 
+        document.getElementById('asmaTabBar')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-asma-tab]');
+          if (!btn) return;
+          state.asmaTab = btn.getAttribute('data-asma-tab') === 'prophet' ? 'prophet' : 'allah';
+          playTone('tap');
+          renderAsmaCard();
+        });
         document.getElementById('nextAsmaBtn')?.addEventListener('click', () => {
-          const list = state.asmaList.length ? state.asmaList : DEFAULT_ASMA;
-          state.asmaIdx = (state.asmaIdx + 1) % list.length;
+          if (state.asmaTab === 'prophet') {
+            state.prophetIdx = (state.prophetIdx + 1) % PROPHET_NAMES.length;
+          } else {
+            const list = state.asmaList.length ? state.asmaList : DEFAULT_ASMA;
+            state.asmaIdx = (state.asmaIdx + 1) % list.length;
+          }
           renderAsmaCard();
         });
         document.getElementById('toggleAllAsmaBtn')?.addEventListener('click', () => {
@@ -7289,7 +7631,12 @@
         document.getElementById('asmaGridContainer')?.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-pick-asma]');
           if (!btn) return;
-          state.asmaIdx = Number(btn.getAttribute('data-pick-asma')) || 0;
+          const idx = Number(btn.getAttribute('data-pick-asma')) || 0;
+          if (state.asmaTab === 'prophet') {
+            state.prophetIdx = idx;
+          } else {
+            state.asmaIdx = idx;
+          }
           renderAsmaCard();
         });
 
