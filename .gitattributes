@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Shell scripts run in CI and Git Bash: keep LF endings so they never break
+*.sh text eol=lf

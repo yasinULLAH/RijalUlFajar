@@ -1,0 +1,55 @@
+{
+  "name": "rijal-al-fajr-desktop",
+  "productName": "Rijal al-Fajr",
+  "version": "1.0.99",
+  "description": "Rijal al-Fajr (رجال الفجر) — offline Fajr companion desktop app for Windows.",
+  "main": "main.js",
+  "author": {
+    "name": "Rijal al-Fajr",
+    "email": "rijalalfajr@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "png-to-ico": "2.1.8",
+    "sharp": "0.33.5"
+  },
+  "build": {
+    "appId": "com.rijalalfajr.desktop",
+    "productName": "Rijal al-Fajr",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "files": [
+      "main.js",
+      "icon.ico",
+      "www/**/*"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "RijalAlFajr-${version}-portable.exe"
+    },
+    "portable": {
+      "artifactName": "RijalAlFajr-${version}-portable.exe",
+      "requestExecutionLevel": "user",
+      "unpackDirName": "RijalAlFajr"
+    }
+  }
+}

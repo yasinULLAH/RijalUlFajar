@@ -1,0 +1,285 @@
+name: Build & Release (offline APK + portable EXE)
+
+# Every commit on the main branch produces a new versioned release with both
+# installers built in the cloud, so nothing heavy is built on your own machine.
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: offline-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Work out the version number used by both builds and the release tag.
+  # version.txt holds the base (e.g. "1.0"); the CI run number is the patch.
+  # ---------------------------------------------------------------------------
+  meta:
+    name: Resolve version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      build_date: ${{ steps.version.outputs.build_date }}
+      version_code: ${{ steps.version.outputs.version_code }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute version
+        id: version
+        run: |
+          set -euo pipefail
+          BASE="$(tr -dc '0-9.' < version.txt 2>/dev/null || true)"
+          if [ -z "$BASE" ]; then BASE="1.0"; fi
+          BASE="${BASE%.}"
+          VERSION="${BASE}.${{ github.run_number }}"
+          {
+            echo "version=$VERSION"
+            echo "tag=v$VERSION"
+            echo "build_date=$(date -u +%Y-%m-%d)"
+            echo "version_code=${{ github.run_number }}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Building version v$VERSION"
+
+  # ---------------------------------------------------------------------------
+  # Android APK: a full-screen WebView shell around the offline web bundle.
+  # ---------------------------------------------------------------------------
+  android:
+    name: Build Android APK
+    needs: meta
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      signed_with_secret: ${{ steps.signing.outputs.signed_with_secret }}
+    env:
+      APP_VERSION: ${{ needs.meta.outputs.version }}
+      VERSION_CODE: ${{ needs.meta.outputs.version_code }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Bundle the app for offline use
+        run: node build/web/build-web.mjs
+
+      - name: Copy the web bundle into the Android assets
+        run: |
+          set -euo pipefail
+          rm -rf build/android/app/src/main/assets/www
+          mkdir -p build/android/app/src/main/assets
+          cp -R dist/www build/android/app/src/main/assets/www
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Prepare signing key
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS_SECRET: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS_SECRET: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS_SECRET: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          DIR="$RUNNER_TEMP/signing"
+          mkdir -p "$DIR"
+          STORE_PASS="${KEYSTORE_PASS_SECRET:-rijalalfajr}"
+          ALIAS="${KEYSTORE_ALIAS_SECRET:-rijalalfajr}"
+          KEY_PASS="${KEY_PASS_SECRET:-$STORE_PASS}"
+
+          if [ -n "${KEYSTORE_B64:-}" ]; then
+            printf '%s' "$KEYSTORE_B64" | tr -d '\n\r ' | base64 -d > "$DIR/release.keystore"
+            echo "Using the permanent keystore from ANDROID_KEYSTORE_BASE64."
+            SIGNED_WITH_SECRET=true
+          else
+            keytool -genkeypair -noprompt \
+              -keystore "$DIR/release.keystore" -alias "$ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10950 \
+              -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
+              -dname "CN=Rijal al-Fajr, OU=Personal, O=Rijal al-Fajr, L=Bannu, ST=KP, C=PK"
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret set - signing with a temporary key. See BUILDING.md to make updates install over old versions."
+            SIGNED_WITH_SECRET=false
+          fi
+
+          {
+            echo "KEYSTORE_PATH=$DIR/release.keystore"
+            echo "KEYSTORE_PASSWORD=$STORE_PASS"
+            echo "KEY_ALIAS=$ALIAS"
+            echo "KEY_PASSWORD=$KEY_PASS"
+          } >> "$GITHUB_ENV"
+          echo "signed_with_secret=$SIGNED_WITH_SECRET" >> "$GITHUB_OUTPUT"
+
+      - name: Build release APK
+        run: gradle -p build/android assembleRelease --no-daemon
+
+      - name: Check the APK is signed and collect it
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          APK_PATH="$(find build/android/app/build/outputs/apk/release -name '*.apk' | head -n1)"
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK was produced."
+            exit 1
+          fi
+          cp "$APK_PATH" "release/RijalAlFajr-${APP_VERSION}-universal.apk"
+          APK="release/RijalAlFajr-${APP_VERSION}-universal.apk"
+
+          APKSIGNER="$(find "${ANDROID_HOME}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n1)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$APK"
+          fi
+          ls -lh release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: release/*.apk
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # Windows EXE: portable Electron build that bundles its own browser engine,
+  # so it needs no runtime installed and no internet.
+  # ---------------------------------------------------------------------------
+  windows:
+    name: Build portable Windows EXE
+    needs: meta
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      APP_VERSION: ${{ needs.meta.outputs.version }}
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Bundle the app for offline use
+        shell: bash
+        run: node build/web/build-web.mjs
+
+      - name: Copy the web bundle into the desktop app
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf build/electron/www
+          cp -R dist/www build/electron/www
+
+      - name: Cache Electron downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: electron-cache-${{ runner.os }}-${{ hashFiles('build/electron/package.json') }}
+
+      - name: Install desktop build dependencies
+        working-directory: build/electron
+        run: npm install --no-audit --no-fund
+
+      - name: Set the app version
+        working-directory: build/electron
+        shell: bash
+        run: npm pkg set version="$APP_VERSION"
+
+      - name: Generate the Windows icon
+        working-directory: build/electron
+        run: node make-icon.mjs
+
+      - name: Build the portable EXE
+        working-directory: build/electron
+        run: npx electron-builder --win portable --x64 --publish never
+
+      - name: Collect the EXE
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          EXE_PATH="$(find build/electron/dist -maxdepth 1 -name '*.exe' | head -n1)"
+          if [ -z "$EXE_PATH" ]; then
+            echo "No EXE was produced."
+            exit 1
+          fi
+          cp "$EXE_PATH" "release/RijalAlFajr-${APP_VERSION}-portable.exe"
+          ls -lh release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # Publish both installers as one versioned release with user-facing notes.
+  # ---------------------------------------------------------------------------
+  release:
+    name: Publish GitHub release
+    needs: [meta, android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Prepare release files
+        id: files
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          APK="$(ls release-assets/*.apk | head -n1)"
+          EXE="$(ls release-assets/*.exe | head -n1)"
+          cp "$APK" "$EXE" out/
+          ( cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt )
+          {
+            echo "apk=$(basename "$APK")"
+            echo "exe=$(basename "$EXE")"
+            echo "sha=$(git rev-parse --short HEAD)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Generate release notes
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+          TAG: ${{ needs.meta.outputs.tag }}
+          BUILD_DATE: ${{ needs.meta.outputs.build_date }}
+          SHA_SHORT: ${{ steps.files.outputs.sha }}
+          APK_FILE: out/${{ steps.files.outputs.apk }}
+          EXE_FILE: out/${{ steps.files.outputs.exe }}
+          SIGNED_WITH_SECRET: ${{ needs.android.outputs.signed_with_secret }}
+        run: bash build/ci/release-notes.sh > out/RELEASE_NOTES.md
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.meta.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Rijal al-Fajr ${{ needs.meta.outputs.tag }} — offline APK & portable EXE"
+          body_path: out/RELEASE_NOTES.md
+          files: |
+            out/${{ steps.files.outputs.apk }}
+            out/${{ steps.files.outputs.exe }}
+            out/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
+          make_latest: true

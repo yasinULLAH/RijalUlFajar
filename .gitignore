@@ -1,0 +1,28 @@
+# Build output
+dist/
+release/
+release-assets/
+
+# Web bundle copied into the desktop wrapper
+build/electron/www/
+build/electron/dist/
+build/electron/node_modules/
+build/electron/icon.png
+build/electron/icon.ico
+build/electron/package-lock.json
+
+# Android build output
+build/android/.gradle/
+build/android/build/
+build/android/app/build/
+build/android/local.properties
+build/android/app/src/main/assets/www/
+build/android/.idea/
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
