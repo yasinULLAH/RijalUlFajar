@@ -17,13 +17,14 @@
 ## 📖 Table of Contents / فہرستِ مضامین
 
 1. [Overview & Inspiration / تعارف اور پس منظر](#1-overview--inspiration--تعارف-اور-پس-منظر)
-2. [Architecture & Technical Stack / سافٹ ویئر ڈھانچہ](#2-architecture--technical-stack--سافٹ-ویئر-ڈھانچہ)
-3. [Complete Module-by-Module Guide / تمام ماڈیولز کی مکمل تفصیل](#3-complete-module-by-module-guide--تمام-ماڈیولز-کی-مکمل-تفصیل)
-4. [Cross-Module Data Flow & Ripple Effects / تمام حصوں کا باہمی ربط](#4-cross-module-data-flow--ripple-effects--تمام-حصوں-کا-باہمی-ربط)
-5. [IndexedDB v2 Schema / آف لائن ڈیٹابیس کا ڈھانچہ](#5-indexeddb-v2-schema--آف-لائن-ڈیٹابیس-کا-ڈھانچہ)
-6. [PWA Installation & Hosting Guide / ایپ انسٹال اور ہوسٹ کرنے کا طریقہ](#6-pwa-installation--hosting-guide--ایپ-انسٹال-اور-ہوسٹ-کرنے-کا-طریقہ)
-7. [Backup, Restore & Demo Mode / بیک اپ، ری اسٹور اور ڈیمو موڈ](#7-backup-restore--demo-mode--بیک-اپ-ری-اسٹور-اور-ڈیمو-موڈ)
-8. [Credits & Support / تیاری اور رابطہ](#8-credits--support--تیاری-اور-رابطہ)
+2. [Screenshots & Visual Tour / ایپ کے اسکرین شاٹس](#2-screenshots--visual-tour--ایپ-کے-اسکرین-شاٹس)
+3. [Architecture & Technical Stack / سافٹ ویئر ڈھانچہ](#3-architecture--technical-stack--سافٹ-ویئر-ڈھانچہ)
+4. [Complete Module-by-Module Guide / تمام ماڈیولز کی مکمل تفصیل](#4-complete-module-by-module-guide--تمام-ماڈیولز-کی-مکمل-تفصیل)
+5. [Cross-Module Data Flow & Ripple Effects / تمام حصوں کا باہمی ربط](#5-cross-module-data-flow--ripple-effects--تمام-حصوں-کا-باہمی-ربط)
+6. [IndexedDB v2 Schema / آف لائن ڈیٹابیس کا ڈھانچہ](#6-indexeddb-v2-schema--آف-لائن-ڈیٹابیس-کا-ڈھانچہ)
+7. [PWA Installation & Hosting Guide / ایپ انسٹال اور ہوسٹ کرنے کا طریقہ](#7-pwa-installation--hosting-guide--ایپ-انسٹال-اور-ہوسٹ-کرنے-کا-طریقہ)
+8. [Backup, Restore & Demo Mode / بیک اپ، ری اسٹور اور ڈیمو موڈ](#8-backup-restore--demo-mode--بیک-اپ-ری-اسٹور-اور-ڈیمو-موڈ)
+9. [Credits & Support / تیاری اور رابطہ](#9-credits--support--تیاری-اور-رابطہ)
 
 ---
 
@@ -39,7 +40,76 @@ Designed with a **React Native-like mobile interface** (frosted-glass top header
 
 ---
 
-## 2. Architecture & Technical Stack / سافٹ ویئر ڈھانچہ
+## 2. Screenshots & Visual Tour / ایپ کے اسکرین شاٹس
+
+> Explore the live **Rijal al-Fajr (رجال الفجر)** interface across all 5 core modules — from the astronomical Dawn Countdown and 40-Day Takbir al-Ula Challenge to the Wake Squad, Kids Fajr Heroes Certificates, Full Arabic Adhkar, Qibla Compass, and Analytics Insights.  
+> **رجال الفجر** کے تمام بنیادی حصوں — فجر کا لائیو کاؤنٹ ڈاؤن، 40 دن کا تکبیرِ اولیٰ چیلنج، فجر اسکواڈ، بچوں کے فجر ہیروز سرٹیفکیٹ، مکمل مسنون اذکار، قبلہ کمپاس اور تفصیلی رپورٹس کا بصری تعارف۔
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>1. Dawn Countdown &amp; Today's Fajr Check-In</strong><br/>
+      <sub>Live Countdown • 7-Slot Prayer Strip • Check-In Modes &amp; Quran Stepper</sub><br/><br/>
+      <a href="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_45_AM.png">
+        <img src="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_45_AM.png" alt="Rijal al-Fajr — Today Dashboard Hero Countdown, Prayer Strip, and Fajr Check-In" width="100%"/>
+      </a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>2. 40-Day Takbir al-Ula Challenge &amp; Hadith</strong><br/>
+      <sub>Quick Action Cards • 40-Day Visual Matrix • Prophetic Motivation</sub><br/><br/>
+      <a href="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_46_AM.png">
+        <img src="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_46_AM.png" alt="Rijal al-Fajr — Quick Actions, 40-Day Takbir al-Ula Challenge Grid, and Prophetic Motivation" width="100%"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>3. Fajr Circle &amp; Wake Squad Roll Call</strong><br/>
+      <sub>Squad KPIs • Dawn Walk Meetup • Member Status &amp; WhatsApp Broadcast</sub><br/><br/>
+      <a href="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_47_AM.png">
+        <img src="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_47_AM.png" alt="Rijal al-Fajr — Fajr Circle Wake Squad, Dawn Walk Plan, and WhatsApp Broadcast" width="100%"/>
+      </a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>4. Kids Fajr Heroes &amp; Dawn Certificate</strong><br/>
+      <sub>Star Bank • Rewards Shop • Quran Halqa Log • 900×580 Canvas Certificate</sub><br/><br/>
+      <a href="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_47_AM2.png">
+        <img src="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_47_AM2.png" alt="Rijal al-Fajr — Kids Fajr Heroes Star Bank, Rewards Shop, Halqa Log, and Canvas Certificate" width="100%"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>5. Ibadah &amp; Alarm Studio — Morning Adhkar</strong><br/>
+      <sub>Adhkar • Tasbih • Sleep • Alarm • Full Authentic Arabic Texts</sub><br/><br/>
+      <a href="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_47_AM3.png">
+        <img src="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_47_AM3.png" alt="Rijal al-Fajr — Ibadah Studio with Morning and Evening Adhkar Cards" width="100%"/>
+      </a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>6. Masjid Hub, Qibla Finder &amp; Analytics</strong><br/>
+      <sub>Consistency Chart • Share Streak PNG • Live Qibla • Local Masajid</sub><br/><br/>
+      <a href="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_48_AM4.png">
+        <img src="Rijal-al-Fajr-%E2%80%A2-%D8%B1%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%E2%80%94-Dawn-Prayer-Companion-11-30-2026_09_48_AM4.png" alt="Rijal al-Fajr — Masjid Hub, Qibla Direction Compass, Analytics Graph, and Backup Tools" width="100%"/>
+      </a>
+    </td>
+  </tr>
+</table>
+
+| # | Screen / View | Key Highlights Shown in Screenshot |
+|---|---|---|
+| **1** | **Today Dashboard (Upper)** | Astronomical countdown to Fajr, Tahajjud time, 7-slot prayer bar, 4 prayer modes, spiritual boosters, Post-Fajr Quran stepper, and companion chips. |
+| **2** | **Today Dashboard (Lower)** | Daily reflection input, 4 Quick Action jump cards, interactive 40-Day Takbir al-Ula Challenge grid, and Prophetic Fajr Hadith card. |
+| **3** | **Fajr Circle & Wake Squad** | Live roll-call KPIs, Dawn Walk meetup time/location, role filters, member status cards, and 1-tap WhatsApp wake-up broadcast. |
+| **4** | **Kids Fajr Heroes (`أبطال الفجر`)** | Child profile switcher, Star Bank (`-1` / `+1`), Rewards Shop, Post-Fajr Quran Halqa tracker, and live downloadable `900×580` Dawn Hero Certificate. |
+| **5** | **Ibadah & Alarm Studio** | Segmented `Adhkar / Tasbih / Sleep / Alarm` navigation, Morning/Evening filter, completion progress bar, and full Arabic Adhkar cards (`Ayat al-Kursi`, 3 Quls, `Sayyid al-Istighfar`, etc.). |
+| **6** | **Masjid & Stats (Insights)** | 4 KPIs, Chart.js consistency graph with Share Streak PNG, Reflection Journal, Qibla Compass (`255° from North`, `3,289 km`), Local Masjid Hub, Movement Story, and JSON/PWA tools. |
+
+> 💡 **Try it now:** Launch the live web app at **[GitHub Pages](https://yasinullah.github.io/RijalUlFajar/)** or download the offline **Android APK** & **Windows EXE** builds from **[Latest Releases](https://github.com/yasinULLAH/RijalUlFajar/releases/latest)**.
+
+---
+
+## 3. Architecture & Technical Stack / سافٹ ویئر ڈھانچہ
 
 - **Single-File Portable Core:** `rijal-al-fajr.html` (HTML5 + CSS3 Custom Properties + Vanilla ES6+ JavaScript).
 - **UI & Visual Libraries:** Tailwind CSS v3.4.17, Lucide Icons v0.460.0, Chart.js v4.4.1, Canvas Confetti v1.9.3, Google Fonts (`Inter`, `Amiri`, `Noto Nastaliq Urdu`).
@@ -53,7 +123,7 @@ Designed with a **React Native-like mobile interface** (frosted-glass top header
 
 ---
 
-## 3. Complete Module-by-Module Guide / تمام ماڈیولز کی مکمل تفصیل
+## 4. Complete Module-by-Module Guide / تمام ماڈیولز کی مکمل تفصیل
 
 ### Tab 1: 🌅 Today (`آج کا فجر`)
 1. **Live Dawn Countdown & 7-Slot Prayer Times Hero Card:**
@@ -111,7 +181,7 @@ Designed with a **React Native-like mobile interface** (frosted-glass top header
 
 ---
 
-## 4. Cross-Module Data Flow & Ripple Effects / تمام حصوں کا باہمی ربط
+## 5. Cross-Module Data Flow & Ripple Effects / تمام حصوں کا باہمی ربط
 
 | Action Performed | Immediate Effects Across the App |
 |---|---|
@@ -123,7 +193,7 @@ Designed with a **React Native-like mobile interface** (frosted-glass top header
 
 ---
 
-## 5. IndexedDB v2 Schema / آف لائن ڈیٹابیس کا ڈھانچہ
+## 6. IndexedDB v2 Schema / آف لائن ڈیٹابیس کا ڈھانچہ
 
 Database Name: **`RijalAlFajrDB`** (Version `2`)
 
@@ -141,7 +211,7 @@ Database Name: **`RijalAlFajrDB`** (Version `2`)
 
 ---
 
-## 6. PWA Installation & Hosting Guide / ایپ انسٹال اور ہوسٹ کرنے کا طریقہ
+## 7. PWA Installation & Hosting Guide / ایپ انسٹال اور ہوسٹ کرنے کا طریقہ
 
 1. **Instant Local Use:** Double-click `rijal-al-fajr.html` in any modern browser (Chrome, Edge, Safari, Firefox). All data persists locally in IndexedDB.
 2. **Full Installable PWA (HTTPS Hosting):**
@@ -151,7 +221,7 @@ Database Name: **`RijalAlFajrDB`** (Version `2`)
 
 ---
 
-## 7. Backup, Restore & Demo Mode / بیک اپ، ری اسٹور اور ڈیمو موڈ
+## 8. Backup, Restore & Demo Mode / بیک اپ، ری اسٹور اور ڈیمو موڈ
 
 - **Load 14-Day Demo:** Found under **Masjid & Stats → Data, PWA & Backup Tools**. Populates 13 realistic days of Fajr check-ins so you can preview the 40-day grid and 14-day chart immediately.
 - **Export JSON:** Downloads a complete timestamped backup (`rijal-al-fajr-backup-YYYY-MM-DD.json`) of all IndexedDB stores.
@@ -160,7 +230,7 @@ Database Name: **`RijalAlFajrDB`** (Version `2`)
 
 ---
 
-## 8. Credits & Support / تیاری اور رابطہ
+## 9. Credits & Support / تیاری اور رابطہ
 
 <div align="center">
 
