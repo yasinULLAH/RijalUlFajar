@@ -379,6 +379,10 @@
                     <span id="heroLastThirdBadge" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/12 text-emerald-100 text-[10px] font-semibold">
                       🌙 Tahajjud --:--
                     </span>
+                    <button type="button" id="openEditTimingsBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold tap-btn">
+                      <i data-lucide="clock" class="w-3 h-3"></i>
+                      <span data-i18n="editTimingsBtn">Edit Timings</span>
+                    </button>
                   </div>
                   <div class="mt-2.5 text-xs text-emerald-100 font-medium" id="heroCountdownLabel" data-i18n="nextFajrIn">Next Fajr Jama'at in</div>
                   <div class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-0.5" id="heroCountdownClock">--:--:--</div>
@@ -508,6 +512,14 @@
               <input type="text" id="todayNoteInput" class="input-field text-xs" data-i18n-placeholder="notePlaceholder" placeholder="Optional reflection, Surah read, or Dua for today's Fajr..." />
             </div>
 
+            <div class="surface-soft p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold" data-i18n="fivePrayersTitle">5 Daily Prayers Tracker</span>
+                <span class="text-[11px] font-semibold" style="color: var(--brand-primary);" id="fivePrayersCountBadge">0 / 5</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5" id="dailyPrayersStrip"></div>
+            </div>
+
             <div class="flex flex-col sm:flex-row gap-2">
               <button type="button" id="saveTodayCheckinBtn" class="flex-1 primary-btn py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm tap-btn">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -596,10 +608,16 @@
               <p class="text-xs sm:text-sm font-medium mt-1 leading-relaxed" id="dailyHadithText">
                 "The two rak'ahs before the dawn (Fajr) prayer are better than this world and all that it contains." — Sahih Muslim
               </p>
-              <button type="button" id="nextHadithBtn" class="mt-2 text-[11px] font-bold flex items-center gap-1 tap-btn" style="color: var(--brand-primary);">
-                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                <span data-i18n="nextReminder">Next Reminder</span>
-              </button>
+              <div class="flex items-center gap-4 mt-2">
+                <button type="button" id="nextHadithBtn" class="text-[11px] font-bold flex items-center gap-1 tap-btn" style="color: var(--brand-primary);">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                  <span data-i18n="nextReminder">Next Reminder</span>
+                </button>
+                <button type="button" id="openRemindersModalBtn" class="text-[11px] font-bold flex items-center gap-1 tap-btn" style="color: var(--brand-gold);">
+                  <i data-lucide="plus-circle" class="w-3 h-3"></i>
+                  <span data-i18n="manageRemindersBtn">Add / Edit Reminders</span>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -780,7 +798,10 @@
                   <button type="button" data-adhkar-period="morning" class="aperiod-btn px-3 py-1.5 rounded-lg text-xs font-bold nav-pill-active tap-btn" data-i18n="adhkarMorning">☀️ Morning</button>
                   <button type="button" data-adhkar-period="evening" class="aperiod-btn px-3 py-1.5 rounded-lg text-xs font-bold tap-btn" style="color: var(--text-secondary);" data-i18n="adhkarEvening">🌙 Evening</button>
                 </div>
-                <button type="button" id="resetAdhkarBtn" class="surface-soft px-3 py-2 rounded-xl text-xs font-bold tap-btn shrink-0" data-i18n="resetBtn">Reset</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="openAddDhikrBtn" class="emerald-badge px-3 py-2 rounded-xl text-xs font-bold tap-btn" data-i18n="addDhikrBtn">+ Add Dhikr</button>
+                  <button type="button" id="resetAdhkarBtn" class="surface-soft px-3 py-2 rounded-xl text-xs font-bold tap-btn" data-i18n="resetBtn">Reset</button>
+                </div>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center justify-between text-xs font-bold mb-1.5">
@@ -1362,7 +1383,7 @@
   </div>
 
   <div id="mosqueModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="mosqueModal">
-    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
+    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-extrabold text-base" id="mosqueModalTitle">Add Local Masjid</h3>
         <button type="button" data-close-modal="mosqueModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
@@ -1387,6 +1408,28 @@
             <input type="time" id="mosqueIqamahInput" value="05:50" class="input-field" />
           </div>
         </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold mb-1" data-i18n="prayerDhuhr">Dhuhr</label>
+            <input type="time" id="mosqueDhuhrInput" class="input-field text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" data-i18n="prayerAsr">Asr</label>
+            <input type="time" id="mosqueAsrInput" class="input-field text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" data-i18n="prayerMaghrib">Maghrib</label>
+            <input type="time" id="mosqueMaghribInput" class="input-field text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" data-i18n="prayerIsha">Isha</label>
+            <input type="time" id="mosqueIshaInput" class="input-field text-xs" />
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] font-bold mb-1" data-i18n="prayerJumuah">Jumu'ah</label>
+            <input type="time" id="mosqueJumuahInput" class="input-field text-xs" />
+          </div>
+        </div>
         <div>
           <label class="block text-xs font-bold mb-1" data-i18n="masjidActivityLbl">Post-Fajr Activity</label>
           <input type="text" id="mosqueActivityInput" placeholder="e.g., Quran Halqa & Kids Treats" class="input-field" />
@@ -1397,6 +1440,79 @@
         </label>
         <button type="submit" class="w-full primary-btn py-3 rounded-2xl text-sm font-extrabold tap-btn" data-i18n="saveMasjidBtn">Save Masjid</button>
       </form>
+    </div>
+  </div>
+
+  <div id="prayerTimingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="prayerTimingsModal">
+    <div class="sheet-panel w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base" data-i18n="timingsModalTitle">Customize Prayer Timings</h3>
+          <p class="text-[11px]" style="color: var(--text-muted);" data-i18n="timingsModalSub">Set exact Masjid times or +/- minute adjustments for any prayer</p>
+        </div>
+        <button type="button" data-close-modal="prayerTimingsModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
+      </div>
+      <form id="prayerTimingsForm" class="space-y-3">
+        <div id="prayerTimingsRows" class="space-y-2"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="importMosqueTimingsBtn" class="surface-soft py-2.5 px-3 rounded-xl text-xs font-bold tap-btn" data-i18n="importMasjidTimingsBtn">Load Primary Masjid</button>
+          <button type="button" id="resetPrayerTimingsBtn" class="surface-soft py-2.5 px-3 rounded-xl text-xs font-bold text-rose-600 tap-btn" data-i18n="resetTimingsBtn">Reset to Auto</button>
+        </div>
+        <button type="submit" class="w-full primary-btn py-3 rounded-2xl text-sm font-extrabold tap-btn" data-i18n="saveTimingsBtn">Save Custom Timings</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adhkarModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="adhkarModal">
+    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base" id="adhkarModalTitle">Add Custom Dhikr</h3>
+        <button type="button" data-close-modal="adhkarModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
+      </div>
+      <form id="adhkarForm" class="space-y-3">
+        <input type="hidden" id="adhkarEditIdInput" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="adhkarPeriodLbl">Period</label>
+            <select id="adhkarPeriodInput" class="input-field">
+              <option value="morning">☀️ Morning</option>
+              <option value="evening">🌙 Evening</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="adhkarTargetLbl">Target Count</label>
+            <input type="number" id="adhkarTargetInput" min="1" max="1000" value="3" class="input-field" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" data-i18n="adhkarTitleInputLbl">Title</label>
+          <input type="text" id="adhkarTitleInput" required placeholder="e.g., Dua for Knowledge & Barakah" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" data-i18n="adhkarArabicLbl">Arabic Text</label>
+          <textarea id="adhkarArabicInput" rows="2" required dir="rtl" placeholder="اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً..." class="input-field font-arabic text-base"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" data-i18n="adhkarMeaningLbl">Translation / Note</label>
+          <input type="text" id="adhkarMeaningInput" placeholder="Meaning or virtue..." class="input-field" />
+        </div>
+        <button type="submit" class="w-full primary-btn py-3 rounded-2xl text-sm font-extrabold tap-btn" data-i18n="saveDhikrBtn">Save Dhikr</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="remindersModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" data-backdrop-close="remindersModal">
+    <div class="sheet-panel w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base" data-i18n="remindersModalTitle">Custom Fajr Reminders & Duas</h3>
+        <button type="button" data-close-modal="remindersModal" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center tap-btn">✕</button>
+      </div>
+      <form id="reminderForm" class="space-y-2.5">
+        <input type="hidden" id="reminderEditIdInput" />
+        <textarea id="reminderTextInput" rows="2" required class="input-field text-xs" placeholder="Add a Hadith, Quran Ayah, or personal Fajr intention..."></textarea>
+        <button type="submit" class="w-full primary-btn py-2.5 rounded-xl text-xs font-extrabold tap-btn" id="reminderSaveBtn" data-i18n="saveReminderBtn">Add Reminder</button>
+      </form>
+      <div id="customRemindersList" class="space-y-2 text-xs"></div>
     </div>
   </div>
 
@@ -1482,10 +1598,16 @@
             <input type="checkbox" id="setUseMasjidIqamah" class="w-4 h-4 accent-emerald-700" />
           </label>
         </div>
-        <button type="button" id="detectGpsBtn" class="w-full surface-soft py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
-          <i data-lucide="locate-fixed" class="w-4 h-4"></i>
-          <span data-i18n="detectGpsBtn">Use My Device GPS Location</span>
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" id="detectGpsBtn" class="w-full surface-soft py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+            <span data-i18n="detectGpsBtn">Use My Device GPS Location</span>
+          </button>
+          <button type="button" id="openTimingsFromSettingsBtn" class="w-full emerald-badge py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 tap-btn">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span data-i18n="editTimingsBtn">Edit Individual Prayer Timings</span>
+          </button>
+        </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold mb-1" data-i18n="themeLbl">Theme</label>
@@ -2136,7 +2258,25 @@
           cancelBtn: 'Cancel', yesResetBtn: 'Yes, Reset',
           toastPwaInstalled: 'Alhamdulillah! Rijal al-Fajr installed as PWA 🕌',
           toastFajrLogged: 'Alhamdulillah! Fajr logged & squad synced 🕌',
-          toastFajrCleared: "Today's Fajr log cleared"
+          toastFajrCleared: "Today's Fajr log cleared",
+          editTimingsBtn: 'Edit Timings',
+          fivePrayersTitle: '5 Daily Prayers Tracker',
+          manageRemindersBtn: 'Add / Edit Reminders',
+          addDhikrBtn: '+ Add Dhikr',
+          prayerJumuah: "Jumu'ah",
+          timingsModalTitle: 'Customize Prayer Timings',
+          timingsModalSub: 'Set exact Masjid times or +/- minute adjustments for any prayer',
+          importMasjidTimingsBtn: 'Load Primary Masjid',
+          resetTimingsBtn: 'Reset to Auto',
+          saveTimingsBtn: 'Save Custom Timings',
+          adhkarPeriodLbl: 'Period',
+          adhkarTargetLbl: 'Target Count',
+          adhkarTitleInputLbl: 'Title',
+          adhkarArabicLbl: 'Arabic Text',
+          adhkarMeaningLbl: 'Translation / Note',
+          saveDhikrBtn: 'Save Dhikr',
+          remindersModalTitle: 'Custom Fajr Reminders & Duas',
+          saveReminderBtn: 'Add Reminder'
         },
         ur: {
           appTitle: 'رجال الفجر',
@@ -2224,7 +2364,25 @@
           cancelBtn: 'منسوخ', yesResetBtn: 'جی ہاں، صاف کریں',
           toastPwaInstalled: 'الحمدللہ! رجال الفجر انسٹال ہو گئی 🕌',
           toastFajrLogged: 'الحمدللہ! آج کی فجر محفوظ ہو گئی 🕌',
-          toastFajrCleared: 'آج کا ریکارڈ ہٹا دیا گیا'
+          toastFajrCleared: 'آج کا ریکارڈ ہٹا دیا گیا',
+          editTimingsBtn: 'اوقات میں ترمیم',
+          fivePrayersTitle: 'پانچ وقت کی نمازوں کا ٹریکر',
+          manageRemindersBtn: 'تذکیر شامل / ترمیم کریں',
+          addDhikrBtn: '+ نیا ذکر شامل کریں',
+          prayerJumuah: 'جمعہ',
+          timingsModalTitle: 'نماز کے اوقات میں ترمیم کریں',
+          timingsModalSub: 'کسی بھی نماز کا درست وقت یا منٹوں کی کمی بیشی مقرر کریں',
+          importMasjidTimingsBtn: 'مرکزی مسجد کے اوقات لوڈ کریں',
+          resetTimingsBtn: 'خودکار اوقات پر واپس لائیں',
+          saveTimingsBtn: 'اوقات محفوظ کریں',
+          adhkarPeriodLbl: 'وقت',
+          adhkarTargetLbl: 'تعداد',
+          adhkarTitleInputLbl: 'عنوان',
+          adhkarArabicLbl: 'عربی عبارت',
+          adhkarMeaningLbl: 'ترجمہ / نوٹ',
+          saveDhikrBtn: 'ذکر محفوظ کریں',
+          remindersModalTitle: 'ذاتی فجر تذکیر اور دعائیں',
+          saveReminderBtn: 'تذکیر محفوظ کریں'
         },
         ar: {
           appTitle: 'رجال الفجر',
@@ -2312,7 +2470,25 @@
           cancelBtn: 'إلغاء', yesResetBtn: 'نعم، امسح',
           toastPwaInstalled: 'الحمد لله! تم تثبيت التطبيق بنجاح 🕌',
           toastFajrLogged: 'الحمد لله! تم تسجيل صلاة الفجر ومزامنة الرفقاء 🕌',
-          toastFajrCleared: 'تم مسح سجل اليوم'
+          toastFajrCleared: 'تم مسح سجل اليوم',
+          editTimingsBtn: 'تعديل المواقيت',
+          fivePrayersTitle: 'متابعة الصلوات الخمس اليوم',
+          manageRemindersBtn: 'إضافة / تعديل التذكير',
+          addDhikrBtn: '+ إضافة ذكر',
+          prayerJumuah: 'الجمعة',
+          timingsModalTitle: 'تخصيص مواقيت الصلاة',
+          timingsModalSub: 'حدّد وقتاً مخصصاً أو فرق الدقائق لكل صلاة',
+          importMasjidTimingsBtn: 'استيراد من المسجد الرئيسي',
+          resetTimingsBtn: 'إعادة للحساب التلقائي',
+          saveTimingsBtn: 'حفظ المواقيت',
+          adhkarPeriodLbl: 'الفترة',
+          adhkarTargetLbl: 'العدد المطلوب',
+          adhkarTitleInputLbl: 'العنوان',
+          adhkarArabicLbl: 'النص العربي',
+          adhkarMeaningLbl: 'الشرح / الفضل',
+          saveDhikrBtn: 'حفظ الذكر',
+          remindersModalTitle: 'أذكار وتذكيرات الفجر المخصصة',
+          saveReminderBtn: 'حفظ التذكير'
         }
       };
 
@@ -2518,7 +2694,11 @@
           tasbihSessionCount: 0,
           tasbihPreset: 'subhanallah|33',
           tasbihSound: true,
-          tasbihHaptic: true
+          tasbihHaptic: true,
+          prayerOverrides: {},
+          prayerOffsets: {},
+          customAdhkar: [],
+          customHadiths: []
         },
         checkins: {},
         circle: [],
@@ -2537,7 +2717,8 @@
           ishraqDone: false,
           quranPages: 2,
           companionIds: [],
-          note: ''
+          note: '',
+          dailyPrayers: { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
         },
         prayerTimes: null,
         tomorrowPrayerTimes: null,
@@ -2729,7 +2910,8 @@
             ishraqDone: !!state.checkins[today].ishraqDone,
             quranPages: Number(state.checkins[today].quranPages) || 0,
             companionIds: Array.isArray(state.checkins[today].companionIds) ? [...state.checkins[today].companionIds] : [],
-            note: state.checkins[today].note || ''
+            note: state.checkins[today].note || '',
+            dailyPrayers: state.checkins[today].dailyPrayers || { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
           };
         } else {
           state.draftCheckin = {
@@ -2740,7 +2922,8 @@
             ishraqDone: false,
             quranPages: 2,
             companionIds: [],
-            note: ''
+            note: '',
+            dailyPrayers: { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
           };
         }
 
@@ -2782,7 +2965,8 @@
             ishraqDone: false,
             quranPages: 2,
             companionIds: [],
-            note: ''
+            note: '',
+            dailyPrayers: { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
           };
         }
         renderAll();
@@ -2841,7 +3025,7 @@
         const headerTitle = document.getElementById('headerTitle');
         if (headerTitle) headerTitle.textContent = t('appTitle');
 
-        const hadithList = HADITHS[lang] || HADITHS.en;
+        const hadithList = getAllHadiths();
         const hText = document.getElementById('dailyHadithText');
         if (hText) hText.textContent = hadithList[state.hadithIdx % hadithList.length];
 
@@ -2868,6 +3052,53 @@
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
+      function getAllHadiths() {
+        const lang = state.profile.lang || 'en';
+        const base = HADITHS[lang] || HADITHS.en;
+        const custom = Array.isArray(state.profile.customHadiths) ? state.profile.customHadiths.map(h => h.text).filter(Boolean) : [];
+        return [...base, ...custom];
+      }
+
+      function getAdhkarList(period) {
+        const base = ADHKAR_DATA[period] || ADHKAR_DATA.morning;
+        const custom = Array.isArray(state.profile.customAdhkar)
+          ? state.profile.customAdhkar.filter(a => a.period === period).map(a => ({ ...a, isCustom: true }))
+          : [];
+        return [...base, ...custom];
+      }
+
+      function applyPrayerOverrides(pt, primaryMosque) {
+        const keys = ['fajr', 'jamaat', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+        const overrides = state.profile.prayerOverrides || {};
+        const offsets = state.profile.prayerOffsets || {};
+        const masjidMap = {
+          fajr: primaryMosque?.fajrAdhan,
+          jamaat: primaryMosque?.fajrIqamah,
+          dhuhr: primaryMosque?.dhuhrTime,
+          asr: primaryMosque?.asrTime,
+          maghrib: primaryMosque?.maghribTime,
+          isha: primaryMosque?.ishaTime
+        };
+        let hasCustom = false;
+        keys.forEach(k => {
+          const ov = overrides[k];
+          const off = Number(offsets[k]) || 0;
+          if (ov && parseHHMMToMin(ov) !== null) {
+            pt[k] = formatMinObj(parseHHMMToMin(ov));
+            hasCustom = true;
+          } else if (state.profile.useMasjidIqamah && masjidMap[k] && parseHHMMToMin(masjidMap[k]) !== null) {
+            pt[k] = formatMinObj(parseHHMMToMin(masjidMap[k]));
+          } else if (off !== 0) {
+            pt[k] = formatMinObj(pt[k].totalMin + off);
+            hasCustom = true;
+          }
+        });
+        const nightDur = ((pt.fajr.totalMin - pt.maghrib.totalMin) % 1440 + 1440) % 1440;
+        pt.lastThird = formatMinObj(pt.maghrib.totalMin + (nightDur * 2) / 3);
+        pt.hasCustomOverrides = hasCustom;
+        return pt;
+      }
+
       function renderPrayerHero() {
         const now = new Date();
         const tomorrow = new Date(now);
@@ -2879,7 +3110,7 @@
         const primaryMosque = state.mosques.find(m => m.isPrimary) || state.mosques[0];
         const masjidIqamah = (state.profile.useMasjidIqamah && primaryMosque?.fajrIqamah) ? primaryMosque.fajrIqamah : null;
 
-        state.prayerTimes = calculatePrayerTimes(
+        state.prayerTimes = applyPrayerOverrides(calculatePrayerTimes(
           now,
           state.profile.lat,
           state.profile.lng,
@@ -2888,8 +3119,8 @@
           activeTz,
           state.profile.asrMethod || 'hanafi',
           masjidIqamah
-        );
-        state.tomorrowPrayerTimes = calculatePrayerTimes(
+        ), primaryMosque);
+        state.tomorrowPrayerTimes = applyPrayerOverrides(calculatePrayerTimes(
           tomorrow,
           state.profile.lat,
           state.profile.lng,
@@ -2898,7 +3129,7 @@
           activeTz,
           state.profile.asrMethod || 'hanafi',
           masjidIqamah
-        );
+        ), primaryMosque);
 
         const pt = state.prayerTimes;
         if (state.profile.alarmAutoSync) {
@@ -2909,7 +3140,9 @@
         document.getElementById('heroLocationLabel').textContent = state.profile.cityName || 'Custom Location';
         const srcBadge = document.getElementById('heroIqamahSourceBadge');
         if (srcBadge) {
-          srcBadge.textContent = pt.usingMasjidIqamah ? `🕌 ${primaryMosque.name}` : `⏱ Auto +${state.profile.jamaatOffset || 25}m`;
+          srcBadge.textContent = pt.hasCustomOverrides
+            ? '✏️ Custom Timings'
+            : (pt.usingMasjidIqamah ? `🕌 ${primaryMosque.name}` : `⏱ Auto +${state.profile.jamaatOffset || 25}m`);
         }
         const ltBadge = document.getElementById('heroLastThirdBadge');
         if (ltBadge && pt.lastThird) ltBadge.textContent = `🌙 Tahajjud ${pt.lastThird.h12}`;
@@ -3064,9 +3297,30 @@
         const awakeOrMasjid = state.circle.filter(m => m.statusToday === 'awake' || m.statusToday === 'masjid').length;
         document.getElementById('qaWakeSub').textContent = `${awakeOrMasjid}/${state.circle.length} ready`;
 
-        const morningList = ADHKAR_DATA.morning;
+        const morningList = getAdhkarList('morning');
         const adhkarDoneCount = morningList.filter(a => (state.adhkarCounts.morning[a.id] || 0) >= a.target).length;
         document.getElementById('qaAdhkarSub').textContent = `${adhkarDoneCount}/${morningList.length} • ${state.tasbihTodayCount} dhikr`;
+
+        const dp = state.draftCheckin.dailyPrayers || { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' };
+        const fajrDone = !!(saved && saved.prayedFajr);
+        const dpSlots = [
+          { key: 'fajr', label: t('fajrAdhan'), state: fajrDone ? (saved.prayerType?.startsWith('masjid') ? 'masjid' : 'home') : 'none', locked: true },
+          { key: 'dhuhr', label: t('prayerDhuhr'), state: dp.dhuhr || 'none' },
+          { key: 'asr', label: t('prayerAsr'), state: dp.asr || 'none' },
+          { key: 'maghrib', label: t('prayerMaghrib'), state: dp.maghrib || 'none' },
+          { key: 'isha', label: t('prayerIsha'), state: dp.isha || 'none' }
+        ];
+        const doneCount = dpSlots.filter(s => s.state !== 'none').length;
+        const dpBadge = document.getElementById('fivePrayersCountBadge');
+        if (dpBadge) dpBadge.textContent = `${doneCount} / 5`;
+        const dpWrap = document.getElementById('dailyPrayersStrip');
+        if (dpWrap) {
+          dpWrap.innerHTML = dpSlots.map(s => {
+            const icon = s.state === 'masjid' ? '🕌' : s.state === 'home' ? '🏠' : '○';
+            const cls = s.state === 'masjid' ? 'emerald-badge' : s.state === 'home' ? 'gold-badge' : 'surface-card';
+            return `<button type="button" ${s.locked ? '' : `data-toggle-daily-prayer="${s.key}"`} class="${cls} py-2 px-1 rounded-xl text-center tap-btn border" style="border-color: var(--border-subtle);"><div class="text-xs">${icon}</div><div class="text-[10px] font-bold truncate">${s.label}</div></button>`;
+          }).join('');
+        }
 
         render40DayGrid();
       }
@@ -3426,7 +3680,7 @@
 
       function renderAdhkar() {
         const period = state.adhkarPeriod || 'morning';
-        const list = ADHKAR_DATA[period] || ADHKAR_DATA.morning;
+        const list = getAdhkarList(period);
         const counts = state.adhkarCounts[period] || {};
         const lang = state.profile.lang || 'en';
 
@@ -3443,16 +3697,19 @@
           const count = Number(counts[item.id] || 0);
           const done = count >= item.target;
           if (done) completed++;
-          const desc = lang === 'ur' ? item.urdu : (lang === 'ar' ? item.ar : item.meaning);
+          const desc = lang === 'ur' ? (item.urdu || item.meaning) : (lang === 'ar' ? (item.ar || item.meaning) : item.meaning);
           return `
             <div class="surface-card adhkar-card ${done ? 'is-done' : ''} p-4 space-y-2.5">
               <div class="flex items-start justify-between gap-2">
-                <div class="font-extrabold text-xs sm:text-sm">${item.title}</div>
-                <span class="${done ? 'emerald-badge' : 'gold-badge'} px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0">${count} / ${item.target}</span>
+                <div class="font-extrabold text-xs sm:text-sm">${escapeHtml(item.title)}</div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="${done ? 'emerald-badge' : 'gold-badge'} px-2.5 py-0.5 rounded-full text-[11px] font-bold">${count} / ${item.target}</span>
+                  ${item.isCustom ? `<button type="button" data-edit-dhikr="${escapeHtml(item.id)}" class="w-6 h-6 rounded-lg surface-soft flex items-center justify-center text-[11px] tap-btn" title="Edit">✏️</button><button type="button" data-delete-dhikr="${escapeHtml(item.id)}" class="w-6 h-6 rounded-lg surface-soft text-rose-500 flex items-center justify-center text-[11px] font-bold tap-btn" title="Delete">✕</button>` : ''}
+                </div>
               </div>
-              <div class="font-arabic text-right text-lg sm:text-xl leading-loose whitespace-pre-line" dir="rtl" style="color: var(--text-primary);">${item.arabic}</div>
-              <div class="text-xs" style="color: var(--text-secondary);">${desc}</div>
-              <button type="button" data-tap-dhikr="${item.id}" class="w-full py-2.5 rounded-xl text-xs font-extrabold tap-btn ${done ? 'emerald-badge' : 'primary-btn'}">
+              <div class="font-arabic text-right text-lg sm:text-xl leading-loose whitespace-pre-line" dir="rtl" style="color: var(--text-primary);">${escapeHtml(item.arabic)}</div>
+              ${desc ? `<div class="text-xs" style="color: var(--text-secondary);">${escapeHtml(desc)}</div>` : ''}
+              <button type="button" data-tap-dhikr="${escapeHtml(item.id)}" class="w-full py-2.5 rounded-xl text-xs font-extrabold tap-btn ${done ? 'emerald-badge' : 'primary-btn'}">
                 ${done ? '✓ Completed (Tap to Recite Again)' : `Tap to Count (${item.target - count} left)`}
               </button>
             </div>`;
@@ -3679,7 +3936,7 @@
                   ${m.isPrimary ? '<span class="emerald-badge px-2 py-0.5 rounded-full text-[10px] font-bold">Primary</span>' : ''}
                   ${m.hasKidsCircle ? '<span class="gold-badge px-2 py-0.5 rounded-full text-[10px] font-bold">Kids Circle</span>' : ''}
                 </div>
-                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">📍 ${escapeHtml(m.area)} • Adhan ${m.fajrAdhan} • Jama'at ${m.fajrIqamah}</div>
+                <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">📍 ${escapeHtml(m.area)} • Fajr ${m.fajrAdhan} / ${m.fajrIqamah}${m.dhuhrTime ? ` • Dhuhr ${m.dhuhrTime}` : ''}${m.asrTime ? ` • Asr ${m.asrTime}` : ''}${m.maghribTime ? ` • Maghrib ${m.maghribTime}` : ''}${m.ishaTime ? ` • Isha ${m.ishaTime}` : ''}${m.jumuahTime ? ` • Jumu'ah ${m.jumuahTime}` : ''}</div>
                 ${m.postFajrActivity ? `<div class="text-[11px] mt-1 font-medium" style="color: var(--brand-primary);">✨ ${escapeHtml(m.postFajrActivity)}</div>` : ''}
               </div>
               <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
@@ -3847,8 +4104,90 @@
         }
       }
 
+      function openPrayerTimingsModal() {
+        const rowsEl = document.getElementById('prayerTimingsRows');
+        if (!rowsEl) return;
+        const activePreset = CITY_PRESETS[state.profile.cityPreset];
+        const activeTz = (typeof state.profile.tz === 'number' && Number.isFinite(state.profile.tz))
+          ? state.profile.tz
+          : (activePreset ? activePreset.tz : Math.round(state.profile.lng / 15));
+        const basePt = calculatePrayerTimes(
+          new Date(),
+          state.profile.lat,
+          state.profile.lng,
+          state.profile.calcMethod,
+          state.profile.jamaatOffset,
+          activeTz,
+          state.profile.asrMethod || 'hanafi',
+          null
+        );
+        const overrides = state.profile.prayerOverrides || {};
+        const offsets = state.profile.prayerOffsets || {};
+        const slots = [
+          { key: 'fajr', label: t('fajrAdhan') },
+          { key: 'jamaat', label: t('fajrJamaat') },
+          { key: 'sunrise', label: t('sunrise') },
+          { key: 'dhuhr', label: t('prayerDhuhr') },
+          { key: 'asr', label: t('prayerAsr') },
+          { key: 'maghrib', label: t('prayerMaghrib') },
+          { key: 'isha', label: t('prayerIsha') }
+        ];
+        rowsEl.innerHTML = slots.map(s => `
+          <div class="surface-soft p-2.5 grid grid-cols-12 items-center gap-2">
+            <div class="col-span-4 min-w-0">
+              <div class="text-xs font-extrabold truncate">${s.label}</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">Auto: ${basePt[s.key].h12}</div>
+            </div>
+            <div class="col-span-5">
+              <input type="time" data-pt-override="${s.key}" value="${overrides[s.key] || ''}" class="input-field text-xs py-1.5" />
+            </div>
+            <div class="col-span-3">
+              <input type="number" data-pt-offset="${s.key}" value="${offsets[s.key] || 0}" min="-120" max="120" class="input-field text-xs py-1.5 text-center" placeholder="±m" title="Minute offset" />
+            </div>
+          </div>`).join('');
+        openModal('prayerTimingsModal');
+      }
+
+      function openAdhkarModal(editId = null) {
+        document.getElementById('adhkarForm').reset();
+        document.getElementById('adhkarEditIdInput').value = editId || '';
+        const list = Array.isArray(state.profile.customAdhkar) ? state.profile.customAdhkar : [];
+        const existing = editId ? list.find(a => a.id === editId) : null;
+        if (existing) {
+          document.getElementById('adhkarModalTitle').textContent = 'Edit Custom Dhikr';
+          document.getElementById('adhkarPeriodInput').value = existing.period || 'morning';
+          document.getElementById('adhkarTargetInput').value = String(existing.target || 3);
+          document.getElementById('adhkarTitleInput').value = existing.title || '';
+          document.getElementById('adhkarArabicInput').value = existing.arabic || '';
+          document.getElementById('adhkarMeaningInput').value = existing.meaning || '';
+        } else {
+          document.getElementById('adhkarModalTitle').textContent = 'Add Custom Dhikr';
+          document.getElementById('adhkarPeriodInput').value = state.adhkarPeriod || 'morning';
+          document.getElementById('adhkarTargetInput').value = '3';
+        }
+        openModal('adhkarModal');
+      }
+
+      function renderCustomRemindersList() {
+        const el = document.getElementById('customRemindersList');
+        if (!el) return;
+        const list = Array.isArray(state.profile.customHadiths) ? state.profile.customHadiths : [];
+        if (list.length === 0) {
+          el.innerHTML = `<div style="color: var(--text-muted);">No custom reminders yet. Add your favorite Ayah, Hadith, or Dua above.</div>`;
+          return;
+        }
+        el.innerHTML = list.map(r => `
+          <div class="surface-soft p-2.5 flex items-start justify-between gap-2">
+            <div class="flex-1 leading-relaxed">${escapeHtml(r.text)}</div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-edit-reminder="${escapeHtml(r.id)}" class="px-1.5 py-0.5 rounded bg-white/10 tap-btn">✏️</button>
+              <button type="button" data-delete-reminder="${escapeHtml(r.id)}" class="px-1.5 py-0.5 rounded text-rose-500 font-bold tap-btn">✕</button>
+            </div>
+          </div>`).join('');
+      }
+
       window.__rijalHandleBack = function () {
-        const modalIds = ['dayLogModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'];
+        const modalIds = ['dayLogModal', 'prayerTimingsModal', 'adhkarModal', 'remindersModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'];
         for (const id of modalIds) {
           const el = document.getElementById(id);
           if (el && !el.classList.contains('hidden')) {
@@ -3885,7 +4224,7 @@
         });
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            ['dayLogModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'].forEach(closeModal);
+            ['dayLogModal', 'prayerTimingsModal', 'adhkarModal', 'remindersModal', 'pwaModal', 'memberModal', 'rewardModal', 'mosqueModal', 'settingsModal', 'resetConfirmModal'].forEach(closeModal);
           }
         });
 
@@ -4038,6 +4377,7 @@
             quranPages: Math.max(0, Number(state.draftCheckin.quranPages) || 0),
             companionIds: newCompIds,
             note: (state.draftCheckin.note || '').trim(),
+            dailyPrayers: state.draftCheckin.dailyPrayers || { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' },
             timestamp: Date.now()
           };
           await dbLayer.put('checkins', record);
@@ -4094,10 +4434,74 @@
             ishraqDone: false,
             quranPages: 2,
             companionIds: [],
-            note: ''
+            note: '',
+            dailyPrayers: { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
           };
           renderAll();
           showToast(t('toastFajrCleared'));
+        });
+
+        document.getElementById('dailyPrayersStrip').addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-toggle-daily-prayer]');
+          if (!btn) return;
+          const key = btn.getAttribute('data-toggle-daily-prayer');
+          if (!state.draftCheckin.dailyPrayers) state.draftCheckin.dailyPrayers = { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' };
+          const order = ['none', 'masjid', 'home'];
+          const cur = state.draftCheckin.dailyPrayers[key] || 'none';
+          state.draftCheckin.dailyPrayers[key] = order[(order.indexOf(cur) + 1) % order.length];
+          const today = getTodayStr();
+          if (state.checkins[today]) {
+            state.checkins[today].dailyPrayers = { ...state.draftCheckin.dailyPrayers };
+            await dbLayer.put('checkins', state.checkins[today]);
+          }
+          renderTodayCheckin();
+        });
+
+        document.getElementById('openEditTimingsBtn').addEventListener('click', openPrayerTimingsModal);
+        document.getElementById('openTimingsFromSettingsBtn').addEventListener('click', () => {
+          closeModal('settingsModal');
+          openPrayerTimingsModal();
+        });
+
+        document.getElementById('prayerTimingsForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const overrides = {};
+          const offsets = {};
+          document.querySelectorAll('[data-pt-override]').forEach(inp => {
+            const k = inp.getAttribute('data-pt-override');
+            if (inp.value) overrides[k] = inp.value;
+          });
+          document.querySelectorAll('[data-pt-offset]').forEach(inp => {
+            const k = inp.getAttribute('data-pt-offset');
+            const v = parseInt(inp.value, 10) || 0;
+            if (v !== 0) offsets[k] = v;
+          });
+          state.profile.prayerOverrides = overrides;
+          state.profile.prayerOffsets = offsets;
+          await dbLayer.put('profile', state.profile);
+          closeModal('prayerTimingsModal');
+          renderAll();
+          showToast('Prayer timings updated!');
+        });
+
+        document.getElementById('importMosqueTimingsBtn').addEventListener('click', () => {
+          const m = state.mosques.find(x => x.isPrimary) || state.mosques[0];
+          if (!m) { showToast('No local Masjid saved yet'); return; }
+          const map = { fajr: m.fajrAdhan, jamaat: m.fajrIqamah, dhuhr: m.dhuhrTime, asr: m.asrTime, maghrib: m.maghribTime, isha: m.ishaTime };
+          Object.entries(map).forEach(([k, val]) => {
+            const inp = document.querySelector(`[data-pt-override="${k}"]`);
+            if (inp && val) inp.value = val;
+          });
+          showToast(`Loaded timings from ${m.name}`);
+        });
+
+        document.getElementById('resetPrayerTimingsBtn').addEventListener('click', async () => {
+          state.profile.prayerOverrides = {};
+          state.profile.prayerOffsets = {};
+          await dbLayer.put('profile', state.profile);
+          closeModal('prayerTimingsModal');
+          renderAll();
+          showToast('Reset all prayer timings to Auto');
         });
 
         document.getElementById('challenge40Grid').addEventListener('click', (e) => {
@@ -4181,9 +4585,59 @@
         });
 
         document.getElementById('nextHadithBtn').addEventListener('click', () => {
-          const list = HADITHS[state.profile.lang || 'en'] || HADITHS.en;
+          const list = getAllHadiths();
           state.hadithIdx = (state.hadithIdx + 1) % list.length;
           document.getElementById('dailyHadithText').textContent = list[state.hadithIdx];
+        });
+
+        document.getElementById('openRemindersModalBtn').addEventListener('click', () => {
+          document.getElementById('reminderForm').reset();
+          document.getElementById('reminderEditIdInput').value = '';
+          document.getElementById('reminderSaveBtn').textContent = t('saveReminderBtn');
+          renderCustomRemindersList();
+          openModal('remindersModal');
+        });
+
+        document.getElementById('reminderForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const text = document.getElementById('reminderTextInput').value.trim();
+          if (!text) return;
+          if (!Array.isArray(state.profile.customHadiths)) state.profile.customHadiths = [];
+          const editId = document.getElementById('reminderEditIdInput').value;
+          if (editId) {
+            const item = state.profile.customHadiths.find(x => x.id === editId);
+            if (item) item.text = text;
+          } else {
+            state.profile.customHadiths.push({ id: 'rem_' + Date.now(), text });
+          }
+          await dbLayer.put('profile', state.profile);
+          document.getElementById('reminderForm').reset();
+          document.getElementById('reminderEditIdInput').value = '';
+          document.getElementById('reminderSaveBtn').textContent = t('saveReminderBtn');
+          renderCustomRemindersList();
+          applyThemeAndLang();
+          showToast('Reminder saved!');
+        });
+
+        document.getElementById('customRemindersList').addEventListener('click', async (e) => {
+          const editBtn = e.target.closest('[data-edit-reminder]');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-edit-reminder');
+            const item = (state.profile.customHadiths || []).find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('reminderEditIdInput').value = item.id;
+            document.getElementById('reminderTextInput').value = item.text;
+            document.getElementById('reminderSaveBtn').textContent = 'Update Reminder';
+            return;
+          }
+          const delBtn = e.target.closest('[data-delete-reminder]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-delete-reminder');
+            state.profile.customHadiths = (state.profile.customHadiths || []).filter(x => x.id !== id);
+            await dbLayer.put('profile', state.profile);
+            renderCustomRemindersList();
+            applyThemeAndLang();
+          }
         });
 
         document.getElementById('saveMeetupBtn').addEventListener('click', async () => {
@@ -4498,17 +4952,64 @@
           });
         });
 
+        document.getElementById('openAddDhikrBtn').addEventListener('click', () => openAdhkarModal());
+
+        document.getElementById('adhkarForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = document.getElementById('adhkarTitleInput').value.trim();
+          const arabic = document.getElementById('adhkarArabicInput').value.trim();
+          if (!title || !arabic) { showToast('Please enter title and Arabic text'); return; }
+          if (!Array.isArray(state.profile.customAdhkar)) state.profile.customAdhkar = [];
+          const editId = document.getElementById('adhkarEditIdInput').value;
+          const period = document.getElementById('adhkarPeriodInput').value || 'morning';
+          const target = Math.max(1, parseInt(document.getElementById('adhkarTargetInput').value, 10) || 3);
+          const meaning = document.getElementById('adhkarMeaningInput').value.trim();
+          if (editId) {
+            const item = state.profile.customAdhkar.find(a => a.id === editId);
+            if (item) {
+              item.period = period;
+              item.target = target;
+              item.title = title;
+              item.arabic = arabic;
+              item.meaning = meaning;
+            }
+          } else {
+            state.profile.customAdhkar.push({ id: 'cdh_' + Date.now(), period, target, title, arabic, meaning });
+          }
+          await dbLayer.put('profile', state.profile);
+          state.adhkarPeriod = period;
+          closeModal('adhkarModal');
+          renderAdhkar();
+          renderTodayCheckin();
+          showToast('Custom Dhikr saved!');
+        });
+
         document.getElementById('adhkarListContainer').addEventListener('click', async (e) => {
+          const editBtn = e.target.closest('[data-edit-dhikr]');
+          if (editBtn) {
+            openAdhkarModal(editBtn.getAttribute('data-edit-dhikr'));
+            return;
+          }
+          const delBtn = e.target.closest('[data-delete-dhikr]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-delete-dhikr');
+            state.profile.customAdhkar = (state.profile.customAdhkar || []).filter(a => a.id !== id);
+            await dbLayer.put('profile', state.profile);
+            renderAdhkar();
+            renderTodayCheckin();
+            showToast('Custom Dhikr removed');
+            return;
+          }
           const btn = e.target.closest('[data-tap-dhikr]');
           if (!btn) return;
           const id = btn.getAttribute('data-tap-dhikr');
           const period = state.adhkarPeriod || 'morning';
           state.adhkarCounts[period][id] = (state.adhkarCounts[period][id] || 0) + 1;
           await dbLayer.put('adhkarProgress', { date: getTodayStr(), morning: state.adhkarCounts.morning, evening: state.adhkarCounts.evening });
-          const list = ADHKAR_DATA[period];
+          const list = getAdhkarList(period);
           const item = list.find(x => x.id === id);
           if (item && state.adhkarCounts[period][id] === item.target) playTone('chime');
-          if (period === 'morning' && ADHKAR_DATA.morning.every(a => (state.adhkarCounts.morning[a.id] || 0) >= a.target)) {
+          if (period === 'morning' && list.every(a => (state.adhkarCounts.morning[a.id] || 0) >= a.target)) {
             state.draftCheckin.adhkarDone = true;
           }
           renderAdhkar();
@@ -4798,6 +5299,11 @@
               existing.area = area;
               existing.fajrAdhan = document.getElementById('mosqueAdhanInput').value;
               existing.fajrIqamah = document.getElementById('mosqueIqamahInput').value;
+              existing.dhuhrTime = document.getElementById('mosqueDhuhrInput').value;
+              existing.asrTime = document.getElementById('mosqueAsrInput').value;
+              existing.maghribTime = document.getElementById('mosqueMaghribInput').value;
+              existing.ishaTime = document.getElementById('mosqueIshaInput').value;
+              existing.jumuahTime = document.getElementById('mosqueJumuahInput').value;
               existing.postFajrActivity = document.getElementById('mosqueActivityInput').value.trim();
               existing.hasKidsCircle = document.getElementById('mosqueKidsCircleInput').checked;
               await dbLayer.put('mosques', existing);
@@ -4812,6 +5318,11 @@
             area,
             fajrAdhan: document.getElementById('mosqueAdhanInput').value,
             fajrIqamah: document.getElementById('mosqueIqamahInput').value,
+            dhuhrTime: document.getElementById('mosqueDhuhrInput').value,
+            asrTime: document.getElementById('mosqueAsrInput').value,
+            maghribTime: document.getElementById('mosqueMaghribInput').value,
+            ishaTime: document.getElementById('mosqueIshaInput').value,
+            jumuahTime: document.getElementById('mosqueJumuahInput').value,
             postFajrActivity: document.getElementById('mosqueActivityInput').value.trim(),
             hasKidsCircle: document.getElementById('mosqueKidsCircleInput').checked,
             isPrimary: state.mosques.length === 0
@@ -4853,6 +5364,11 @@
             document.getElementById('mosqueAreaInput').value = m.area || '';
             document.getElementById('mosqueAdhanInput').value = m.fajrAdhan || '05:25';
             document.getElementById('mosqueIqamahInput').value = m.fajrIqamah || '05:50';
+            document.getElementById('mosqueDhuhrInput').value = m.dhuhrTime || '';
+            document.getElementById('mosqueAsrInput').value = m.asrTime || '';
+            document.getElementById('mosqueMaghribInput').value = m.maghribTime || '';
+            document.getElementById('mosqueIshaInput').value = m.ishaTime || '';
+            document.getElementById('mosqueJumuahInput').value = m.jumuahTime || '';
             document.getElementById('mosqueActivityInput').value = m.postFajrActivity || '';
             document.getElementById('mosqueKidsCircleInput').checked = !!m.hasKidsCircle;
             openModal('mosqueModal');
@@ -4970,6 +5486,10 @@
           state.tasbihTodayCount = 0;
           state.profile.lifetimeTasbih = 0;
           state.profile.tasbihSessionCount = 0;
+          state.profile.prayerOverrides = {};
+          state.profile.prayerOffsets = {};
+          state.profile.customAdhkar = [];
+          state.profile.customHadiths = [];
           state.draftCheckin = {
             prayerType: 'masjid-jamaat',
             takbirUla: true,
@@ -4978,7 +5498,8 @@
             ishraqDone: false,
             quranPages: 2,
             companionIds: [],
-            note: ''
+            note: '',
+            dailyPrayers: { dhuhr: 'none', asr: 'none', maghrib: 'none', isha: 'none' }
           };
           await seedIfEmpty();
           await loadAllFromDB();
