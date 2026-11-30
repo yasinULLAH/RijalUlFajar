@@ -82,14 +82,14 @@ function createWindow() {
 
   // The app is entirely local: anything with an external URL goes to the browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:/i.test(url)) shell.openExternal(url);
+    if (/^(https?|tel|sms|mailto):/i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
 
   win.webContents.on('will-navigate', (event, url) => {
     if (!url.startsWith(`${APP_SCHEME}://`)) {
       event.preventDefault();
-      if (/^https?:/i.test(url)) shell.openExternal(url);
+      if (/^(https?|tel|sms|mailto):/i.test(url)) shell.openExternal(url);
     }
   });
 

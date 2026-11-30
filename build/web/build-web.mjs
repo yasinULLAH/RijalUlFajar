@@ -156,6 +156,8 @@ async function bundleApp() {
     );
   }
 
+  html = html.replace('</head>', '  <script>window.__RIJAL_PACKAGED__ = true;</script>\n</head>');
+
   await writeFile(path.join(WWW, 'index.html'), html);
   console.log(`  + index.html (${(Buffer.byteLength(html) / 1024).toFixed(1)} kB, offline)`);
 }

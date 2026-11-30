@@ -201,6 +201,21 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onBackPressed() {
+        if (webView != null) {
+            webView.evaluateJavascript(
+                    "(function(){return window.__rijalHandleBack ? String(window.__rijalHandleBack()) : 'false';})()",
+                    value -> {
+                        if (!"\"true\"".equals(value) && !"true".equals(value)) {
+                            MainActivity.super.onBackPressed();
+                        }
+                    });
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @Override
     protected void onDestroy() {
         if (webView != null) {
             webView.destroy();
@@ -309,7 +324,7 @@ public class MainActivity extends Activity {
             return "Downloads/Rijal al-Fajr/" + fileName;
         }
 
-        File dir = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "");
+        File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         if (dir == null) {
             dir = new File(getFilesDir(), "downloads");
         }
