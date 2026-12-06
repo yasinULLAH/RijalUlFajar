@@ -25,7 +25,7 @@
       --bg-canvas: #F4F7F6;
       --bg-surface: #FFFFFF;
       --bg-surface-2: #EEF3F1;
-      --bg-glass: rgba(255, 255, 255, 0.90);
+      --bg-glass: rgba(255, 255, 255, 0.96);
       --border-subtle: #E2EAE7;
       --text-primary: #0F172A;
       --text-secondary: #475569;
@@ -44,7 +44,7 @@
       --bg-canvas: #0B1220;
       --bg-surface: #131D31;
       --bg-surface-2: #1A2740;
-      --bg-glass: rgba(19, 29, 49, 0.90);
+      --bg-glass: rgba(19, 29, 49, 0.96);
       --border-subtle: #243352;
       --text-primary: #F1F5F9;
       --text-secondary: #CBD5E1;
@@ -63,7 +63,7 @@
       --bg-canvas: #ECF3F0;
       --bg-surface: #FFFFFF;
       --bg-surface-2: #E4EFEA;
-      --bg-glass: rgba(255, 255, 255, 0.92);
+      --bg-glass: rgba(255, 255, 255, 0.97);
       --border-subtle: #D2E3DC;
       --text-primary: #0B251E;
       --text-secondary: #37574D;
@@ -80,14 +80,20 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    html, body {
+    html {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+    }
+
+    body {
       margin: 0;
       padding: 0;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
+      overflow-x: clip;
+      min-height: 100dvh;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -110,8 +116,6 @@
 
     .glass-bar {
       background: var(--bg-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border-color: var(--border-subtle);
     }
 
@@ -137,8 +141,8 @@
     }
     .tap-btn:active { transform: scale(0.96); }
 
-    .tab-view { display: none; animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
-    .tab-view.active { display: block; }
+    .tab-view { display: none; contain: layout style; }
+    .tab-view.active { display: block; animation: fadeSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
 
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(8px); }
@@ -152,9 +156,7 @@
     .safe-top { padding-top: max(0.55rem, env(safe-area-inset-top)); }
 
     .modal-backdrop {
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.62);
     }
 
     .sheet-panel {
@@ -232,7 +234,24 @@
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface-2);
       color: var(--text-muted);
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .celebration-burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+      contain: strict;
+    }
+    .celebration-particle {
+      position: fixed;
+      left: 50%;
+      top: 62%;
+      pointer-events: none;
+      will-change: transform, opacity;
+      font-size: 16px;
+      line-height: 1;
     }
     .day-cell.done-masjid { background: var(--brand-primary); color: #FFFFFF; border-color: var(--brand-primary); }
     .day-cell.done-home { background: var(--brand-primary-soft); color: var(--brand-primary); border-color: var(--brand-primary); }
@@ -404,7 +423,7 @@
               <div class="flex items-start justify-between gap-2.5">
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold backdrop-blur-sm max-w-full">
+                    <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold max-w-full">
                       <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
                       <span id="heroLocationLabel" class="truncate max-w-[130px] sm:max-w-none">Bannu, PK</span>
                     </div>
@@ -417,7 +436,7 @@
                   <div class="text-[28px] leading-tight sm:text-4xl font-extrabold tracking-tight tabular-nums mt-0.5" id="heroCountdownClock">--:--:--</div>
                   <div class="text-[11px] text-emerald-100/90 mt-0.5 truncate" id="heroNextPrayerSub"></div>
                 </div>
-                <div class="text-end bg-white/12 backdrop-blur-md rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-white/15 shrink-0">
+                <div class="text-end bg-white/15 rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 border border-white/15 shrink-0">
                   <div class="text-[10px] sm:text-[11px] text-emerald-100 font-medium" data-i18n="currentStreak">Fajr Streak</div>
                   <div class="flex items-center justify-end gap-1 mt-0.5">
                     <span class="text-xl sm:text-2xl font-extrabold tabular-nums" id="heroStreakNum">0</span>
@@ -894,7 +913,7 @@
               </div>
             </div>
             <div class="rounded-2xl overflow-hidden border shadow-sm" style="border-color: var(--border-subtle);">
-              <canvas id="certCanvas" width="1800" height="1160" class="w-full h-auto block"></canvas>
+              <canvas id="certCanvas" width="900" height="580" class="w-full h-auto block"></canvas>
             </div>
             <div class="text-[11px] flex flex-wrap items-center justify-between gap-2" style="color: var(--text-muted);">
               <span>Print-ready export resolution: 2700 × 1740 px (High-Res 3x PNG)</span>
@@ -2061,9 +2080,10 @@
     </div>
   </div>
 
-  <div id="toastEl" class="fixed bottom-20 min-[900px]:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg transition-all max-w-[90vw] text-center" style="background: #0F172A;">
+  <div id="toastEl" class="fixed bottom-20 min-[900px]:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg transition-opacity max-w-[90vw] text-center" style="background: #0F172A;">
     Saved!
   </div>
+  <div id="celebrationBurstLayer" class="celebration-burst-layer" aria-hidden="true"></div>
 
   <script>
     (function () {
@@ -2073,6 +2093,16 @@
       let wakeLockSentinel = null;
       let wakeLockRequested = false;
       let sharedAudioCtx = null;
+      let lastAppliedLang = null;
+      let lastAppliedTheme = null;
+      let lastActivePslotKey = null;
+      let lastCountdownLabelText = '';
+      let lastCountdownClockText = '';
+      let lastCountdownSubText = '';
+      let cachedPslotEls = null;
+      let certDrawTimer = null;
+      let initialIconsDone = false;
+      const dirtyTabs = { today: false, circle: false, kids: false, insights: false };
 
       function isInstalledOrPackaged() {
         if (window.__RIJAL_PACKAGED__ === true) return true;
@@ -2175,8 +2205,9 @@
       function initPWA() {
         syncInstallButtonsVisibility();
         try {
+          const packaged = isInstalledOrPackaged();
           const icon192 = generatePwaPngIcon(192);
-          const icon512 = generatePwaPngIcon(512);
+          const icon512 = packaged ? '' : generatePwaPngIcon(512);
 
           if (icon192) {
             const appleLink = document.createElement('link');
@@ -2191,7 +2222,7 @@
             document.head.appendChild(favLink);
           }
 
-          if (!isInstalledOrPackaged()) {
+          if (!packaged) {
             const attachDynamicManifest = () => {
               const manifestObj = {
                 name: 'Rijal al-Fajr — رجال الفجر',
@@ -2205,7 +2236,7 @@
                 theme_color: '#0F6B50',
                 icons: [
                   { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-                  { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                  { src: icon512 || icon192, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
                 ]
               };
               const manifestUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
@@ -2216,7 +2247,7 @@
             };
 
             if (location.protocol === 'https:' || location.protocol === 'http:') {
-              fetch('./manifest.json', { cache: 'no-store' })
+              fetch('./manifest.json', { cache: 'default' })
                 .then(res => {
                   if (!res.ok) throw new Error('no-manifest');
                   const manifestLink = document.createElement('link');
@@ -2232,7 +2263,9 @@
 
           if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
-            navigator.serviceWorker.ready.then(reg => reg.update().catch(() => {})).catch(() => {});
+            if (navigator.onLine) {
+              navigator.serviceWorker.ready.then(reg => reg.update().catch(() => {})).catch(() => {});
+            }
           }
         } catch (err) {}
 
@@ -3355,8 +3388,44 @@
 
       function fireConfetti() {
         try {
-          if (typeof confetti === 'function') {
-            confetti({ particleCount: 55, spread: 68, origin: { y: 0.65 }, colors: ['#0F6B50', '#10B981', '#FBBF24', '#FFFFFF'] });
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const layer = document.getElementById('celebrationBurstLayer');
+          if (!layer) return;
+          while (layer.childElementCount > 24 && layer.firstElementChild) {
+            layer.firstElementChild.remove();
+          }
+          const glyphs = ['⭐', '✨', '🌙', '🌟'];
+          const colors = ['#0F6B50', '#10B981', '#FBBF24', '#F59E0B'];
+          const count = 14;
+          for (let i = 0; i < count; i++) {
+            const p = document.createElement('span');
+            p.className = 'celebration-particle';
+            if (i % 2 === 0) {
+              p.textContent = glyphs[i % glyphs.length];
+            } else {
+              p.textContent = '●';
+              p.style.color = colors[i % colors.length];
+              p.style.fontSize = '11px';
+            }
+            const angle = (-Math.PI * 0.9) + (Math.PI * 0.8) * (i / Math.max(1, count - 1)) + (Math.random() - 0.5) * 0.25;
+            const dist = 70 + Math.random() * 110;
+            const dx = Math.round(Math.cos(angle) * dist);
+            const dy = Math.round(Math.sin(angle) * dist - 30);
+            const rot = Math.round((Math.random() - 0.5) * 260);
+            layer.appendChild(p);
+            if (typeof p.animate === 'function') {
+              const anim = p.animate(
+                [
+                  { transform: 'translate3d(-50%, -50%, 0) scale(0.5) rotate(0deg)', opacity: 1 },
+                  { transform: `translate3d(calc(-50% + ${dx}px), calc(-50% + ${dy}px), 0) scale(1.1) rotate(${rot}deg)`, opacity: 0.9, offset: 0.65 },
+                  { transform: `translate3d(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 45}px), 0) scale(0.7) rotate(${rot}deg)`, opacity: 0 }
+                ],
+                { duration: 720, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+              );
+              anim.onfinish = () => p.remove();
+            } else {
+              setTimeout(() => p.remove(), 750);
+            }
           }
         } catch (e) {}
       }
@@ -3597,32 +3666,49 @@
 
       function applyThemeAndLang() {
         const theme = state.profile.theme || 'daylight';
-        document.documentElement.setAttribute('data-theme', theme);
         const lang = state.profile.lang || 'en';
-        document.documentElement.lang = lang;
-        document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
+        const themeChanged = theme !== lastAppliedTheme;
+        const langChanged = lang !== lastAppliedLang;
 
-        const themeMeta = document.getElementById('metaThemeColor');
-        if (themeMeta) themeMeta.content = theme === 'fajr-night' ? '#0B1220' : '#0F6B50';
+        if (themeChanged) {
+          document.documentElement.setAttribute('data-theme', theme);
+          const themeMeta = document.getElementById('metaThemeColor');
+          if (themeMeta) themeMeta.content = theme === 'fajr-night' ? '#0B1220' : '#0F6B50';
 
-        const iconName = theme === 'fajr-night' ? 'moon' : (theme === 'emerald-classic' ? 'sparkles' : 'sun');
-        const iconWrap = document.getElementById('themeIconWrap');
-        if (iconWrap) iconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+          const iconWrap = document.getElementById('themeIconWrap');
+          if (iconWrap) {
+            const svgPath = theme === 'fajr-night'
+              ? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>'
+              : (theme === 'emerald-classic'
+                ? '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>'
+                : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>');
+            iconWrap.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${svgPath}</svg>`;
+          }
+          lastAppliedTheme = theme;
+        }
 
-        const langBtn = document.getElementById('langCycleBtn');
-        if (langBtn) langBtn.textContent = lang === 'en' ? 'EN' : (lang === 'ur' ? 'اردو' : 'عربي');
+        if (langChanged) {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
 
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const key = el.getAttribute('data-i18n');
-          el.textContent = t(key);
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-          const key = el.getAttribute('data-i18n-placeholder');
-          el.placeholder = t(key);
-        });
+          const langBtn = document.getElementById('langCycleBtn');
+          if (langBtn) langBtn.textContent = lang === 'en' ? 'EN' : (lang === 'ur' ? 'اردو' : 'عربي');
 
-        const headerTitle = document.getElementById('headerTitle');
-        if (headerTitle) headerTitle.textContent = t('appTitle');
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            const val = t(key);
+            if (el.textContent !== val) el.textContent = val;
+          });
+          document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            const val = t(key);
+            if (el.placeholder !== val) el.placeholder = val;
+          });
+
+          const headerTitle = document.getElementById('headerTitle');
+          if (headerTitle) headerTitle.textContent = t('appTitle');
+          lastAppliedLang = lang;
+        }
 
         renderPropheticMotivation();
         if (typeof renderAsmaCard === 'function') renderAsmaCard();
@@ -3636,7 +3722,8 @@
           hijri = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'short', year: 'numeric' }).format(now);
         } catch (e) {}
         const dateEl = document.getElementById('headerDateLine');
-        if (dateEl) dateEl.textContent = hijri ? `${greg} • ${hijri}` : greg;
+        const nextDateText = hijri ? `${greg} • ${hijri}` : greg;
+        if (dateEl && dateEl.textContent !== nextDateText) dateEl.textContent = nextDateText;
 
         const dbBadge = document.getElementById('desktopDbBadge');
         if (dbBadge) dbBadge.textContent = dbLayer.useFallback ? 'Local Store' : 'IndexedDB v2';
@@ -3647,7 +3734,10 @@
 
         syncInstallButtonsVisibility();
         updateOnlineDot();
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+        if (!initialIconsDone && typeof lucide !== 'undefined') {
+          lucide.createIcons();
+          initialIconsDone = true;
+        }
       }
 
       function renderPropheticMotivation() {
@@ -3817,52 +3907,70 @@
         const tzSec = Math.round((pt.tz || 0) * 3600);
         const nowSec = ((utcSec + tzSec) % 86400 + 86400) % 86400;
 
-        const fajrSec = pt.fajr.totalMin * 60;
-        const jamaatSec = pt.jamaat.totalMin * 60;
-        const tomorrowJamaatSec = tpt.jamaat.totalMin * 60 + 86400;
+        if (!document.hidden && state.activeTab === 'today') {
+          const fajrSec = pt.fajr.totalMin * 60;
+          const jamaatSec = pt.jamaat.totalMin * 60;
+          const tomorrowJamaatSec = tpt.jamaat.totalMin * 60 + 86400;
 
-        const lblEl = document.getElementById('heroCountdownLabel');
-        const subEl = document.getElementById('heroNextPrayerSub');
-        let diff = 0;
+          const lblEl = document.getElementById('heroCountdownLabel');
+          const subEl = document.getElementById('heroNextPrayerSub');
+          let diff = 0;
+          let lblText = '';
 
-        if (nowSec < fajrSec) {
-          diff = jamaatSec > nowSec ? (jamaatSec - nowSec) : (tomorrowJamaatSec - nowSec);
-          if (lblEl) lblEl.textContent = t('nextFajrIn');
-        } else if (nowSec >= fajrSec && nowSec < jamaatSec) {
-          diff = jamaatSec - nowSec;
-          if (lblEl) lblEl.textContent = t('fajrNowIn');
-        } else {
-          diff = tomorrowJamaatSec - nowSec;
-          if (lblEl) lblEl.textContent = t('tomorrowFajrIn');
-        }
+          if (nowSec < fajrSec) {
+            diff = jamaatSec > nowSec ? (jamaatSec - nowSec) : (tomorrowJamaatSec - nowSec);
+            lblText = t('nextFajrIn');
+          } else if (nowSec >= fajrSec && nowSec < jamaatSec) {
+            diff = jamaatSec - nowSec;
+            lblText = t('fajrNowIn');
+          } else {
+            diff = tomorrowJamaatSec - nowSec;
+            lblText = t('tomorrowFajrIn');
+          }
 
-        const hh = Math.floor(diff / 3600);
-        const mm = Math.floor((diff % 3600) / 60);
-        const ss = diff % 60;
-        const clockEl = document.getElementById('heroCountdownClock');
-        if (clockEl) {
-          clockEl.textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-        }
+          if (lblEl && lblText !== lastCountdownLabelText) {
+            lblEl.textContent = lblText;
+            lastCountdownLabelText = lblText;
+          }
 
-        const slots = [
-          { key: 'fajr', label: t('fajrAdhan'), min: pt.fajr.totalMin, h12: pt.fajr.h12 },
-          { key: 'jamaat', label: t('fajrJamaat'), min: pt.jamaat.totalMin, h12: pt.jamaat.h12 },
-          { key: 'sunrise', label: t('sunrise'), min: pt.sunrise.totalMin, h12: pt.sunrise.h12 },
-          { key: 'dhuhr', label: t('prayerDhuhr'), min: pt.dhuhr.totalMin, h12: pt.dhuhr.h12 },
-          { key: 'asr', label: t('prayerAsr'), min: pt.asr.totalMin, h12: pt.asr.h12 },
-          { key: 'maghrib', label: t('prayerMaghrib'), min: pt.maghrib.totalMin, h12: pt.maghrib.h12 },
-          { key: 'isha', label: t('prayerIsha'), min: pt.isha.totalMin, h12: pt.isha.h12 }
-        ];
-        const nowMin = nowSec / 60;
-        const nextSlot = slots.find(s => s.min > nowMin) || { key: 'fajr', label: t('fajrAdhan'), min: tpt.fajr.totalMin + 1440, h12: tpt.fajr.h12 };
-        document.querySelectorAll('[data-pslot]').forEach(el => {
-          el.classList.toggle('prayer-slot-active', el.getAttribute('data-pslot') === nextSlot.key);
-        });
-        if (subEl) {
-          const remMin = Math.max(0, Math.round(nextSlot.min - nowMin));
-          const rh = Math.floor(remMin / 60);
-          const rm = remMin % 60;
-          subEl.textContent = `Next: ${nextSlot.label} ${nextSlot.h12} (${rh > 0 ? `${rh}h ` : ''}${rm}m)`;
+          const hh = Math.floor(diff / 3600);
+          const mm = Math.floor((diff % 3600) / 60);
+          const ss = diff % 60;
+          const clockText = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+          const clockEl = document.getElementById('heroCountdownClock');
+          if (clockEl && clockText !== lastCountdownClockText) {
+            clockEl.textContent = clockText;
+            lastCountdownClockText = clockText;
+          }
+
+          const slots = [
+            { key: 'fajr', label: t('fajrAdhan'), min: pt.fajr.totalMin, h12: pt.fajr.h12 },
+            { key: 'jamaat', label: t('fajrJamaat'), min: pt.jamaat.totalMin, h12: pt.jamaat.h12 },
+            { key: 'sunrise', label: t('sunrise'), min: pt.sunrise.totalMin, h12: pt.sunrise.h12 },
+            { key: 'dhuhr', label: t('prayerDhuhr'), min: pt.dhuhr.totalMin, h12: pt.dhuhr.h12 },
+            { key: 'asr', label: t('prayerAsr'), min: pt.asr.totalMin, h12: pt.asr.h12 },
+            { key: 'maghrib', label: t('prayerMaghrib'), min: pt.maghrib.totalMin, h12: pt.maghrib.h12 },
+            { key: 'isha', label: t('prayerIsha'), min: pt.isha.totalMin, h12: pt.isha.h12 }
+          ];
+          const nowMin = nowSec / 60;
+          const nextSlot = slots.find(s => s.min > nowMin) || { key: 'fajr', label: t('fajrAdhan'), min: tpt.fajr.totalMin + 1440, h12: tpt.fajr.h12 };
+          if (nextSlot.key !== lastActivePslotKey) {
+            if (!cachedPslotEls) cachedPslotEls = Array.from(document.querySelectorAll('[data-pslot]'));
+            cachedPslotEls.forEach(el => {
+              el.classList.toggle('prayer-slot-active', el.getAttribute('data-pslot') === nextSlot.key);
+            });
+            lastActivePslotKey = nextSlot.key;
+          }
+          if (subEl) {
+            const remMin = Math.max(0, Math.round(nextSlot.min - nowMin));
+            const rh = Math.floor(remMin / 60);
+            const rm = remMin % 60;
+            const subText = `Next: ${nextSlot.label} ${nextSlot.h12} (${rh > 0 ? `${rh}h ` : ''}${rm}m)`;
+            if (subText !== lastCountdownSubText) {
+              subEl.textContent = subText;
+              lastCountdownSubText = subText;
+            }
+          }
         }
 
         if (state.snoozeUntilTs && Date.now() >= state.snoozeUntilTs) {
@@ -3883,7 +3991,15 @@
         }
       }
 
+      function syncQaAdhkarSummary() {
+        const morningList = getAdhkarList('morning');
+        const adhkarDoneCount = morningList.filter(a => (state.adhkarCounts.morning[a.id] || 0) >= a.target).length;
+        const el = document.getElementById('qaAdhkarSub');
+        if (el) el.textContent = `${adhkarDoneCount}/${morningList.length} • ${state.tasbihTodayCount} dhikr`;
+      }
+
       function renderTodayCheckin() {
+        dirtyTabs.today = false;
         const today = getTodayStr();
         const saved = state.checkins[today];
         const badge = document.getElementById('todayStatusBadge');
@@ -4001,6 +4117,11 @@
       }
 
       function renderCircle() {
+        if (state.activeTab !== 'circle') {
+          dirtyTabs.circle = true;
+          return;
+        }
+        dirtyTabs.circle = false;
         const total = state.circle.length;
         const awake = state.circle.filter(m => m.statusToday === 'awake' || m.statusToday === 'masjid').length;
         const masjid = state.circle.filter(m => m.statusToday === 'masjid').length;
@@ -4026,6 +4147,12 @@
               <p class="text-xs" style="color: var(--text-muted);">Add your friends, children, or neighbors to build your local Rijal al-Fajr squad.</p>
             </div>`;
         } else {
+          const phoneSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand-primary);"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
+          const smsSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-secondary);"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
+          const waSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand-primary);"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>';
+          const editSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-secondary);"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>';
+          const trashSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>';
+
           wrap.innerHTML = sorted.map(m => {
             const st = m.statusToday || 'sleeping';
             const stMeta = st === 'masjid'
@@ -4057,16 +4184,16 @@
                 </div>
                 <div class="flex items-center justify-between sm:justify-end gap-1.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0" style="border-color: var(--border-subtle);">
                   <button type="button" data-cycle-status="${m.id}" class="hidden sm:inline-flex ${stMeta.cls} px-2.5 py-1.5 rounded-xl text-[11px] font-bold tap-btn">${stMeta.label}</button>
-                  ${cleanPhone ? `<a href="tel:${escapeHtml(cleanPhone)}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Call"><i data-lucide="phone" class="w-3.5 h-3.5" style="color: var(--brand-primary);"></i></a>` : ''}
-                  ${cleanPhone ? `<a href="sms:${escapeHtml(cleanPhone)}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="SMS"><i data-lucide="message-square" class="w-3.5 h-3.5" style="color: var(--text-secondary);"></i></a>` : ''}
+                  ${cleanPhone ? `<a href="tel:${escapeHtml(cleanPhone)}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Call">${phoneSvg}</a>` : ''}
+                  ${cleanPhone ? `<a href="sms:${escapeHtml(cleanPhone)}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="SMS">${smsSvg}</a>` : ''}
                   <button type="button" data-nudge-member="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="WhatsApp Wake-Up Nudge">
-                    <i data-lucide="message-circle" class="w-4 h-4" style="color: var(--brand-primary);"></i>
+                    ${waSvg}
                   </button>
                   <button type="button" data-edit-member="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn" title="Edit Member">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5" style="color: var(--text-secondary);"></i>
+                    ${editSvg}
                   </button>
                   <button type="button" data-delete-member="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-soft flex items-center justify-center tap-btn text-rose-500" title="Remove">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    ${trashSvg}
                   </button>
                 </div>
               </div>`;
@@ -4079,8 +4206,6 @@
         const spotLine = state.profile.meetupSpot ? `\n🚶‍♂️ Meetup: ${state.profile.meetupSpot} at ${state.profile.meetupTime || '05:35'}` : '';
         const msg = `Assalamu Alaikum Rijal al-Fajr Squad! 🕌✨\nFajr Jama'at at ${mName} is at ${jTime}.${spotLine}\nLet's wake up, make wudu, and walk together for Barakah & Takbir al-Ula! 🌙`;
         document.getElementById('broadcastPreviewText').textContent = msg;
-
-        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
       function getChildLevel(stars) {
@@ -4090,7 +4215,56 @@
         return { title: 'Fajr Spark (نور الفجر)', badge: '🌟', next: 7 };
       }
 
+      function scheduleCertDraw(child) {
+        clearTimeout(certDrawTimer);
+        certDrawTimer = setTimeout(() => {
+          if (state.activeTab === 'kids') drawCertificate(child);
+        }, 140);
+      }
+
+      function updateKidsStarInPlace(child) {
+        if (!child) return;
+        const stars = Number(child.stars ?? child.totalFajrs ?? 0);
+        const lvl = getChildLevel(stars);
+        const pct = Math.min(100, Math.round((stars / lvl.next) * 100));
+
+        const starBankEl = document.getElementById('kidsStarBankValue');
+        const streakEl = document.getElementById('kidsStreakMeta');
+        const badgeEl = document.getElementById('kidsLevelBadge');
+        const progTextEl = document.getElementById('kidsProgressText');
+        const progBarEl = document.getElementById('kidsProgressBar');
+        if (!starBankEl) {
+          renderKidsHub();
+          return;
+        }
+        starBankEl.textContent = `⭐ ${stars}`;
+        if (streakEl) streakEl.textContent = `🔥 ${child.streak || 0}-day streak • ${child.totalFajrs || 0} total Fajrs`;
+        if (badgeEl) badgeEl.textContent = `${lvl.badge} ${lvl.title}`;
+        if (progTextEl) progTextEl.textContent = `${stars} / ${lvl.next} Stars`;
+        if (progBarEl) progBarEl.style.width = `${pct}%`;
+
+        const pillStar = document.querySelector(`#kidsSelectorPills [data-select-child="${child.id}"] [data-pill-stars]`);
+        if (pillStar) pillStar.textContent = `⭐${stars}`;
+
+        document.querySelectorAll('#kidsRewardsList [data-claim-reward]').forEach(btn => {
+          const rid = Number(btn.getAttribute('data-claim-reward'));
+          const r = state.kidsRewards.find(x => x.id === rid);
+          if (!r) return;
+          const canClaim = stars >= r.cost;
+          btn.disabled = !canClaim;
+          btn.className = `px-3 py-1.5 rounded-xl text-[11px] font-bold tap-btn ${canClaim ? 'primary-btn' : 'opacity-45 border'}`;
+          btn.style.borderColor = canClaim ? '' : 'var(--border-subtle)';
+        });
+
+        scheduleCertDraw(child);
+      }
+
       function renderKidsHub() {
+        if (state.activeTab !== 'kids') {
+          dirtyTabs.kids = true;
+          return;
+        }
+        dirtyTabs.kids = false;
         const kids = state.circle.filter(m => m.role === 'child');
         const pillsEl = document.getElementById('kidsSelectorPills');
         const detailEl = document.getElementById('kidsDetailCard');
@@ -4124,7 +4298,7 @@
 
         pillsEl.innerHTML = kids.map(k => {
           const active = k.id === child.id;
-          return `<button type="button" data-select-child="${k.id}" class="px-3.5 py-2 rounded-2xl text-xs font-bold tap-btn shrink-0 flex items-center gap-1.5 border" style="background: ${active ? 'var(--brand-primary)' : 'var(--bg-surface)'}; color: ${active ? '#FFFFFF' : 'var(--text-primary)'}; border-color: ${active ? 'var(--brand-primary)' : 'var(--border-subtle)'};">${k.avatar || '👦'} ${escapeHtml(k.name)} <span class="opacity-80">⭐${k.stars ?? k.totalFajrs ?? 0}</span></button>`;
+          return `<button type="button" data-select-child="${k.id}" class="px-3.5 py-2 rounded-2xl text-xs font-bold tap-btn shrink-0 flex items-center gap-1.5 border" style="background: ${active ? 'var(--brand-primary)' : 'var(--bg-surface)'}; color: ${active ? '#FFFFFF' : 'var(--text-primary)'}; border-color: ${active ? 'var(--brand-primary)' : 'var(--border-subtle)'};">${k.avatar || '👦'} ${escapeHtml(k.name)} <span class="opacity-80" data-pill-stars>⭐${k.stars ?? k.totalFajrs ?? 0}</span></button>`;
         }).join('');
 
         detailEl.innerHTML = `
@@ -4132,14 +4306,14 @@
             <div class="flex items-center gap-3.5">
               <div class="w-14 h-14 rounded-2xl gold-badge flex items-center justify-center text-3xl shrink-0">${child.avatar || '👦'}</div>
               <div>
-                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full emerald-badge text-[11px] font-bold">${lvl.badge} ${lvl.title}</div>
+                <div id="kidsLevelBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full emerald-badge text-[11px] font-bold">${lvl.badge} ${lvl.title}</div>
                 <h3 class="text-lg font-extrabold mt-1">${escapeHtml(child.name)} ${child.age ? `<span class="text-xs font-semibold" style="color: var(--text-muted);">(${child.age} yrs)</span>` : ''}</h3>
-                <div class="text-xs mt-0.5" style="color: var(--text-secondary);">🔥 ${child.streak || 0}-day streak • ${child.totalFajrs || 0} total Fajrs</div>
+                <div id="kidsStreakMeta" class="text-xs mt-0.5" style="color: var(--text-secondary);">🔥 ${child.streak || 0}-day streak • ${child.totalFajrs || 0} total Fajrs</div>
               </div>
             </div>
             <div class="grid grid-cols-12 sm:flex items-center gap-2 w-full sm:w-auto">
               <div class="col-span-5 surface-soft px-2.5 py-2 sm:px-4 sm:py-2.5 text-center">
-                <div class="text-lg sm:text-2xl font-extrabold tabular-nums whitespace-nowrap" style="color: var(--brand-gold);">⭐ ${stars}</div>
+                <div id="kidsStarBankValue" class="text-lg sm:text-2xl font-extrabold tabular-nums whitespace-nowrap" style="color: var(--brand-gold);">⭐ ${stars}</div>
                 <div class="text-[10px] font-bold uppercase whitespace-nowrap" style="color: var(--text-muted);">Star Bank</div>
               </div>
               <button type="button" id="deductChildStarBtn" class="col-span-2 surface-soft px-2 sm:px-3 py-3 sm:py-3.5 rounded-2xl text-xs font-extrabold tap-btn min-h-[44px]" title="Undo 1 Star">-1</button>
@@ -4151,10 +4325,10 @@
           <div class="space-y-1.5">
             <div class="flex justify-between text-[11px] font-bold">
               <span style="color: var(--text-muted);">Progress to next rank</span>
-              <span style="color: var(--brand-primary);">${stars} / ${lvl.next} Stars</span>
+              <span id="kidsProgressText" style="color: var(--brand-primary);">${stars} / ${lvl.next} Stars</span>
             </div>
             <div class="w-full h-3 rounded-full overflow-hidden" style="background: var(--bg-surface-2);">
-              <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background: linear-gradient(90deg, var(--brand-primary), var(--brand-gold));"></div>
+              <div id="kidsProgressBar" class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: linear-gradient(90deg, var(--brand-primary), var(--brand-gold));"></div>
             </div>
           </div>
         `;
@@ -4678,6 +4852,11 @@
       }
 
       function renderInsightsAndMosques() {
+        if (state.activeTab !== 'insights') {
+          dirtyTabs.insights = true;
+          return;
+        }
+        dirtyTabs.insights = false;
         const all = Object.values(state.checkins).filter(c => c.prayedFajr);
         const total = all.length;
         const masjidCount = all.filter(c => c.prayerType === 'masjid-jamaat' || c.prayerType === 'masjid-late').length;
@@ -4714,34 +4893,52 @@
 
         const ctx = document.getElementById('fajrAnalyticsChart');
         if (ctx && typeof Chart !== 'undefined') {
-          if (state.chartInstance) state.chartInstance.destroy();
           const cs = getComputedStyle(document.documentElement);
           const textColor = cs.getPropertyValue('--text-secondary').trim() || '#475569';
           const gridColor = cs.getPropertyValue('--border-subtle').trim() || '#E2EAE7';
           const brandColor = cs.getPropertyValue('--brand-primary').trim() || '#0F6B50';
           const goldColor = cs.getPropertyValue('--brand-gold').trim() || '#D97706';
 
-          state.chartInstance = new Chart(ctx, {
-            type: 'bar',
-            data: {
-              labels,
-              datasets: [
-                { label: "Fajr Level (3=Jama'at, 1=Home)", data: prayerScores, backgroundColor: brandColor, borderRadius: 6, yAxisID: 'y' },
-                { label: 'Quran Pages', data: quranData, type: 'line', borderColor: goldColor, backgroundColor: 'rgba(217, 119, 6, 0.15)', tension: 0.35, fill: true, yAxisID: 'y1' }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 11 } } } },
-              scales: {
-                x: { ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 7 }, grid: { color: gridColor } },
-                y: { beginAtZero: true, max: 3, ticks: { stepSize: 1, color: textColor }, grid: { color: gridColor } },
-                y1: { beginAtZero: true, suggestedMax: 4, position: 'right', ticks: { precision: 0, color: textColor }, grid: { drawOnChartArea: false } }
+          if (state.chartInstance) {
+            state.chartInstance.data.labels = labels;
+            state.chartInstance.data.datasets[0].data = prayerScores;
+            state.chartInstance.data.datasets[0].backgroundColor = brandColor;
+            state.chartInstance.data.datasets[1].data = quranData;
+            state.chartInstance.data.datasets[1].borderColor = goldColor;
+            state.chartInstance.options.plugins.legend.labels.color = textColor;
+            state.chartInstance.options.scales.x.ticks.color = textColor;
+            state.chartInstance.options.scales.x.grid.color = gridColor;
+            state.chartInstance.options.scales.y.ticks.color = textColor;
+            state.chartInstance.options.scales.y.grid.color = gridColor;
+            state.chartInstance.options.scales.y1.ticks.color = textColor;
+            state.chartInstance.update('none');
+          } else {
+            state.chartInstance = new Chart(ctx, {
+              type: 'bar',
+              data: {
+                labels,
+                datasets: [
+                  { label: "Fajr Level (3=Jama'at, 1=Home)", data: prayerScores, backgroundColor: brandColor, borderRadius: 6, yAxisID: 'y' },
+                  { label: 'Quran Pages', data: quranData, type: 'line', borderColor: goldColor, backgroundColor: 'rgba(217, 119, 6, 0.15)', tension: 0.35, fill: true, yAxisID: 'y1' }
+                ]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 150 },
+                plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 11 } } } },
+                scales: {
+                  x: { ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 7 }, grid: { color: gridColor } },
+                  y: { beginAtZero: true, max: 3, ticks: { stepSize: 1, color: textColor }, grid: { color: gridColor } },
+                  y1: { beginAtZero: true, suggestedMax: 4, position: 'right', ticks: { precision: 0, color: textColor }, grid: { drawOnChartArea: false } }
+                }
               }
-            }
-          });
+            });
+          }
         }
+
+        const pencilMutedSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-1" style="color: var(--text-muted);"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>';
+        const pencilBtnSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>';
 
         const journalWrap = document.getElementById('journalHistoryList');
         if (journalWrap) {
@@ -4766,7 +4963,7 @@
                     ${c.note ? `<div class="text-xs italic" style="color: var(--text-primary);">"${escapeHtml(c.note)}"</div>` : ''}
                     ${compNames.length ? `<div class="text-[11px]" style="color: var(--text-muted);">👥 ${compNames.map(escapeHtml).join(', ')}</div>` : ''}
                   </div>
-                  <i data-lucide="pencil" class="w-3.5 h-3.5 shrink-0 mt-1" style="color: var(--text-muted);"></i>
+                  ${pencilMutedSvg}
                 </button>`;
             }).join('');
           }
@@ -4801,7 +4998,7 @@
                 ${m.isPrimary ? `<button type="button" data-sync-mosque-iqamah="1" class="surface-card px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-xl text-[11px] font-bold tap-btn">${state.profile.useMasjidIqamah ? '✓ Home Synced' : 'Sync to Home'}</button>` : `<button type="button" data-set-primary-mosque="${m.id}" class="surface-card px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-xl text-[11px] font-bold tap-btn">Set Primary</button>`}
                 <div class="flex items-center gap-1.5">
                   <button type="button" data-edit-mosque="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-card flex items-center justify-center tap-btn" title="Edit Masjid">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    ${pencilBtnSvg}
                   </button>
                   <button type="button" data-delete-mosque="${m.id}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl surface-card flex items-center justify-center text-rose-500 tap-btn">✕</button>
                 </div>
@@ -4809,7 +5006,6 @@
             </div>`;
           }).join('');
         }
-        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
 
       function generateAndDownloadStreakPng() {
@@ -4886,9 +5082,17 @@
           btn.style.color = active ? 'var(--brand-primary)' : 'var(--text-muted)';
         });
 
+        if (tabName === 'today') {
+          if (dirtyTabs.today) {
+            dirtyTabs.today = false;
+            renderTodayCheckin();
+          }
+          updateCountdownTick();
+        }
+        if (tabName === 'circle' && dirtyTabs.circle) renderCircle();
         if (tabName === 'insights') renderInsightsAndMosques();
         if (tabName === 'kids') renderKidsHub();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
       function switchIbadahSub(sub) {
@@ -5103,8 +5307,9 @@
         });
 
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible' && wakeLockRequested && !wakeLockSentinel) {
-            acquireWakeLock();
+          if (document.visibilityState === 'visible') {
+            if (wakeLockRequested && !wakeLockSentinel) acquireWakeLock();
+            if (state.activeTab === 'today') updateCountdownTick();
           }
         });
 
@@ -5724,12 +5929,12 @@
             child.stars = (child.stars ?? child.totalFajrs ?? 0) + 1;
             child.totalFajrs = (child.totalFajrs || 0) + 1;
             child.streak = (child.streak || 0) + 1;
-            await dbLayer.put('circle', child);
+            updateKidsStarInPlace(child);
+            dirtyTabs.circle = true;
             playTone('chime');
             fireConfetti();
-            renderKidsHub();
-            renderCircle();
             showToast(`MashaAllah! +1 Fajr Star awarded to ${child.name} ⭐`);
+            await dbLayer.put('circle', child);
             return;
           }
           if (e.target.closest('#deductChildStarBtn')) {
@@ -5738,10 +5943,10 @@
             child.stars = curStars - 1;
             child.totalFajrs = Math.max(0, (child.totalFajrs || 0) - 1);
             child.streak = Math.max(0, (child.streak || 0) - 1);
-            await dbLayer.put('circle', child);
-            renderKidsHub();
-            renderCircle();
+            updateKidsStarInPlace(child);
+            dirtyTabs.circle = true;
             showToast(`Adjusted ${child.name}'s stars (-1)`);
+            await dbLayer.put('circle', child);
           }
         });
 
@@ -5908,7 +6113,6 @@
           const id = btn.getAttribute('data-tap-dhikr');
           const period = state.adhkarPeriod || 'morning';
           state.adhkarCounts[period][id] = (state.adhkarCounts[period][id] || 0) + 1;
-          await dbLayer.put('adhkarProgress', { date: getTodayStr(), morning: state.adhkarCounts.morning, evening: state.adhkarCounts.evening });
           const list = getAdhkarList(period);
           const item = list.find(x => x.id === id);
           if (item && state.adhkarCounts[period][id] === item.target) playTone('chime');
@@ -5916,16 +6120,19 @@
             state.draftCheckin.adhkarDone = true;
           }
           renderAdhkar();
-          renderTodayCheckin();
+          syncQaAdhkarSummary();
+          dirtyTabs.today = true;
+          await dbLayer.put('adhkarProgress', { date: getTodayStr(), morning: state.adhkarCounts.morning, evening: state.adhkarCounts.evening });
         });
 
         document.getElementById('resetAdhkarBtn').addEventListener('click', async () => {
           const period = state.adhkarPeriod || 'morning';
           state.adhkarCounts[period] = {};
-          await dbLayer.put('adhkarProgress', { date: getTodayStr(), morning: state.adhkarCounts.morning, evening: state.adhkarCounts.evening });
           renderAdhkar();
-          renderTodayCheckin();
+          syncQaAdhkarSummary();
+          dirtyTabs.today = true;
           showToast('Adhkar counters reset');
+          await dbLayer.put('adhkarProgress', { date: getTodayStr(), morning: state.adhkarCounts.morning, evening: state.adhkarCounts.evening });
         });
 
         document.getElementById('tasbihPresetSelect').addEventListener('change', async (e) => {
@@ -5953,17 +6160,18 @@
           state.tasbihTodayCount = Math.max(0, state.tasbihTodayCount - 1);
           state.profile.lifetimeTasbih = Math.max(0, (state.profile.lifetimeTasbih || 0) - 1);
           state.profile.tasbihSessionCount = state.tasbihSessionCount;
+          renderTasbih();
+          syncQaAdhkarSummary();
+          dirtyTabs.today = true;
           await dbLayer.put('tasbihLogs', { date: getTodayStr(), count: state.tasbihTodayCount });
           await dbLayer.put('profile', state.profile);
-          renderTasbih();
-          renderTodayCheckin();
         });
 
         document.getElementById('tasbihResetBtn').addEventListener('click', async () => {
           state.tasbihSessionCount = 0;
           state.profile.tasbihSessionCount = 0;
-          await dbLayer.put('profile', state.profile);
           renderTasbih();
+          await dbLayer.put('profile', state.profile);
         });
 
         document.getElementById('tasbihTapOrb').addEventListener('click', async () => {
@@ -5983,10 +6191,11 @@
             fireConfetti();
             showToast(`MashaAllah! Completed ${state.tasbihSessionCount} Dhikr ✨`);
           }
+          renderTasbih();
+          syncQaAdhkarSummary();
+          dirtyTabs.today = true;
           await dbLayer.put('tasbihLogs', { date: getTodayStr(), count: state.tasbihTodayCount });
           await dbLayer.put('profile', state.profile);
-          renderTasbih();
-          renderTodayCheckin();
         });
 
         document.getElementById('sleepGoalSlider').addEventListener('input', async (e) => {
