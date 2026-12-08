@@ -1,486 +1,287 @@
 import os
-import sys
 import json
 import re
-import time
-import html
 import hashlib
-from PIL import Image, ImageDraw
+from PIL import Image
+from bs4 import BeautifulSoup
 
+SOURCE_LOGO_PATH = r"logo.png"
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
-FALLBACK_LOGO_PATH = r"C:\Users\Yasin\Downloads\Yasin Soft\logo.png"
-DEFAULT_APP_NAME = "Rijal al-Fajr — رجال الفجر"
-DEFAULT_SHORT_NAME = "Rijal al-Fajr"
-DEFAULT_DESCRIPTION = "Mobile-first Islamic community PWA to wake up for Fajr together with friends, family, and children."
-DEFAULT_BACKGROUND_COLOR = "#F4F7F6"
-DEFAULT_THEME_COLOR = "#0F6B50"
-DEFAULT_VERSION = "1.0.0"
-
-EXCLUDED_DIRS = {
-    "build",
-    "dist",
-    "release",
-    "release-assets",
-    "node_modules",
-    "__pycache__",
-}
-
-ALLOWED_ASSET_EXTS = {
-    ".html",
-    ".htm",
-    ".css",
-    ".js",
-    ".mjs",
-    ".json",
-    ".png",
-    ".jpg",
-    ".jpeg",
-    ".webp",
-    ".svg",
-    ".ico",
-    ".woff",
-    ".woff2",
-    ".ttf",
-    ".mp3",
-    ".wav",
-    ".ogg",
-}
-
-SKIP_FILES = {
-    "sw.js",
-    "version.json",
-    "manifest.json",
-    "pwa-register.js",
-    "offline.html",
-}
-
-LANCZOS = getattr(getattr(Image, "Resampling", Image), "LANCZOS", Image.BICUBIC)
-
+APP_NAME = "My Web App"
+SHORT_NAME = "WebApp"
+APP_DESCRIPTION = "A description of the web application."
+BACKGROUND_COLOR = "#ffffff"
+THEME_COLOR = "#007bff"
+VERSION = "1.0.9"
 
 def get_file_hash(path):
     hasher = hashlib.md5()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            hasher.update(chunk)
-    return hasher.hexdigest()
-
-
-def resolve_logo_source(project_dir):
-    candidates = [
-        os.path.join(project_dir, "logo.png"),
-        os.path.join(project_dir, "logo.jpg"),
-        os.path.join(project_dir, "logo.webp"),
-        os.path.join(project_dir, "icon-512.png"),
-        FALLBACK_LOGO_PATH,
-    ]
-    for path in candidates:
-        if path and os.path.isfile(path):
-            return path
-    generated_logo = os.path.join(project_dir, "logo.png")
-    img = Image.new("RGBA", (512, 512), (15, 107, 80, 255))
-    draw = ImageDraw.Draw(img)
-    draw.ellipse((120, 80, 340, 300), fill=(251, 191, 36, 255))
-    draw.ellipse((165, 65, 360, 260), fill=(15, 107, 80, 255))
-    draw.pieslice((140, 260, 372, 460), 180, 360, fill=(255, 255, 255, 255))
-    draw.rectangle((110, 360, 402, 415), fill=(255, 255, 255, 255))
-    img.save(generated_logo, "PNG")
-    return generated_logo
-
+    try:
+        with open(path, 'rb') as f:
+            buf = f.read()
+            hasher.update(buf)
+        return hasher.hexdigest()
+    except Exception as e:
+        print(f"   ❌ Could not hash file {os.path.basename(path)}: {e}")
+        return None
 
 def generate_favicon(source_path, output_dir):
+    print("--- 1A. Generating favicon.ico ---")
     favicon_path = os.path.join(output_dir, "favicon.ico")
-    with Image.open(source_path) as logo:
-        logo = logo.convert("RGBA")
-        logo.thumbnail((64, 64), LANCZOS)
-        logo.save(favicon_path, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    return {"url": "./favicon.ico", "revision": get_file_hash(favicon_path)}
-
+    try:
+        with Image.open(source_path) as logo:
+            logo = logo.convert("RGBA")
+            logo.thumbnail((64, 64))  # Standard favicon size
+            logo.save(favicon_path, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+        print(f"✅ Created: favicon.ico")
+        file_hash = get_file_hash(favicon_path)
+        return {"url": "favicon.ico", "revision": file_hash} if file_hash else None
+    except Exception as e:
+        print(f"❌ Error generating favicon.ico: {e}")
+        return None
 
 def generate_pwa_icons(source_path, output_dir):
+    print("--- 1. Generating PWA Icons ---")
+    if not os.path.exists(source_path):
+        print(f"❌ Error: Source logo not found at '{source_path}'.")
+        return [], []
     icon_sizes = [72, 96, 128, 144, 152, 192, 384, 512]
     generated_icons = []
     icon_metadata = []
-    with Image.open(source_path) as logo:
-        logo = logo.convert("RGBA")
-        for size in icon_sizes:
-            filename = f"icon-{size}.png"
-            output_path = os.path.join(output_dir, filename)
-            canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-            logo_copy = logo.copy()
-            logo_copy.thumbnail((size, size), LANCZOS)
-            left = (size - logo_copy.width) // 2
-            top = (size - logo_copy.height) // 2
-            canvas.paste(logo_copy, (left, top))
-            canvas.save(output_path, "PNG")
-            generated_icons.append({"url": f"./{filename}", "revision": get_file_hash(output_path)})
-            entry = {"src": f"./{filename}", "sizes": f"{size}x{size}", "type": "image/png"}
-            entry["purpose"] = "any maskable" if size in (192, 512) else "any"
-            icon_metadata.append(entry)
-    return generated_icons, icon_metadata
-
-
-def extract_html_metadata(html_path):
-    meta = {
-        "name": DEFAULT_APP_NAME,
-        "short_name": DEFAULT_SHORT_NAME,
-        "description": DEFAULT_DESCRIPTION,
-        "theme_color": DEFAULT_THEME_COLOR,
-        "background_color": DEFAULT_BACKGROUND_COLOR,
-    }
     try:
-        with open(html_path, "r", encoding="utf-8", errors="ignore") as f:
-            raw = f.read()
-        title_m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.IGNORECASE | re.DOTALL)
-        if title_m:
-            title_val = html.unescape(re.sub(r"\s+", " ", title_m.group(1)).strip())
-            if title_val:
-                meta["name"] = title_val
-        short_m = re.search(
-            r'<meta[^>]+name=["\']apple-mobile-web-app-title["\'][^>]+content=["\']([^"\']+)["\']',
-            raw,
-            re.IGNORECASE,
-        )
-        if short_m and short_m.group(1).strip():
-            meta["short_name"] = html.unescape(short_m.group(1).strip())
-        elif "—" in meta["name"]:
-            meta["short_name"] = meta["name"].split("—")[0].strip()
-        desc_m = re.search(
-            r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']',
-            raw,
-            re.IGNORECASE,
-        )
-        if desc_m and desc_m.group(1).strip():
-            meta["description"] = html.unescape(desc_m.group(1).strip())
-        theme_m = re.search(
-            r'<meta[^>]+name=["\']theme-color["\'][^>]+content=["\'](#[0-9a-fA-F]{3,8})["\']',
-            raw,
-            re.IGNORECASE,
-        )
-        if theme_m:
-            meta["theme_color"] = theme_m.group(1).strip()
-    except Exception:
-        pass
-    return meta
+        with Image.open(source_path) as logo:
+            logo = logo.convert("RGBA")
+            for size in icon_sizes:
+                filename = f"icon-{size}.png"
+                output_path = os.path.join(output_dir, filename)
+                canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+                logo_copy = logo.copy()
+                logo_copy.thumbnail((size, size))
+                left = (size - logo_copy.width) // 2
+                top = (size - logo_copy.height) // 2
+                canvas.paste(logo_copy, (left, top))
+                canvas.save(output_path, "PNG")
+                print(f"✅ Created: {filename}")
+                file_hash = get_file_hash(output_path)
+                if file_hash:
+                    generated_icons.append({"url": filename, "revision": file_hash})
+                icon_metadata.append({"src": filename, "sizes": f"{size}x{size}", "type": "image/png"})
+        return generated_icons, icon_metadata
+    except Exception as e:
+        print(f"❌ Error generating icons: {e}")
+        return [], []
 
-
-def discover_assets(project_dir, priority_entries):
-    precache_map = {entry["url"]: entry for entry in priority_entries if entry}
+def discover_assets(project_dir, generated_icons):
+    print(f"\n--- 2. Discovering App Files and Generating Hashes ---")
+    precache_list = generated_icons[:]
+    existing_urls = {entry['url'] for entry in precache_list}
     html_files = []
-
-    for root, dirs, files in os.walk(project_dir):
-        dirs[:] = [d for d in dirs if not d.startswith(".") and d not in EXCLUDED_DIRS]
-        for file in sorted(files):
-            if file in SKIP_FILES:
-                continue
-            if re.search(r"_\d{2}_\d{2}_[AP]M\d*\.(png|jpg|jpeg)$", file, re.IGNORECASE):
-                continue
-            ext = os.path.splitext(file)[1].lower()
-            if ext not in ALLOWED_ASSET_EXTS:
-                continue
-            file_path = os.path.join(root, file)
-            rel_path = os.path.relpath(file_path, project_dir).replace("\\", "/")
-            if rel_path.startswith("build/") or rel_path.startswith("dist/"):
-                continue
-            url = f"./{rel_path}"
-            if ext in (".html", ".htm"):
-                html_files.append(file_path)
-            if url not in precache_map:
-                precache_map[url] = {"url": url, "revision": get_file_hash(file_path)}
-
-    return list(precache_map.values()), html_files
-
-
-def pick_start_html(project_dir, html_files):
-    for f in html_files:
-        if os.path.basename(f).lower() == "index.html":
-            return f
-    return html_files[0]
-
-
-def read_base_version(project_dir):
-    version_file = os.path.join(project_dir, "version.txt")
-    if os.path.isfile(version_file):
-        try:
-            with open(version_file, "r", encoding="utf-8", errors="ignore") as f:
-                val = f.read().strip()
-                if val:
-                    return val
-        except Exception:
-            pass
-    return DEFAULT_VERSION
-
-
-def create_manifest(output_dir, icon_metadata, start_html_path):
-    rel_start = os.path.relpath(start_html_path, output_dir).replace("\\", "/")
-    meta = extract_html_metadata(start_html_path)
-    manifest = {
-        "name": meta["name"],
-        "short_name": meta["short_name"],
-        "description": meta["description"],
-        "start_url": f"./{rel_start}",
-        "scope": "./",
-        "display": "standalone",
-        "orientation": "portrait-primary",
-        "background_color": meta["background_color"],
-        "theme_color": meta["theme_color"],
-        "icons": icon_metadata,
-    }
-    manifest_path = os.path.join(output_dir, "manifest.json")
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=2, ensure_ascii=False)
-    return manifest, manifest_path
-
-
-def build_bundle_hash(precache_list):
-    h = hashlib.md5()
-    for item in sorted(precache_list, key=lambda x: x["url"]):
-        h.update(f"{item['url']}:{item['revision']}\n".encode("utf-8"))
-    return h.hexdigest()[:10]
-
-
-def create_service_worker(output_dir, precache_list, start_rel_url, cache_slug, bundle_hash):
-    cache_name = f"{cache_slug}-{bundle_hash}"
-    urls = ["./"]
-    for item in precache_list:
-        if item["url"] not in urls:
-            urls.append(item["url"])
-    if "./manifest.json" not in urls:
-        urls.append("./manifest.json")
-
-    sw_code = f"""const CACHE = '{cache_name}';
-const OFFLINE_URL = '{start_rel_url}';
-const ASSETS = {json.dumps(urls, indent=2)};
-const CDN_ASSETS = [
-  "https://cdn.tailwindcss.com/3.4.17",
-  "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
-  "https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js",
-  "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js",
-  "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap"
-];
-const CACHEABLE_CDN_HOSTS = new Set([
-  'cdn.tailwindcss.com',
-  'cdn.jsdelivr.net',
-  'unpkg.com',
-  'fonts.googleapis.com',
-  'fonts.gstatic.com'
-]);
-
-self.addEventListener('install', (event) => {{
-  event.waitUntil(
-    caches.open(CACHE).then(async (cache) => {{
-      await Promise.allSettled(ASSETS.map((url) => cache.add(url)));
-      await Promise.allSettled(CDN_ASSETS.map((url) => cache.add(url)));
-    }}).then(() => self.skipWaiting()).catch(() => {{}})
-  );
-}});
-
-self.addEventListener('activate', (event) => {{
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-}});
-
-self.addEventListener('message', (event) => {{
-  if (event.data && event.data.type === 'SKIP_WAITING') {{
-    self.skipWaiting();
-  }}
-}});
-
-self.addEventListener('fetch', (event) => {{
-  if (event.request.method !== 'GET') return;
-  const reqUrl = new URL(event.request.url);
-  const isSameOrigin = reqUrl.origin === self.location.origin;
-  const isCdnAsset = !isSameOrigin && CACHEABLE_CDN_HOSTS.has(reqUrl.hostname);
-  if (!isSameOrigin && !isCdnAsset) return;
-
-  if (event.request.mode === 'navigate' && isSameOrigin) {{
-    event.respondWith(
-      caches.match(event.request, {{ ignoreSearch: true }}).then((cached) => {{
-        const fallbackMatch = cached ? Promise.resolve(cached) : caches.match(OFFLINE_URL);
-        return fallbackMatch.then((hit) => {{
-          const networkFetch = fetch(event.request)
-            .then((res) => {{
-              if (res && res.ok) {{
-                const copy = res.clone();
-                caches.open(CACHE).then((c) => c.put(OFFLINE_URL, copy)).catch(() => {{}});
-              }}
-              return res;
-            }})
-            .catch(() => hit);
-          if (hit) {{
-            event.waitUntil(networkFetch.catch(() => {{}}));
-            return hit;
-          }}
-          return networkFetch;
-        }});
-      }})
-    );
-    return;
-  }}
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {{
-      if (cached) {{
-        if (isSameOrigin) {{
-          event.waitUntil(
-            fetch(event.request)
-              .then((res) => {{
-                if (res && res.ok) {{
-                  const copy = res.clone();
-                  return caches.open(CACHE).then((c) => c.put(event.request, copy));
-                }}
-              }})
-              .catch(() => {{}})
-          );
-        }}
-        return cached;
-      }}
-      return fetch(event.request)
-        .then((res) => {{
-          if (res && (res.ok || res.type === 'opaque')) {{
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(event.request, copy)).catch(() => {{}});
-          }}
-          return res;
-        }})
-        .catch(() => cached);
-    }})
-  );
-}});
-"""
-    with open(os.path.join(output_dir, "sw.js"), "w", encoding="utf-8") as f:
-        f.write(sw_code)
-    return cache_name
-
-
-def ensure_html_pwa_ready(html_files):
-    updated_files = []
-    skipped_files = []
-    for html_path in html_files:
-        with open(html_path, "r", encoding="utf-8", errors="ignore") as f:
-            content = f.read()
-
-        if "navigator.serviceWorker" in content or "initPWA" in content:
-            skipped_files.append(os.path.basename(html_path))
+    
+    for root, _, files in os.walk(project_dir):
+        if any(part.startswith('.') for part in root.split(os.sep)):
             continue
-
-        modified = content
-        if not re.search(r'<link[^>]+rel=["\']manifest["\']', modified, re.IGNORECASE):
-            modified = re.sub(
-                r"</head>",
-                '  <link rel="manifest" href="./manifest.json" />\n</head>',
-                modified,
-                count=1,
-                flags=re.IGNORECASE,
-            )
-        if not re.search(r'<link[^>]+rel=["\']icon["\']', modified, re.IGNORECASE):
-            modified = re.sub(
-                r"</head>",
-                '  <link rel="icon" type="image/x-icon" href="./favicon.ico" />\n</head>',
-                modified,
-                count=1,
-                flags=re.IGNORECASE,
-            )
-
-        reg_snippet = (
-            "  <script>\n"
-            "    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {\n"
-            "      window.addEventListener('load', () => {\n"
-            "        navigator.serviceWorker.register('./sw.js').then((reg) => reg.update().catch(() => {})).catch(() => {});\n"
-            "      });\n"
-            "    }\n"
-            "  </script>\n"
-            "</body>"
-        )
-        modified = re.sub(r"</body>", reg_snippet, modified, count=1, flags=re.IGNORECASE)
-
-        if modified != content:
-            with open(html_path, "w", encoding="utf-8") as f:
-                f.write(modified)
-            updated_files.append(os.path.basename(html_path))
-
-    return updated_files, skipped_files
-
-
-def create_version_file(output_dir, base_version, bundle_hash, cache_name, asset_count):
-    version_data = {
-        "version": f"{base_version}.{int(time.time())}",
-        "hash": bundle_hash,
-        "cache": cache_name,
-        "assets": asset_count,
-        "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    }
-    with open(os.path.join(output_dir, "version.json"), "w", encoding="utf-8") as f:
-        json.dump(version_data, f, indent=2)
-    return version_data
-
-
-def show_popup(title, message, is_error=False):
-    if "--no-gui" in sys.argv:
-        print(f"{title}\n{message}")
-        return
-    try:
-        import tkinter as tk
-        from tkinter import messagebox
-
-        root = tk.Tk()
-        root.withdraw()
-        root.attributes("-topmost", True)
-        if is_error:
-            messagebox.showerror(title, message)
-        else:
-            messagebox.showinfo(title, message)
-        root.destroy()
-    except Exception:
-        print(f"{title}\n{message}")
-
-
-def run_build():
-    logo_path = resolve_logo_source(PROJECT_DIR)
-    favicon_entry = generate_favicon(logo_path, PROJECT_DIR)
-    generated_icons, icon_metadata = generate_pwa_icons(logo_path, PROJECT_DIR)
-    precache_list, html_files = discover_assets(PROJECT_DIR, generated_icons + [favicon_entry])
-
+        for file in files:
+            file_path = os.path.join(root, file)
+            relative_path = os.path.relpath(file_path, project_dir).replace("\\", "/")
+            if relative_path in existing_urls or file == "version.json":
+                continue
+            if file.endswith(".html"):
+                html_files.append(file_path)
+            file_hash = get_file_hash(file_path)
+            if file_hash:
+                precache_list.append({"url": relative_path, "revision": file_hash})
+                existing_urls.add(relative_path)
     if not html_files:
-        raise RuntimeError("No HTML files found in the project folder.")
+        print("❌ Error: No HTML files found.")
+        return [], []
+    print(f"✅ Discovered and hashed {len(precache_list)} local files.")
+    return precache_list, html_files
 
-    start_html = pick_start_html(PROJECT_DIR, html_files)
-    start_rel_url = "./" + os.path.relpath(start_html, PROJECT_DIR).replace("\\", "/")
-    manifest, _ = create_manifest(PROJECT_DIR, icon_metadata, start_html)
-
-    updated_htmls, preserved_htmls = ensure_html_pwa_ready(html_files)
-    precache_list, html_files = discover_assets(PROJECT_DIR, generated_icons + [favicon_entry])
-    manifest_hash = get_file_hash(os.path.join(PROJECT_DIR, "manifest.json"))
-    precache_list.append({"url": "./manifest.json", "revision": manifest_hash})
-
-    bundle_hash = build_bundle_hash(precache_list)
-    slug = re.sub(r"[^a-z0-9]+", "-", manifest["short_name"].lower()).strip("-") or "pwa-app"
-    cache_name = create_service_worker(PROJECT_DIR, precache_list, start_rel_url, slug, bundle_hash)
-    base_version = read_base_version(PROJECT_DIR)
-    version_data = create_version_file(PROJECT_DIR, base_version, bundle_hash, cache_name, len(precache_list))
-
-    summary_lines = [
-        f"App: {manifest['short_name']}",
-        f"Logo: {os.path.basename(logo_path)}",
-        f"Generated: favicon.ico, 8 PNG icons, manifest.json, sw.js, version.json",
-        f"Precached Assets: {len(precache_list)} local files",
-        f"SW Cache Version: {cache_name}",
-        f"Build Version: {version_data['version']}",
-    ]
-    if preserved_htmls:
-        summary_lines.append(f"HTML Preserved (built-in PWA engine): {', '.join(preserved_htmls)}")
-    if updated_htmls:
-        summary_lines.append(f"HTML Updated: {', '.join(updated_htmls)}")
-    summary_lines.append("\nRe-run this script anytime you update your HTML or logo.")
-    return "\n".join(summary_lines)
-
-
-if __name__ == "__main__":
+def create_manifest(output_dir, icon_metadata, html_files):
+    print("\n--- 3. Creating manifest.json ---")
+    start_url, app_title_from_html = "index.html", None
+    potential_mains = [f for f in html_files if "index.html" in f.lower()] or html_files
+    if not potential_mains:
+        print("❌ Error: No suitable start file (like index.html) found.")
+        return
+    start_file_path = potential_mains[0]
+    start_url = os.path.relpath(start_file_path, output_dir).replace("\\", "/")
     try:
-        summary = run_build()
-        show_popup("PWA Builder — Success", summary, is_error=False)
-    except Exception as exc:
-        show_popup("PWA Builder — Error", str(exc), is_error=True)
-        sys.exit(1)
+        with open(start_file_path, 'r', encoding='utf-8', errors='ignore') as f:
+            soup = BeautifulSoup(f.read(), 'html.parser')
+            if soup.title and soup.title.string:
+                app_title_from_html = soup.title.string.strip()
+                print(f"✅ Detected App Title: '{app_title_from_html}'")
+    except Exception as e:
+        print(f"⚠️ Could not read title from HTML: {e}")
+    manifest = {
+        "name": app_title_from_html or APP_NAME,
+        "short_name": app_title_from_html or SHORT_NAME,
+        "description": APP_DESCRIPTION,
+        "start_url": start_url,
+        "display": "standalone",
+        "background_color": BACKGROUND_COLOR,
+        "theme_color": THEME_COLOR,
+        "orientation": "portrait-primary",
+        "icons": icon_metadata
+    }
+    with open(os.path.join(output_dir, "manifest.json"), 'w', encoding='utf-8') as f:
+        json.dump(manifest, f, indent=2)
+    print(f"✅ Created: manifest.json")
+
+def create_service_worker(output_dir, precache_list):
+    print("\n--- 4. Creating sw.js (Service Worker) ---")
+    sw_template = f"""
+// Auto-generated by PWA builder script.
+importScripts('https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-sw.js');
+
+if (workbox) {{
+    console.log(`Workbox is loaded.`);
+    
+    self.addEventListener('message', (event) => {{
+      if (event.data && event.data.type === 'SKIP_WAITING') {{
+        console.log('Service Worker received SKIP_WAITING message, activating now.');
+        self.skipWaiting();
+      }}
+    }});
+
+    workbox.precaching.precacheAndRoute({json.dumps(precache_list, indent=4)});
+
+    workbox.routing.registerRoute(
+        ({{request}}) => request.destination === 'style' || request.destination === 'script',
+        new workbox.strategies.StaleWhileRevalidate({{ cacheName: 'asset-cache' }})
+    );
+
+    workbox.routing.registerRoute(
+        ({{request}}) => request.destination === 'image',
+        new workbox.strategies.CacheFirst({{
+            cacheName: 'image-cache',
+            plugins: [ new workbox.expiration.ExpirationPlugin({{ maxEntries: 60, maxAgeSeconds: 30 * 24 * 60 * 60 }}) ],
+        }})
+    );
+
+    workbox.routing.setCatchHandler(async ({{event}}) => {{
+        if (event.request.destination === 'document') {{
+            return await caches.match('offline.html') || Response.error();
+        }}
+        return Response.error();
+    }});
+
+}} else {{
+    console.log(`Workbox failed to load.`);
+}}
+"""
+    with open(os.path.join(output_dir, "sw.js"), 'w', encoding='utf-8') as f:
+        f.write(sw_template.strip())
+    print("✅ Created: sw.js")
+
+def create_pwa_register(output_dir):
+    """Create the external pwa-register.js file."""
+    print("\n--- 5A. Creating pwa-register.js ---")
+    register_content = """\
+// PWA Service Worker Registration
+// Auto-generated by PWA builder script — do not edit manually.
+import { Workbox } from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
+
+function registerSW(swUrl) {
+  const wb = new Workbox(swUrl);
+  wb.addEventListener('waiting', () => {
+    console.log('A new service worker is waiting to activate.');
+    wb.messageSW({ type: 'SKIP_WAITING' });
+  });
+  wb.addEventListener('controlling', () => {
+    console.log('The new service worker is now in control. Reloading page for updates...');
+    window.location.reload();
+  });
+  wb.register();
+}
+
+fetch('./version.json?t=' + new Date().getTime())
+  .then(r => r.json())
+  .then(data => registerSW('./sw.js?v=' + data.version))
+  .catch(() => registerSW('./sw.js'));
+"""
+    with open(os.path.join(output_dir, "pwa-register.js"), 'w', encoding='utf-8') as f:
+        f.write(register_content)
+    print("✅ Created: pwa-register.js")
+
+def update_html_files(html_files):
+
+    print("\n--- 5B. Updating HTML Files ---")
+    import time
+    version_data = {"version": int(time.time())}
+    with open(os.path.join(PROJECT_DIR, "version.json"), 'w', encoding='utf-8') as f:
+        json.dump(version_data, f)
+        
+    manifest_link_str = '<link rel="manifest" href="manifest.json">'
+    favicon_link_str = '<link rel="icon" type="image/x-icon" href="favicon.ico">'
+    sw_script_tag = '<script type="module" src="./pwa-register.js"></script>'
+
+    _pwa_src_re = re.compile(r'<script\b[^>]*\bsrc\s*=\s*(["\'])[^"\']*pwa-register[^"\']*\1[^>]*>\s*</script\s*>', re.IGNORECASE)
+    _pwa_inline_re = re.compile(r'<script\b(?![^>]*\bsrc\s*=)[^>]*>(?:(?!</script>).)*?(?:workbox-window|navigator\.serviceWorker|wb\.register|messageSW)(?:(?!</script>).)*?</script\s*>', re.IGNORECASE | re.DOTALL)
+
+    _register_file = os.path.join(PROJECT_DIR, 'pwa-register.js')
+    _register_alt = os.path.join(PROJECT_DIR, 'assets', 'js', 'pwa-register.js')
+    if not os.path.exists(_register_file) and os.path.exists(_register_alt):
+        _register_file = _register_alt
+
+    for html_path in html_files:
+        try:
+            with open(html_path, 'r', encoding='utf-8', errors='ignore') as f:
+                content = f.read()
+
+            _rel = os.path.relpath(_register_file, os.path.dirname(os.path.abspath(html_path))).replace('\\', '/')
+            if not _rel.startswith('.'):
+                _rel = './' + _rel
+
+            # drop any old inline service-worker registration
+            updated = _pwa_inline_re.sub('', content)
+
+            _kept = [False]
+            def _set_src(m):
+                if _kept[0]:
+                    return ''
+                _kept[0] = True
+                return re.sub(r'src\s*=\s*(["\'])[^"\']*\1', 'src="%s"' % _rel, m.group(0), count=1)
+            if _pwa_src_re.search(updated):
+                updated = _pwa_src_re.sub(_set_src, updated)
+            else:
+                _tag = sw_script_tag
+                _tag = re.sub(r'src\s*=\s*(["\'])[^"\']*\1', 'src="%s"' % _rel, _tag, count=1)
+                if re.search(r'</body>', updated, re.IGNORECASE):
+                    updated = re.sub(r'</body>', lambda m: _tag + m.group(0), updated, count=1, flags=re.IGNORECASE)
+                else:
+                    updated = updated + _tag
+            if manifest_link_str and not re.search(r'rel=["\']manifest["\']', updated, re.IGNORECASE) and re.search(r'</head>', updated, re.IGNORECASE):
+                updated = re.sub(r'</head>', lambda m: manifest_link_str + m.group(0), updated, count=1, flags=re.IGNORECASE)
+            if favicon_link_str and not re.search(r'rel=["\']icon["\']', updated, re.IGNORECASE) and re.search(r'</head>', updated, re.IGNORECASE):
+                updated = re.sub(r'</head>', lambda m: favicon_link_str + m.group(0), updated, count=1, flags=re.IGNORECASE)
+            if updated != content:
+                with open(html_path, 'w', encoding='utf-8') as f:
+                    f.write(updated)
+                print('   - Updated ' + os.path.basename(html_path))
+        except Exception as e:
+            print('   ? Could not update ' + os.path.basename(html_path) + ': ' + str(e))
+
+    print('? HTML files updated.')
+if __name__ == "__main__":
+    print(f"🚀 Starting PWA Build Script [v{VERSION}]...")
+    offline_page_path = os.path.join(PROJECT_DIR, 'offline.html')
+    if not os.path.exists(offline_page_path):
+        with open(offline_page_path, 'w', encoding='utf-8') as f:
+            f.write("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Offline</title></head><body><h1>You are offline.</h1></body></html>")
+        print("✅ Created 'offline.html'.")
+
+    favicon_entry = generate_favicon(SOURCE_LOGO_PATH, PROJECT_DIR)
+    generated_icons, icon_metadata = generate_pwa_icons(SOURCE_LOGO_PATH, PROJECT_DIR)
+
+    precache_list, html_files = discover_assets(PROJECT_DIR, generated_icons + ([favicon_entry] if favicon_entry else []))
+    
+    if html_files:
+        create_manifest(PROJECT_DIR, icon_metadata, html_files)
+        create_service_worker(PROJECT_DIR, precache_list)
+        create_pwa_register(PROJECT_DIR)
+        update_html_files(html_files)
+        print(f"\n🎉 PWA setup is complete!")
+    else:
+        print("\n❌ Script stopped: No HTML files were found.")
