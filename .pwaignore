@@ -1,0 +1,5 @@
+﻿# Files kept OUT of the offline cache (one glob per line).
+# Design/marketing exports, not app assets.
+Rijal-al-Fajr-*.png
+facebook post.txt
+*.md

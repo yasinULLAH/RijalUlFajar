@@ -1,52 +1,81 @@
 {
-  "name": "Rijal al-Fajr \u2022 \u0631\u062c\u0627\u0644 \u0627\u0644\u0641\u062c\u0631 \u2014 Dawn Prayer Companion",
+  "id": "./",
+  "name": "Rijal al-Fajr • رجال الفجر — Dawn Prayer Companion",
   "short_name": "Rijal al-Fajr",
-  "description": "Rijal al-Fajr (\u0631\u062c\u0627\u0644 \u0627\u0644\u0641\u062c\u0631) \u2014 Production mobile-first Islamic community PWA to wake up for Fajr together with friends, family, and children.",
-  "start_url": "index.html",
+  "description": "Rijal al-Fajr (رجال الفجر) — Production mobile-first Islamic community PWA to wake up for Fajr together with friends, family, and children.",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
   "background_color": "#F4F7F6",
   "theme_color": "#0F6B50",
-  "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "auto",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-72.png",
       "sizes": "72x72",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-96.png",
       "sizes": "96x96",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-128.png",
       "sizes": "128x128",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-144.png",
       "sizes": "144x144",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-152.png",
       "sizes": "152x152",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-384.png",
       "sizes": "384x384",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
