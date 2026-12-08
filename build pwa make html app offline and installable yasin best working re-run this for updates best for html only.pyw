@@ -1,18 +1,42 @@
 import os
+import sys
 import json
 import re
 import hashlib
 from PIL import Image
 from bs4 import BeautifulSoup
 
+# Windows consoles default to cp1252 and crash on the emoji status output.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 SOURCE_LOGO_PATH = r"logo.png"
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
-APP_NAME = "My Web App"
-SHORT_NAME = "WebApp"
-APP_DESCRIPTION = "A description of the web application."
-BACKGROUND_COLOR = "#ffffff"
-THEME_COLOR = "#007bff"
+APP_NAME = "Rijal al-Fajr • رجال الفجر — Dawn Prayer Companion"
+SHORT_NAME = "Rijal al-Fajr"
+APP_DESCRIPTION = (
+    "Rijal al-Fajr (رجال الفجر) — Production mobile-first Islamic community PWA "
+    "to wake up for Fajr together with friends, family, and children."
+)
+BACKGROUND_COLOR = "#F4F7F6"
+THEME_COLOR = "#0F6B50"
 VERSION = "1.0.9"
+
+# Never precache these: the build script rewrites them on every run, and
+# version.json must always be fetched from the network to detect updates.
+SKIP_FILES = {"version.json", "sw.js", "version.txt"}
+# Dev artifacts that must not bloat the precache (design screenshots, docs).
+SKIP_PREFIXES = ("Rijal-al-Fajr",)
+# Packaging/build tooling that lives in the repo but is not part of the web app.
+EXCLUDED_DIRS = {"build", "dist", "release", "release-assets", "node_modules", "__pycache__"}
+ALLOWED_ASSET_EXTS = {
+    ".html", ".htm", ".css", ".js", ".mjs", ".json",
+    ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico",
+    ".woff", ".woff2", ".ttf", ".mp3", ".wav", ".ogg",
+}
 
 def get_file_hash(path):
     hasher = hashlib.md5()
@@ -71,31 +95,52 @@ def generate_pwa_icons(source_path, output_dir):
         print(f"❌ Error generating icons: {e}")
         return [], []
 
-def discover_assets(project_dir, generated_icons):
-    print(f"\n--- 2. Discovering App Files and Generating Hashes ---")
+def find_html_files(project_dir):
+    print("\n--- 2. Discovering HTML Files ---")
+    html_files = []
+    for root, _, files in os.walk(project_dir):
+        parts = os.path.normpath(root).split(os.sep)
+        if any(part.startswith('.') or part in EXCLUDED_DIRS for part in parts):
+            continue
+        for file in files:
+            if file.lower().endswith((".html", ".htm")):
+                html_files.append(os.path.join(root, file))
+    if not html_files:
+        print("❌ Error: No HTML files found.")
+    else:
+        print(f"✅ Found {len(html_files)} HTML file(s).")
+    return html_files
+
+def build_precache_list(project_dir, generated_icons):
+    """Hash the FINAL files, so call this only after every file is generated.
+
+    Hashing before index.html / manifest.json / pwa-register.js are rewritten
+    leaves stale revisions in sw.js, which makes the browser keep serving the
+    old page from cache.
+    """
+    print(f"\n--- 6. Hashing Final Files for Precache ---")
     precache_list = generated_icons[:]
     existing_urls = {entry['url'] for entry in precache_list}
-    html_files = []
-    
+
     for root, _, files in os.walk(project_dir):
-        if any(part.startswith('.') for part in root.split(os.sep)):
+        parts = os.path.normpath(root).split(os.sep)
+        if any(part.startswith('.') or part in EXCLUDED_DIRS for part in parts):
             continue
         for file in files:
             file_path = os.path.join(root, file)
             relative_path = os.path.relpath(file_path, project_dir).replace("\\", "/")
-            if relative_path in existing_urls or file == "version.json":
+            if relative_path in existing_urls or relative_path in SKIP_FILES:
                 continue
-            if file.endswith(".html"):
-                html_files.append(file_path)
+            if os.path.splitext(file)[1].lower() not in ALLOWED_ASSET_EXTS:
+                continue
+            if file.startswith(SKIP_PREFIXES):
+                continue
             file_hash = get_file_hash(file_path)
             if file_hash:
                 precache_list.append({"url": relative_path, "revision": file_hash})
                 existing_urls.add(relative_path)
-    if not html_files:
-        print("❌ Error: No HTML files found.")
-        return [], []
-    print(f"✅ Discovered and hashed {len(precache_list)} local files.")
-    return precache_list, html_files
+    print(f"✅ Hashed {len(precache_list)} files for precache.")
+    return precache_list
 
 def create_manifest(output_dir, icon_metadata, html_files):
     print("\n--- 3. Creating manifest.json ---")
@@ -116,7 +161,7 @@ def create_manifest(output_dir, icon_metadata, html_files):
         print(f"⚠️ Could not read title from HTML: {e}")
     manifest = {
         "name": app_title_from_html or APP_NAME,
-        "short_name": app_title_from_html or SHORT_NAME,
+        "short_name": SHORT_NAME,
         "description": APP_DESCRIPTION,
         "start_url": start_url,
         "display": "standalone",
@@ -205,6 +250,33 @@ fetch('./version.json?t=' + new Date().getTime())
         f.write(register_content)
     print("✅ Created: pwa-register.js")
 
+def _strip_inline_sw_registration(content):
+    """Remove only small, purpose-built inline service-worker registration snippets.
+
+    The main application bundle may legitimately reference
+    ``navigator.serviceWorker``. A pattern that matches any inline script
+    containing those keywords deletes the entire app, so anything larger than
+    INLINE_SW_MAX_CHARS is always left untouched.
+    """
+    INLINE_SW_MAX_CHARS = 4000
+    block_re = re.compile(
+        r'<script\b(?![^>]*\bsrc\s*=)[^>]*>(?:(?!</script>).)*?</script\s*>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    sw_marker_re = re.compile(
+        r'workbox-window|navigator\s*\.\s*serviceWorker|wb\.register|messageSW',
+        re.IGNORECASE,
+    )
+
+    def _replace(match):
+        block = match.group(0)
+        if len(block) > INLINE_SW_MAX_CHARS:
+            return block
+        return '' if sw_marker_re.search(block) else block
+
+    return block_re.sub(_replace, content)
+
+
 def update_html_files(html_files):
 
     print("\n--- 5B. Updating HTML Files ---")
@@ -218,7 +290,6 @@ def update_html_files(html_files):
     sw_script_tag = '<script type="module" src="./pwa-register.js"></script>'
 
     _pwa_src_re = re.compile(r'<script\b[^>]*\bsrc\s*=\s*(["\'])[^"\']*pwa-register[^"\']*\1[^>]*>\s*</script\s*>', re.IGNORECASE)
-    _pwa_inline_re = re.compile(r'<script\b(?![^>]*\bsrc\s*=)[^>]*>(?:(?!</script>).)*?(?:workbox-window|navigator\.serviceWorker|wb\.register|messageSW)(?:(?!</script>).)*?</script\s*>', re.IGNORECASE | re.DOTALL)
 
     _register_file = os.path.join(PROJECT_DIR, 'pwa-register.js')
     _register_alt = os.path.join(PROJECT_DIR, 'assets', 'js', 'pwa-register.js')
@@ -235,7 +306,7 @@ def update_html_files(html_files):
                 _rel = './' + _rel
 
             # drop any old inline service-worker registration
-            updated = _pwa_inline_re.sub('', content)
+            updated = _strip_inline_sw_registration(content)
 
             _kept = [False]
             def _set_src(m):
@@ -275,13 +346,21 @@ if __name__ == "__main__":
     favicon_entry = generate_favicon(SOURCE_LOGO_PATH, PROJECT_DIR)
     generated_icons, icon_metadata = generate_pwa_icons(SOURCE_LOGO_PATH, PROJECT_DIR)
 
-    precache_list, html_files = discover_assets(PROJECT_DIR, generated_icons + ([favicon_entry] if favicon_entry else []))
-    
+    html_files = find_html_files(PROJECT_DIR)
+
     if html_files:
-        create_manifest(PROJECT_DIR, icon_metadata, html_files)
-        create_service_worker(PROJECT_DIR, precache_list)
+        # Order matters: every generated file must be written before it is
+        # hashed, otherwise the precache revisions in sw.js are stale and the
+        # browser keeps serving the old page from cache.
         create_pwa_register(PROJECT_DIR)
         update_html_files(html_files)
+        create_manifest(PROJECT_DIR, icon_metadata, html_files)
+
+        precache_list = build_precache_list(
+            PROJECT_DIR,
+            generated_icons + ([favicon_entry] if favicon_entry else []),
+        )
+        create_service_worker(PROJECT_DIR, precache_list)
         print(f"\n🎉 PWA setup is complete!")
     else:
         print("\n❌ Script stopped: No HTML files were found.")

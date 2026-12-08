@@ -1,11 +1,11 @@
 {
   "name": "Rijal al-Fajr \u2022 \u0631\u062c\u0627\u0644 \u0627\u0644\u0641\u062c\u0631 \u2014 Dawn Prayer Companion",
-  "short_name": "Rijal al-Fajr \u2022 \u0631\u062c\u0627\u0644 \u0627\u0644\u0641\u062c\u0631 \u2014 Dawn Prayer Companion",
-  "description": "A description of the web application.",
+  "short_name": "Rijal al-Fajr",
+  "description": "Rijal al-Fajr (\u0631\u062c\u0627\u0644 \u0627\u0644\u0641\u062c\u0631) \u2014 Production mobile-first Islamic community PWA to wake up for Fajr together with friends, family, and children.",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#007bff",
+  "background_color": "#F4F7F6",
+  "theme_color": "#0F6B50",
   "orientation": "portrait-primary",
   "icons": [
     {

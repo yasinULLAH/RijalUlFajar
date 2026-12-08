@@ -49,36 +49,8 @@ if (workbox) {
         "revision": "364054424e504bc7d780c844f6821eaa"
     },
     {
-        "url": ".gitattributes",
-        "revision": "841874fe8915ba43b2ccc7161e94d588"
-    },
-    {
-        "url": ".gitignore",
-        "revision": "fd95dacad344d197afe0dd7f2e55e4b5"
-    },
-    {
-        "url": "build pwa make html app offline and installable yasin best working re-run this for updates best for html only.pyw",
-        "revision": "4277ac13489f33bde5d696f61d4a48f4"
-    },
-    {
-        "url": "BUILDING.md",
-        "revision": "17d7e7df0a9711a82c612bce17fbb5dd"
-    },
-    {
-        "url": "CLIENT-README.md",
-        "revision": "55d3b9390b5df43ac231f2a05f613d7d"
-    },
-    {
-        "url": "facebook post.txt",
-        "revision": "4363300025748439f2e29440bea6dff7"
-    },
-    {
-        "url": "FEATURES-REPORT.md",
-        "revision": "c67ce1b0ca6832dfed49c19103566256"
-    },
-    {
         "url": "index.html",
-        "revision": "a6c84973f4418146437cb19669824ac3"
+        "revision": "fc02dc65743138e08ca7826d2b787862"
     },
     {
         "url": "logo.png",
@@ -86,119 +58,15 @@ if (workbox) {
     },
     {
         "url": "manifest.json",
-        "revision": "ef5cc698410d89751b6ed8c32f473716"
+        "revision": "862a0ee68250e521fc67b2df4287809b"
     },
     {
         "url": "offline.html",
-        "revision": "7656c61e25225c4fcc77cb000be6d527"
+        "revision": "0d5914caf75b8949dfe37a0aabc72a72"
     },
     {
-        "url": "README.md",
-        "revision": "6505d7f6f9c20b725a1335431dc405e2"
-    },
-    {
-        "url": "Rijal-al-Fajr-\u2022-\u0631\u062c\u0627\u0644-\u0627\u0644\u0641\u062c\u0631-\u2014-Dawn-Prayer-Companion-11-30-2026_09_45_AM.png",
-        "revision": "9465146df21b82515b22830de8638f89"
-    },
-    {
-        "url": "Rijal-al-Fajr-\u2022-\u0631\u062c\u0627\u0644-\u0627\u0644\u0641\u062c\u0631-\u2014-Dawn-Prayer-Companion-11-30-2026_09_46_AM.png",
-        "revision": "e1e75ef87732bc837669d0a6fdbf20b7"
-    },
-    {
-        "url": "Rijal-al-Fajr-\u2022-\u0631\u062c\u0627\u0644-\u0627\u0644\u0641\u062c\u0631-\u2014-Dawn-Prayer-Companion-11-30-2026_09_47_AM.png",
-        "revision": "f587a0b18c6152a6eafbc18cde8a8e30"
-    },
-    {
-        "url": "Rijal-al-Fajr-\u2022-\u0631\u062c\u0627\u0644-\u0627\u0644\u0641\u062c\u0631-\u2014-Dawn-Prayer-Companion-11-30-2026_09_47_AM2.png",
-        "revision": "40dacc3acfb6d9701aad1ff9c16ac69f"
-    },
-    {
-        "url": "Rijal-al-Fajr-\u2022-\u0631\u062c\u0627\u0644-\u0627\u0644\u0641\u062c\u0631-\u2014-Dawn-Prayer-Companion-11-30-2026_09_47_AM3.png",
-        "revision": "6aa6c16df6b88d1f555d32696e4e7d92"
-    },
-    {
-        "url": "Rijal-al-Fajr-\u2022-\u0631\u062c\u0627\u0644-\u0627\u0644\u0641\u062c\u0631-\u2014-Dawn-Prayer-Companion-11-30-2026_09_48_AM4.png",
-        "revision": "a1244a68079f13b36a7af4544a0290e0"
-    },
-    {
-        "url": "sw.js",
-        "revision": "b747b411372fd2bf73d1b022222ec98e"
-    },
-    {
-        "url": "version.txt",
-        "revision": "2542b79651fab56d0ebfff75a0fdf7be"
-    },
-    {
-        "url": "build/android/build.gradle",
-        "revision": "fe17d36fa79fcb3bef5d3be7014680e1"
-    },
-    {
-        "url": "build/android/gradle.properties",
-        "revision": "04940416c7493ad292c112c1fc83a331"
-    },
-    {
-        "url": "build/android/settings.gradle",
-        "revision": "08e49556634ec6405fe2dbfe84cfe30d"
-    },
-    {
-        "url": "build/android/app/build.gradle",
-        "revision": "f8983e6d723dd5bc7e5e5616b3102956"
-    },
-    {
-        "url": "build/android/app/src/main/AndroidManifest.xml",
-        "revision": "4b90e8456fbcecf7e97b2d1d10a94633"
-    },
-    {
-        "url": "build/android/app/src/main/java/com/rijalalfajr/app/MainActivity.java",
-        "revision": "851bfa1748ca3563ddd366ddea0f5b03"
-    },
-    {
-        "url": "build/android/app/src/main/res/drawable/ic_launcher_background.xml",
-        "revision": "c219c3f3e7736a5d4d6215b23a9e12c2"
-    },
-    {
-        "url": "build/android/app/src/main/res/drawable/ic_launcher_foreground.xml",
-        "revision": "bd6fbad21e275f1a5423cf7c2b6f9cde"
-    },
-    {
-        "url": "build/android/app/src/main/res/mipmap-anydpi/ic_launcher.xml",
-        "revision": "6004d8730c7cda80f79767829a7e9796"
-    },
-    {
-        "url": "build/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
-        "revision": "5058b724de6d93a8bb17c6f997b67221"
-    },
-    {
-        "url": "build/android/app/src/main/res/values/colors.xml",
-        "revision": "ddc64831d6b8cf2ef9c5e2e2dcd6a504"
-    },
-    {
-        "url": "build/android/app/src/main/res/values/strings.xml",
-        "revision": "be49a6c590f7a2fecb9ee6c2a678ccc6"
-    },
-    {
-        "url": "build/android/app/src/main/res/values/styles.xml",
-        "revision": "344bae8ca28f2bc4309a08244eda80b5"
-    },
-    {
-        "url": "build/ci/release-notes.sh",
-        "revision": "aec4dbf6eb214b4d19d209e21e234c30"
-    },
-    {
-        "url": "build/electron/main.js",
-        "revision": "6951b2bac1c237765a556ad5b3fb95d0"
-    },
-    {
-        "url": "build/electron/make-icon.mjs",
-        "revision": "040f25c86819a830cbe6c9b5a70f74e7"
-    },
-    {
-        "url": "build/electron/package.json",
-        "revision": "56e88cd62f7ba505a51a50124256f823"
-    },
-    {
-        "url": "build/web/build-web.mjs",
-        "revision": "fc504463516f847eb22ff25cf7921c70"
+        "url": "pwa-register.js",
+        "revision": "3ec872e4f752840ad8f85922ff6cebe7"
     }
 ]);
 
