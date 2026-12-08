@@ -3,7 +3,17 @@ importScripts('https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox
 
 if (workbox) {
     console.log(`Workbox is loaded.`);
-    
+
+    // Activate new versions immediately and take control of open pages, so the
+    // page's controllerchange handler can apply the update with ONE reload.
+    self.addEventListener('install', (event) => {
+        self.skipWaiting();
+    });
+
+    self.addEventListener('activate', (event) => {
+        event.waitUntil(self.clients.claim());
+    });
+
     self.addEventListener('message', (event) => {
       if (event.data && event.data.type === 'SKIP_WAITING') {
         console.log('Service Worker received SKIP_WAITING message, activating now.');
@@ -66,7 +76,7 @@ if (workbox) {
     },
     {
         "url": "pwa-register.js",
-        "revision": "3ec872e4f752840ad8f85922ff6cebe7"
+        "revision": "004da70af757e1b0d71c571c291caebb"
     }
 ]);
 
