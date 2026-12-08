@@ -222,6 +222,17 @@
     }
     .input-field:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 3px var(--brand-primary-soft); }
 
+    /* Quran player & live radio states */
+    .player-toggle-on {
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      box-shadow: inset 0 0 0 2px var(--brand-primary);
+    }
+    .quran-ayah-card { transition: box-shadow 0.15s ease, transform 0.15s ease; }
+    .quran-ayah-active {
+      box-shadow: 0 0 0 2px var(--brand-primary), 0 6px 18px -10px rgba(0,0,0,0.45);
+    }
+
     .day-cell {
       aspect-ratio: 1 / 1;
       border-radius: 10px;
@@ -1177,31 +1188,16 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <select id="quranSurahSelect" class="input-field text-xs font-bold">
+                <select id="quranSurahSelect" class="input-field text-xs font-bold" aria-label="Surah">
                   <option value="ayah-of-day">✨ Ayah of the Day</option>
                   <option value="random-ayah">🎲 Random Inspiration Ayah</option>
-                  <option value="1">1. Al-Fatihah (الفاتحة)</option>
-                  <option value="36">36. Ya-Sin (يس)</option>
-                  <option value="18">18. Al-Kahf — Friday (الكهف)</option>
-                  <option value="55">55. Ar-Rahman (الرحمن)</option>
-                  <option value="56">56. Al-Waqiah (الواقعة)</option>
-                  <option value="67">67. Al-Mulk (الملك)</option>
-                  <option value="78">78. An-Naba (النبأ)</option>
-                  <option value="87">87. Al-A'la (الأعلى)</option>
-                  <option value="89">89. Al-Fajr (الفجر)</option>
-                  <option value="93">93. Ad-Duhaa (الضحى)</option>
-                  <option value="112">112. Al-Ikhlas (الإخلاص)</option>
                 </select>
                 <select id="quranTransSelect" class="input-field text-xs font-semibold">
                   <option value="en.asad">English (Muhammad Asad)</option>
                   <option value="ur.jalandhry">اردو (Fateh Muhammad Jalandhry)</option>
                   <option value="none">Arabic Only (عربي فقط)</option>
                 </select>
-                <select id="quranReciterSelect" class="input-field text-xs font-semibold">
-                  <option value="ar.alafasy">Mishary Rashid Alafasy</option>
-                  <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
-                  <option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
-                </select>
+                <select id="quranReciterSelect" class="input-field text-xs font-semibold" aria-label="Reciter"></select>
               </div>
 
               <div class="grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
@@ -1214,11 +1210,34 @@
                 </button>
               </div>
 
-              <div id="quranAudioBar" class="hidden surface-soft p-3 space-y-1.5">
-                <div class="text-[11px] font-bold flex items-center justify-between">
-                  <span id="quranAudioLabel">Recitation Audio</span>
-                  <span class="text-[10px]" style="color: var(--text-muted);">Al Quran Cloud CDN</span>
+              <div id="quranAudioBar" class="surface-soft p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="quranAudioLabel" class="text-[11px] font-bold truncate">Al-Fatihah 1:1 — Mishary Rashid Alafasy</span>
+                  <span class="text-[10px] shrink-0" style="color: var(--text-muted);">Al Quran Cloud CDN</span>
                 </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" id="quranPrevAyahBtn" class="surface-soft py-2 rounded-xl text-[11px] font-bold tap-btn flex items-center justify-center gap-1" aria-label="Previous ayah">
+                    <i data-lucide="skip-back" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="playerPrev">Prev</span>
+                  </button>
+                  <button type="button" id="quranPlayerToggleBtn" class="primary-btn py-2 rounded-xl text-[11px] font-extrabold tap-btn flex items-center justify-center gap-1" aria-label="Play or pause ayah">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    <span id="quranPlayerToggleLabel">Play</span>
+                  </button>
+                  <button type="button" id="quranNextAyahBtn" class="surface-soft py-2 rounded-xl text-[11px] font-bold tap-btn flex items-center justify-center gap-1" aria-label="Next ayah">
+                    <span data-i18n="playerNext">Next</span>
+                    <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 items-center">
+                  <select id="quranAyahSelect" class="input-field text-[11px] font-bold" aria-label="Ayah"></select>
+                  <button type="button" id="quranRepeatAyahBtn" class="surface-soft py-2 rounded-xl text-[11px] font-bold tap-btn" data-on="0" aria-pressed="false" data-i18n="playerRepeat">🔁 Repeat Ayah</button>
+                  <button type="button" id="quranAutoNextBtn" class="surface-soft py-2 rounded-xl text-[11px] font-bold tap-btn" data-on="1" aria-pressed="true" data-i18n="playerAutoNext">⏩ Auto-continue</button>
+                  <button type="button" id="quranPlayerOpenReaderBtn" class="surface-soft py-2 rounded-xl text-[11px] font-bold tap-btn" data-i18n="playerShowText">Read Text</button>
+                </div>
+
                 <audio id="quranAudioPlayer" controls preload="none" class="w-full h-9"></audio>
               </div>
 
@@ -1241,17 +1260,15 @@
                 <span id="radioStatusBadge" class="gold-badge px-2.5 py-0.5 rounded-full text-[10px] font-bold">Stopped</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <select id="radioStationSelect" class="input-field text-xs font-bold sm:col-span-2">
-                  <option value="https://backup.qurango.net/radio/mishary_alafasi">Mishary Alafasy — Continuous Quran</option>
-                  <option value="https://backup.qurango.net/radio/mahmoud_khalil_alhussary">Mahmoud Al-Husary — Murattal</option>
-                  <option value="https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad">Abdul Basit — Mujawwad</option>
-                  <option value="https://backup.qurango.net/radio/tarateel">Calm Dawn Recitations (Tarateel)</option>
-                </select>
-                <button type="button" id="toggleRadioPlayBtn" class="primary-btn py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-btn">
+                <select id="radioStationSelect" class="input-field text-xs font-bold sm:col-span-2" aria-label="Live radio station"></select>
+                <button type="button" id="toggleRadioPlayBtn" class="primary-btn py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 tap-btn" aria-pressed="false">
                   <i data-lucide="play" class="w-4 h-4"></i>
                   <span id="radioPlayLabel">Play Radio</span>
                 </button>
               </div>
+              <p class="text-[10px] leading-snug" style="color: var(--text-muted);" data-i18n="radioHint">
+                Live streams come from free public servers that occasionally go down — the player retries and switches mirrors automatically. For on-demand playback with Surah &amp; Ayah control, use the Quran Player above.
+              </p>
               <audio id="quranRadioAudio" preload="none" class="hidden"></audio>
             </div>
           </div>
@@ -2734,6 +2751,20 @@
           loadSurahBtn: 'Load Surah / Ayah',
           quranRadioTitle: 'Live Post-Fajr Quran Radio',
           quranRadioSub: 'Stream 24/7 peaceful Quran recitations when online',
+          radioHint: 'Live streams come from free public servers that occasionally go down — the player retries and switches mirrors automatically. For on-demand playback with Surah & Ayah control, use the Quran Player above.',
+          radioPlayBtn: 'Play Radio', radioStopBtn: 'Stop Radio', radioStopped: 'Stopped',
+          radioConnecting: 'Connecting…', radioBuffering: 'Buffering…', radioSwitching: 'Switching mirror…',
+          radioLive: 'Live Playing 🔊', radioUnavailable: 'Unavailable', radioOffline: 'Offline',
+          radioNeedsInternet: 'Live Quran Radio needs an internet connection',
+          radioFailedToast: 'Stream servers are busy — try again in a moment, or use the Quran Player above for on-demand Surah/Ayah playback.',
+          radioStoppedToast: 'Live radio stopped',
+          playerPlay: 'Play', playerPause: 'Pause', playerPrev: 'Prev', playerNext: 'Next',
+          playerRepeat: '🔁 Repeat Ayah', playerAutoNext: '⏩ Auto-continue', playerShowText: 'Read Text',
+          playerPlayAyah: 'Play Ayah',
+          playerNeedsInternet: 'Ayah audio streams online — connect to the internet to listen',
+          playerCannotPlay: 'Could not load this ayah — try another reciter',
+          playerTapAgain: 'Tap play once more to start the audio',
+          playerSurahComplete: 'Surah complete — MashaAllah 🤲',
           rssFeedTitle: 'Islamic Podcasts & RSS Reader',
           rssFeedSub: 'Fresh dawn lectures, Yaqeen articles & your custom RSS feeds (cached offline)',
           refreshFeedBtn: 'Refresh Feed',
@@ -2882,6 +2913,20 @@
           loadSurahBtn: 'سورت / آیت لوڈ کریں',
           quranRadioTitle: 'لائیو قرآن ریڈیو',
           quranRadioSub: 'آن لائن ہونے پر 24 گھنٹے پرسکون تلاوت سنیں',
+          radioHint: 'لائیو اسٹریم مفت عوامی سرورز سے آتے ہیں جو کبھی بند ہو جاتے ہیں — پلیئر خودکار طور پر دوبارہ کوشش کرتا ہے اور متبادل سرور پر منتقل ہو جاتا ہے۔ سورت اور آیت کے مکمل کنٹرول کے لیے اوپر موجود قرآن پلیئر استعمال کریں۔',
+          radioPlayBtn: 'ریڈیو چلائیں', radioStopBtn: 'ریڈیو بند کریں', radioStopped: 'بند',
+          radioConnecting: 'رابطہ ہو رہا ہے…', radioBuffering: 'بفر ہو رہا ہے…', radioSwitching: 'متبادل سرور…',
+          radioLive: 'لائیو چل رہا ہے 🔊', radioUnavailable: 'دستیاب نہیں', radioOffline: 'آف لائن',
+          radioNeedsInternet: 'لائیو قرآن ریڈیو کے لیے انٹرنیٹ ضروری ہے',
+          radioFailedToast: 'اسٹریم سرورز مصروف ہیں — کچھ دیر بعد دوبارہ کوشش کریں، یا اوپر قرآن پلیئر سے سورت/آیت چلائیں۔',
+          radioStoppedToast: 'لائیو ریڈیو بند کر دیا گیا',
+          playerPlay: 'چلائیں', playerPause: 'روکیں', playerPrev: 'پچھلی', playerNext: 'اگلی',
+          playerRepeat: '🔁 آیت دہرائیں', playerAutoNext: '⏩ خودکار تسلسل', playerShowText: 'متن پڑھیں',
+          playerPlayAyah: 'آیت چلائیں',
+          playerNeedsInternet: 'آیت کی آڈیو آن لائن اسٹریم ہوتی ہے — سننے کے لیے انٹرنیٹ جوڑیں',
+          playerCannotPlay: 'یہ آیت لوڈ نہیں ہو سکی — دوسرا قاری منتخب کریں',
+          playerTapAgain: 'آڈیو شروع کرنے کے لیے دوبارہ پلے دبائیں',
+          playerSurahComplete: 'سورت مکمل — ماشاءاللہ 🤲',
           rssFeedTitle: 'اسلامی پوڈکاسٹ اور RSS فیڈز',
           rssFeedSub: 'تازہ اسلامی بیانات، مضامین اور اپنی پسندیدہ RSS فیڈز',
           refreshFeedBtn: 'فیڈ تازہ کریں',
@@ -3030,6 +3075,20 @@
           loadSurahBtn: 'تحميل السورة / الآية',
           quranRadioTitle: 'إذاعة القرآن المباشرة',
           quranRadioSub: 'استمع لتلاوات هادئة على مدار الساعة عند الاتصال',
+          radioHint: 'البث المباشر من خوادم عامة مجانية تتوقف أحياناً — يقوم المشغل بإعادة المحاولة والتحويل تلقائياً إلى خادم بديل. للتحكم الكامل بالسورة والآية استخدم مشغل القرآن أعلاه.',
+          radioPlayBtn: 'تشغيل الإذاعة', radioStopBtn: 'إيقاف الإذاعة', radioStopped: 'متوقفة',
+          radioConnecting: 'جارٍ الاتصال…', radioBuffering: 'جارٍ التحميل…', radioSwitching: 'تبديل الخادم…',
+          radioLive: 'بث مباشر 🔊', radioUnavailable: 'غير متاح', radioOffline: 'دون اتصال',
+          radioNeedsInternet: 'إذاعة القرآن المباشرة تحتاج إلى اتصال بالإنترنت',
+          radioFailedToast: 'خوادم البث مشغولة — أعد المحاولة بعد قليل، أو استخدم مشغل القرآن أعلاه للسور والآيات.',
+          radioStoppedToast: 'تم إيقاف الإذاعة',
+          playerPlay: 'تشغيل', playerPause: 'إيقاف مؤقت', playerPrev: 'السابقة', playerNext: 'التالية',
+          playerRepeat: '🔁 تكرار الآية', playerAutoNext: '⏩ متابعة تلقائية', playerShowText: 'قراءة النص',
+          playerPlayAyah: 'تشغيل الآية',
+          playerNeedsInternet: 'صوت الآيات يُبث عبر الإنترنت — اتصل بالإنترنت للاستماع',
+          playerCannotPlay: 'تعذّر تحميل هذه الآية — جرّب قارئاً آخر',
+          playerTapAgain: 'اضغط تشغيل مرة أخرى لبدء الصوت',
+          playerSurahComplete: 'اكتملت السورة — ما شاء الله 🤲',
           rssFeedTitle: 'البودكاست الإسلامي وخلاصات RSS',
           rssFeedSub: 'محاضرات الفجر ومقالات يقين وخلاصاتك المخصصة',
           refreshFeedBtn: 'تحديث الخلاصة',
@@ -5066,6 +5125,9 @@
         renderRssSourceSelect();
         renderAsmaCard();
         renderIslamicEventsCard();
+        renderQuranPlayerOptions();
+        renderRadioStationOptions();
+        initQuranMedia();
       }
 
       /* =====================================================================
@@ -7444,16 +7506,620 @@
         }
       }
 
-      /* --- 10.4 Post-Fajr Quran Reader & Live Quran Radio --- */
+      /* --- 10.4 Post-Fajr Quran Reader, Surah/Ayah Player & Live Quran Radio --- */
+
+      /* Full 114-surah table: number | arabic | english | ayah-count */
+      const QURAN_SURAH_DATA = `1|الفاتحة|Al-Fatihah|7
+2|البقرة|Al-Baqarah|286
+3|آل عمران|Aal-Imran|200
+4|النساء|An-Nisa|176
+5|المائدة|Al-Ma'idah|120
+6|الأنعام|Al-An'am|165
+7|الأعراف|Al-A'raf|206
+8|الأنفال|Al-Anfal|75
+9|التوبة|At-Tawbah|129
+10|يونس|Yunus|109
+11|هود|Hud|123
+12|يوسف|Yusuf|111
+13|الرعد|Ar-Ra'd|43
+14|إبراهيم|Ibrahim|52
+15|الحجر|Al-Hijr|99
+16|النحل|An-Nahl|128
+17|الإسراء|Al-Isra|111
+18|الكهف|Al-Kahf|110
+19|مريم|Maryam|98
+20|طه|Ta-Ha|135
+21|الأنبياء|Al-Anbiya|112
+22|الحج|Al-Hajj|78
+23|المؤمنون|Al-Mu'minun|118
+24|النور|An-Nur|64
+25|الفرقان|Al-Furqan|77
+26|الشعراء|Ash-Shu'ara|227
+27|النمل|An-Naml|93
+28|القصص|Al-Qasas|88
+29|العنكبوت|Al-Ankabut|69
+30|الروم|Ar-Rum|60
+31|لقمان|Luqman|34
+32|السجدة|As-Sajdah|30
+33|الأحزاب|Al-Ahzab|73
+34|سبأ|Saba|54
+35|فاطر|Fatir|45
+36|يس|Ya-Sin|83
+37|الصافات|As-Saffat|182
+38|ص|Sad|88
+39|الزمر|Az-Zumar|75
+40|غافر|Ghafir|85
+41|فصلت|Fussilat|54
+42|الشورى|Ash-Shura|53
+43|الزخرف|Az-Zukhruf|89
+44|الدخان|Ad-Dukhan|59
+45|الجاثية|Al-Jathiyah|37
+46|الأحقاف|Al-Ahqaf|35
+47|محمد|Muhammad|38
+48|الفتح|Al-Fath|29
+49|الحجرات|Al-Hujurat|18
+50|ق|Qaf|45
+51|الذاريات|Adh-Dhariyat|60
+52|الطور|At-Tur|49
+53|النجم|An-Najm|62
+54|القمر|Al-Qamar|55
+55|الرحمن|Ar-Rahman|78
+56|الواقعة|Al-Waqi'ah|96
+57|الحديد|Al-Hadid|29
+58|المجادلة|Al-Mujadila|22
+59|الحشر|Al-Hashr|24
+60|الممتحنة|Al-Mumtahanah|13
+61|الصف|As-Saff|14
+62|الجمعة|Al-Jumu'ah|11
+63|المنافقون|Al-Munafiqun|11
+64|التغابن|At-Taghabun|18
+65|الطلاق|At-Talaq|12
+66|التحريم|At-Tahrim|12
+67|الملك|Al-Mulk|30
+68|القلم|Al-Qalam|52
+69|الحاقة|Al-Haqqah|52
+70|المعارج|Al-Ma'arij|44
+71|نوح|Nuh|28
+72|الجن|Al-Jinn|28
+73|المزمل|Al-Muzzammil|20
+74|المدثر|Al-Muddaththir|56
+75|القيامة|Al-Qiyamah|40
+76|الإنسان|Al-Insan|31
+77|المرسلات|Al-Mursalat|50
+78|النبأ|An-Naba|40
+79|النازعات|An-Nazi'at|46
+80|عبس|Abasa|42
+81|التكوير|At-Takwir|29
+82|الانفطار|Al-Infitar|19
+83|المطففين|Al-Mutaffifin|36
+84|الانشقاق|Al-Inshiqaq|25
+85|البروج|Al-Buruj|22
+86|الطارق|At-Tariq|17
+87|الأعلى|Al-A'la|19
+88|الغاشية|Al-Ghashiyah|26
+89|الفجر|Al-Fajr|30
+90|البلد|Al-Balad|20
+91|الشمس|Ash-Shams|15
+92|الليل|Al-Layl|21
+93|الضحى|Ad-Duha|11
+94|الشرح|Ash-Sharh|8
+95|التين|At-Tin|8
+96|العلق|Al-Alaq|19
+97|القدر|Al-Qadr|5
+98|البينة|Al-Bayyinah|8
+99|الزلزلة|Az-Zalzalah|8
+100|العاديات|Al-Adiyat|11
+101|القارعة|Al-Qari'ah|11
+102|التكاثر|At-Takathur|8
+103|العصر|Al-Asr|3
+104|الهمزة|Al-Humazah|9
+105|الفيل|Al-Fil|5
+106|قريش|Quraysh|4
+107|الماعون|Al-Ma'un|7
+108|الكوثر|Al-Kawthar|3
+109|الكافرون|Al-Kafirun|6
+110|النصر|An-Nasr|3
+111|المسد|Al-Masad|5
+112|الإخلاص|Al-Ikhlas|4
+113|الفلق|Al-Falaq|5
+114|الناس|An-Nas|6`;
+
+      const QURAN_SURAHS = QURAN_SURAH_DATA.trim().split('\n').map((line, i) => {
+        const parts = line.split('|');
+        return {
+          number: i + 1,
+          arabic: parts[1] || '',
+          english: parts[2] || `Surah ${i + 1}`,
+          ayahs: parseInt(parts[3], 10) || 1,
+          offset: 0
+        };
+      });
+      QURAN_SURAHS.forEach((s, i) => { s.offset = i === 0 ? 0 : QURAN_SURAHS[i - 1].offset + QURAN_SURAHS[i - 1].ayahs; });
+
+      /* Reciters verified against cdn.islamic.network per-ayah audio.
+         `bitrate` is the stream quality that actually exists for that reciter. */
+      const QURAN_RECITERS = [
+        { id: 'ar.alafasy', name: 'Mishary Rashid Alafasy', bitrate: 128 },
+        { id: 'ar.husary', name: 'Mahmoud Khalil Al-Husary', bitrate: 128 },
+        { id: 'ar.husarymujawwad', name: 'Al-Husary (Mujawwad)', bitrate: 128 },
+        { id: 'ar.minshawi', name: 'Mohamed Siddiq Al-Minshawi', bitrate: 128 },
+        { id: 'ar.minshawimujawwad', name: 'Al-Minshawi (Mujawwad)', bitrate: 64 },
+        { id: 'ar.mahermuaiqly', name: 'Maher Al-Muaiqly', bitrate: 128 },
+        { id: 'ar.muhammadayyoub', name: 'Muhammad Ayyoub', bitrate: 128 },
+        { id: 'ar.muhammadjibreel', name: 'Muhammad Jibreel', bitrate: 128 },
+        { id: 'ar.hudhaify', name: 'Ali Al-Hudhaify', bitrate: 128 },
+        { id: 'ar.shaatree', name: 'Abu Bakr Ash-Shaatree', bitrate: 128 },
+        { id: 'ar.ahmedajamy', name: 'Ahmed Al-Ajamy', bitrate: 128 },
+        { id: 'ar.abdulbasitmurattal', name: 'Abdul Basit (Murattal)', bitrate: 64 },
+        { id: 'ar.abdurrahmaansudais', name: 'Abdurrahman As-Sudais', bitrate: 64 },
+        { id: 'ar.abdulsamad', name: 'Abdul Basit (Mujawwad)', bitrate: 64 },
+        { id: 'ar.hanirifai', name: 'Hani Ar-Rifai', bitrate: 64 },
+        { id: 'ar.saoodshuraym', name: 'Saud Ash-Shuraym', bitrate: 64 }
+      ];
+
+      /* Live radio stations — each station carries mirror URLs so a busy/dead
+         server is skipped automatically instead of failing the whole feature. */
+      const QURAN_LIVE_STATIONS = [
+        { id: 'mishary_alafasi', label: 'Mishary Alafasy — Continuous Quran', mirrors: ['https://backup.qurango.net/radio/mishary_alafasi', 'https://qurango.net/radio/mishary_alafasi'] },
+        { id: 'mahmoud_khalil_alhussary', label: 'Mahmoud Al-Husary — Murattal', mirrors: ['https://backup.qurango.net/radio/mahmoud_khalil_alhussary', 'https://qurango.net/radio/mahmoud_khalil_alhussary'] },
+        { id: 'abdulbasit_abdulsamad_mojawwad', label: 'Abdul Basit — Mujawwad', mirrors: ['https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad', 'https://qurango.net/radio/abdulbasit_abdulsamad_mojawwad'] },
+        { id: 'maher_almuaiqly', label: 'Maher Al-Muaiqly — Live Recitation', mirrors: ['https://backup.qurango.net/radio/maher_almuaiqly', 'https://qurango.net/radio/maher_almuaiqly'] },
+        { id: 'yasser_aldosari', label: 'Yasser Al-Dosari — Live Recitation', mirrors: ['https://backup.qurango.net/radio/yasser_aldosari', 'https://qurango.net/radio/yasser_aldosari'] },
+        { id: 'omar_alqazabri', label: 'Omar Al-Qazabri — Live Recitation', mirrors: ['https://backup.qurango.net/radio/omar_alqazabri', 'https://qurango.net/radio/omar_alqazabri'] },
+        { id: 'ali_jaber', label: 'Ali Jaber — Live Recitation', mirrors: ['https://backup.qurango.net/radio/ali_jaber', 'https://qurango.net/radio/ali_jaber'] },
+        { id: 'mustafa_ismail', label: 'Mustafa Ismail — Live Recitation', mirrors: ['https://backup.qurango.net/radio/mustafa_ismail', 'https://qurango.net/radio/mustafa_ismail'] },
+        { id: 'fares_abbad', label: 'Fares Abbad — Live Recitation', mirrors: ['https://backup.qurango.net/radio/fares_abbad', 'https://qurango.net/radio/fares_abbad'] },
+        { id: 'nasser_alqatami', label: 'Nasser Al-Qatami — Live Recitation', mirrors: ['https://backup.qurango.net/radio/nasser_alqatami', 'https://qurango.net/radio/nasser_alqatami'] },
+        { id: 'tarateel', label: 'Calm Dawn Recitations (Tarateel)', mirrors: ['https://backup.qurango.net/radio/tarateel', 'https://qurango.net/radio/tarateel'] },
+        { id: 'quran_radio', label: 'Quran Radio — 24/7 Live Stream', mirrors: ['https://stream.radiojar.com/8s5u5tpdtwzuv'] }
+      ];
+
+      const quranPlayer = {
+        surah: 1,
+        ayah: 1,
+        reciter: (state.profile && state.profile.quranReciter) || 'ar.alafasy',
+        repeatAyah: false,
+        autoNext: true
+      };
+      const radioState = { stationId: null, mirror: 0, round: 0, wantPlay: false, token: 0, watchdog: null, status: 'stopped', hasPlayed: false, lastHop: 0, deadline: 0 };
+
+      state.quranLoadedSurah = null;
+
+      function quranSurahMeta(num) {
+        return QURAN_SURAHS[Math.min(Math.max(1, Number(num) || 1), 114) - 1];
+      }
+      function quranReciterName(id) {
+        const r = QURAN_RECITERS.find(x => x.id === id);
+        return r ? r.name : id;
+      }
+      function quranGlobalAyah(surah, ayah) {
+        const meta = quranSurahMeta(surah);
+        const a = Math.min(Math.max(1, Number(ayah) || 1), meta.ayahs);
+        return meta.offset + a;
+      }
+      function quranReciterBitrate(id = quranPlayer.reciter) {
+        const r = QURAN_RECITERS.find(x => x.id === id);
+        return (r && r.bitrate) || 128;
+      }
+      function quranAltBitrate(current) {
+        return Number(current) === 64 ? 128 : 64;
+      }
+      function quranAyahAudioUrl(surah, ayah, bitrate) {
+        const b = bitrate || quranReciterBitrate();
+        return `https://cdn.islamic.network/quran/audio/${b}/${quranPlayer.reciter}/${quranGlobalAyah(surah, ayah)}.mp3`;
+      }
+
+      function renderQuranPlayerOptions() {
+        const surahSel = document.getElementById('quranSurahSelect');
+        if (surahSel && surahSel.dataset.filled !== '1') {
+          const specials = Array.from(surahSel.querySelectorAll('option')).map(o => o.outerHTML).join('');
+          surahSel.innerHTML = specials + QURAN_SURAHS.map(s =>
+            `<option value="${s.number}">${s.number}. ${escapeHtml(s.english)} (${escapeHtml(s.arabic)}) • ${s.ayahs} ayah</option>`
+          ).join('');
+          surahSel.dataset.filled = '1';
+        }
+        const recSel = document.getElementById('quranReciterSelect');
+        if (recSel && recSel.dataset.filled !== '1') {
+          recSel.innerHTML = QURAN_RECITERS.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+          recSel.dataset.filled = '1';
+          if (QURAN_RECITERS.some(r => r.id === quranPlayer.reciter)) recSel.value = quranPlayer.reciter;
+        }
+        const transSel = document.getElementById('quranTransSelect');
+        if (transSel && !transSel.dataset.filled) {
+          transSel.value = (state.profile && state.profile.quranTransLang) || 'en.asad';
+          transSel.dataset.filled = '1';
+        }
+        renderQuranAyahOptions(quranPlayer.surah);
+        syncQuranPlayerUI();
+      }
+
+      function renderQuranAyahOptions(surah) {
+        const sel = document.getElementById('quranAyahSelect');
+        if (!sel) return;
+        const meta = quranSurahMeta(surah);
+        if (sel.dataset.surah !== String(meta.number)) {
+          sel.innerHTML = Array.from({ length: meta.ayahs }, (_, i) => `<option value="${i + 1}">Ayah ${i + 1} / ${meta.ayahs}</option>`).join('');
+          sel.dataset.surah = String(meta.number);
+        }
+        sel.value = String(Math.min(Math.max(1, quranPlayer.ayah), meta.ayahs));
+      }
+
+      function syncQuranPlayerUI() {
+        const meta = quranSurahMeta(quranPlayer.surah);
+        const audio = document.getElementById('quranAudioPlayer');
+        const isPlaying = !!audio && !audio.paused && !audio.ended;
+
+        const lbl = document.getElementById('quranAudioLabel');
+        if (lbl) lbl.textContent = `${meta.english} ${meta.number}:${quranPlayer.ayah} — ${quranReciterName(quranPlayer.reciter)}`;
+
+        const ayahSel = document.getElementById('quranAyahSelect');
+        if (ayahSel) {
+          if (ayahSel.dataset.surah !== String(meta.number)) renderQuranAyahOptions(meta.number);
+          ayahSel.value = String(quranPlayer.ayah);
+        }
+
+        const surahSel = document.getElementById('quranSurahSelect');
+        if (surahSel && /^\d+$/.test(surahSel.value || '') && surahSel.value !== String(meta.number)) {
+          surahSel.value = String(meta.number);
+        }
+        const recSel = document.getElementById('quranReciterSelect');
+        if (recSel && recSel.value !== quranPlayer.reciter) recSel.value = quranPlayer.reciter;
+
+        const toggleLbl = document.getElementById('quranPlayerToggleLabel');
+        if (toggleLbl) toggleLbl.textContent = t(isPlaying ? 'playerPause' : 'playerPlay');
+        const toggleBtn = document.getElementById('quranPlayerToggleBtn');
+        if (toggleBtn) toggleBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+
+        const repeatBtn = document.getElementById('quranRepeatAyahBtn');
+        if (repeatBtn) {
+          repeatBtn.dataset.on = quranPlayer.repeatAyah ? '1' : '0';
+          repeatBtn.setAttribute('aria-pressed', quranPlayer.repeatAyah ? 'true' : 'false');
+          repeatBtn.classList.toggle('player-toggle-on', quranPlayer.repeatAyah);
+        }
+        const autoBtn = document.getElementById('quranAutoNextBtn');
+        if (autoBtn) {
+          autoBtn.dataset.on = quranPlayer.autoNext ? '1' : '0';
+          autoBtn.setAttribute('aria-pressed', quranPlayer.autoNext ? 'true' : 'false');
+          autoBtn.classList.toggle('player-toggle-on', quranPlayer.autoNext);
+        }
+      }
+
+      function highlightQuranAyah() {
+        const container = document.getElementById('quranVersesContainer');
+        if (!container) return;
+        container.querySelectorAll('[data-quran-ayah]').forEach(el => el.classList.remove('quran-ayah-active'));
+        if (Number(state.quranLoadedSurah) !== Number(quranPlayer.surah)) return;
+        const el = container.querySelector(`[data-quran-ayah="${quranPlayer.ayah}"]`);
+        if (el) {
+          el.classList.add('quran-ayah-active');
+          try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+        }
+      }
+
+      function loadQuranPlayerTrack(surah, ayah, opts = {}) {
+        const meta = quranSurahMeta(surah);
+        quranPlayer.surah = meta.number;
+        quranPlayer.ayah = Math.min(Math.max(1, Number(ayah) || 1), meta.ayahs);
+
+        const audio = document.getElementById('quranAudioPlayer');
+        if (audio) {
+          audio.dataset.bitrate = String(quranReciterBitrate());
+          audio.dataset.errTrack = '';
+          audio.dataset.triedAlt = '';
+          audio.dataset.trackSurah = String(meta.number);
+          audio.dataset.trackAyah = String(quranPlayer.ayah);
+          audio.src = quranAyahAudioUrl(meta.number, quranPlayer.ayah);
+        }
+        renderQuranAyahOptions(meta.number);
+        syncQuranPlayerUI();
+        highlightQuranAyah();
+        if (opts.autoplay) playQuranPlayerAudio();
+      }
+
+      function playQuranPlayerAudio() {
+        const audio = document.getElementById('quranAudioPlayer');
+        if (!audio) return;
+        if (audio.dataset.trackSurah !== String(quranPlayer.surah) || audio.dataset.trackAyah !== String(quranPlayer.ayah)) {
+          audio.dataset.bitrate = String(quranReciterBitrate());
+          audio.src = quranAyahAudioUrl(quranPlayer.surah, quranPlayer.ayah);
+        }
+        audio.dataset.trackSurah = String(quranPlayer.surah);
+        audio.dataset.trackAyah = String(quranPlayer.ayah);
+        if (!navigator.onLine) {
+          showToast(t('playerNeedsInternet'));
+          return;
+        }
+        const p = audio.play();
+        if (p && p.catch) {
+          p.catch(err => {
+            if (err && (err.name === 'NotAllowedError')) {
+              showToast(t('playerTapAgain'));
+              return;
+            }
+            // A newer track replaced this one mid-load — nothing to recover.
+            if (err && err.name === 'AbortError') return;
+            const alt = quranAltBitrate(audio.dataset.bitrate);
+            if (!audio.dataset.triedAlt) {
+              audio.dataset.triedAlt = '1';
+              audio.dataset.bitrate = String(alt);
+              audio.src = quranAyahAudioUrl(quranPlayer.surah, quranPlayer.ayah, alt);
+              audio.play().catch(() => showToast(t('playerCannotPlay')));
+            } else {
+              showToast(t('playerCannotPlay'));
+            }
+          });
+        }
+        syncQuranPlayerUI();
+      }
+
+      function toggleQuranPlayer() {
+        const audio = document.getElementById('quranAudioPlayer');
+        if (!audio) return;
+        if (audio.paused) {
+          playQuranPlayerAudio();
+        } else {
+          audio.pause();
+          syncQuranPlayerUI();
+        }
+      }
+
+      function quranNextAyah() {
+        const meta = quranSurahMeta(quranPlayer.surah);
+        if (quranPlayer.ayah < meta.ayahs) {
+          loadQuranPlayerTrack(meta.number, quranPlayer.ayah + 1, { autoplay: true });
+        } else if (quranPlayer.autoNext && meta.number < 114) {
+          loadQuranPlayerTrack(meta.number + 1, 1, { autoplay: true });
+          showToast(`${quranSurahMeta(meta.number + 1).english} — now playing`);
+        } else {
+          showToast(t('playerSurahComplete'));
+        }
+      }
+
+      function quranPrevAyah() {
+        const meta = quranSurahMeta(quranPlayer.surah);
+        if (quranPlayer.ayah > 1) {
+          loadQuranPlayerTrack(meta.number, quranPlayer.ayah - 1, { autoplay: true });
+        } else if (meta.number > 1) {
+          const prev = quranSurahMeta(meta.number - 1);
+          loadQuranPlayerTrack(prev.number, prev.ayahs, { autoplay: true });
+        } else {
+          loadQuranPlayerTrack(1, 1, { autoplay: true });
+        }
+      }
+
+      function initQuranMedia() {
+        const quranAudio = document.getElementById('quranAudioPlayer');
+        if (quranAudio && quranAudio.dataset.bound !== '1') {
+          quranAudio.dataset.bound = '1';
+          quranAudio.addEventListener('ended', () => {
+            if (quranPlayer.repeatAyah) {
+              quranAudio.currentTime = 0;
+              playQuranPlayerAudio();
+              return;
+            }
+            if (quranPlayer.autoNext) {
+              quranNextAyah();
+            } else {
+              syncQuranPlayerUI();
+            }
+          });
+          ['play', 'pause', 'playing', 'loadeddata'].forEach(evt => {
+            quranAudio.addEventListener(evt, syncQuranPlayerUI);
+          });
+          quranAudio.addEventListener('error', () => {
+            if (!quranAudio.src || !quranAudio.error) return;
+            const key = `${quranPlayer.surah}:${quranPlayer.ayah}:${quranPlayer.reciter}`;
+            if (quranAudio.dataset.errTrack === key) return;
+            quranAudio.dataset.errTrack = key;
+            const alt = quranAltBitrate(quranAudio.dataset.bitrate);
+            if (!quranAudio.dataset.triedAlt) {
+              quranAudio.dataset.triedAlt = '1';
+              quranAudio.dataset.bitrate = String(alt);
+              quranAudio.src = quranAyahAudioUrl(quranPlayer.surah, quranPlayer.ayah, alt);
+              if (quranPlayer.autoNext) quranAudio.play().catch(() => {});
+            } else {
+              showToast(t('playerCannotPlay'));
+            }
+          });
+        }
+
+        const radioAudio = document.getElementById('quranRadioAudio');
+        if (radioAudio && radioAudio.dataset.bound !== '1') {
+          radioAudio.dataset.bound = '1';
+          radioAudio.addEventListener('playing', () => {
+            if (!radioState.wantPlay) return;
+            radioState.hasPlayed = true;
+            radioClearWatchdog();
+            radioSetStatus('live');
+            radioSetToggle(true);
+          });
+          radioAudio.addEventListener('waiting', () => {
+            if (!radioState.wantPlay) return;
+            radioSetStatus(radioState.hasPlayed ? 'buffering' : 'connecting');
+            // Only treat it as a stall if the stream had actually started;
+            // during the first connect the connect-watchdog is in charge.
+            if (radioState.hasPlayed) radioArmWatchdog(12000, 'stall');
+          });
+          radioAudio.addEventListener('stalled', () => {
+            if (!radioState.wantPlay || !radioState.hasPlayed) return;
+            radioSetStatus('buffering');
+            radioArmWatchdog(12000, 'stall');
+          });
+          radioAudio.addEventListener('error', () => {
+            if (!radioState.wantPlay || !radioAudio.src) return;
+            radioNextMirror('error');
+          });
+        }
+
+        if (window.__rijalMediaBound !== true) {
+          window.__rijalMediaBound = true;
+          window.addEventListener('online', () => {
+            if (radioState.wantPlay && radioAudio && radioAudio.paused) {
+              radioState.hasPlayed = false;
+              radioState.mirror = 0;
+              radioState.deadline = Date.now() + 18000;
+              radioStartMirror();
+            }
+          });
+          window.addEventListener('offline', () => {
+            if (radioState.wantPlay) radioSetStatus('offline');
+          });
+        }
+      }
+
+      const RADIO_STATUS_KEYS = {
+        stopped: 'radioStopped', connecting: 'radioConnecting', buffering: 'radioBuffering',
+        switching: 'radioSwitching', live: 'radioLive', unavailable: 'radioUnavailable', offline: 'radioOffline'
+      };
+      function radioSetStatus(status) {
+        radioState.status = status;
+        const b = document.getElementById('radioStatusBadge');
+        if (b) {
+          b.textContent = t(RADIO_STATUS_KEYS[status] || 'radioStopped');
+          b.classList.toggle('emerald-badge', status === 'live');
+          b.classList.toggle('gold-badge', status !== 'live');
+        }
+      }
+      function radioSetToggle(on) {
+        const lbl = document.getElementById('radioPlayLabel');
+        if (lbl) lbl.textContent = t(on ? 'radioStopBtn' : 'radioPlayBtn');
+        const btn = document.getElementById('toggleRadioPlayBtn');
+        if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      function radioClearWatchdog() {
+        if (radioState.watchdog) {
+          clearTimeout(radioState.watchdog);
+          radioState.watchdog = null;
+        }
+      }
+      function radioArmWatchdog(ms, reason) {
+        radioClearWatchdog();
+        const token = radioState.token;
+        const remaining = Math.max(1200, (radioState.deadline || (Date.now() + 18000)) - Date.now());
+        radioState.watchdog = setTimeout(() => {
+          if (token === radioState.token && radioState.wantPlay) radioNextMirror(reason);
+        }, Math.min(ms, remaining));
+      }
+      function radioStationMeta() {
+        return QURAN_LIVE_STATIONS.find(s => s.id === radioState.stationId) || QURAN_LIVE_STATIONS[0];
+      }
+      function radioStartMirror() {
+        const audio = document.getElementById('quranRadioAudio');
+        if (!audio || !radioState.wantPlay) return;
+        const station = radioStationMeta();
+        const url = station.mirrors[radioState.mirror];
+        if (!url) { radioFail(); return; }
+        const token = radioState.token;
+        radioSetStatus('connecting');
+        radioSetToggle(true);
+        radioArmWatchdog(6000, 'connect-timeout');
+        try { audio.pause(); } catch (e) {}
+        audio.src = url;
+        audio.load();
+        const p = audio.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            if (token === radioState.token && radioState.wantPlay) radioNextMirror('rejected');
+          });
+        }
+      }
+      function radioNextMirror(reason) {
+        if (!radioState.wantPlay) return;
+        const now = Date.now();
+        if (radioState.lastHop && now - radioState.lastHop < 900) return;
+        radioState.lastHop = now;
+        radioClearWatchdog();
+        if (Date.now() > (radioState.deadline || 0)) { radioFail(); return; }
+        const station = radioStationMeta();
+        radioState.mirror++;
+        if (radioState.mirror >= station.mirrors.length) {
+          if (radioState.round < 1) {
+            radioState.round++;
+            radioState.mirror = 0;
+            radioSetStatus('switching');
+            setTimeout(() => { if (radioState.wantPlay) radioStartMirror(); }, 1500);
+            return;
+          }
+          radioFail();
+          return;
+        }
+        radioSetStatus('switching');
+        setTimeout(() => { if (radioState.wantPlay) radioStartMirror(); }, 400);
+      }
+      function radioFail() {
+        radioState.wantPlay = false;
+        radioClearWatchdog();
+        const audio = document.getElementById('quranRadioAudio');
+        if (audio) {
+          try {
+            audio.pause();
+            audio.removeAttribute('src');
+            audio.load();
+          } catch (e) {}
+        }
+        radioSetStatus('unavailable');
+        radioSetToggle(false);
+        showToast(t('radioFailedToast'));
+      }
+      function radioStop(silent) {
+        radioState.wantPlay = false;
+        radioClearWatchdog();
+        const audio = document.getElementById('quranRadioAudio');
+        if (audio) { try { audio.pause(); } catch (e) {} }
+        radioSetStatus('stopped');
+        radioSetToggle(false);
+        if (!silent) showToast(t('radioStoppedToast'));
+      }
+      function radioPlay(stationId) {
+        const audio = document.getElementById('quranRadioAudio');
+        if (!audio) return;
+        const sel = document.getElementById('radioStationSelect');
+        if (stationId) radioState.stationId = stationId;
+        if (!radioState.stationId && sel) radioState.stationId = sel.value;
+        if (sel && radioState.stationId && sel.value !== radioState.stationId) sel.value = radioState.stationId;
+        if (!navigator.onLine) {
+          radioSetStatus('offline');
+          radioSetToggle(false);
+          showToast(t('radioNeedsInternet'));
+          return;
+        }
+        radioState.wantPlay = true;
+        radioState.mirror = 0;
+        radioState.round = 0;
+        radioState.lastHop = 0;
+        radioState.hasPlayed = false;
+        radioState.deadline = Date.now() + 18000;
+        radioState.token++;
+        radioStartMirror();
+      }
+      function toggleQuranRadio() {
+        const audio = document.getElementById('quranRadioAudio');
+        if (!audio) return;
+        if (radioState.wantPlay || !audio.paused) {
+          radioStop();
+          return;
+        }
+        radioPlay(document.getElementById('radioStationSelect')?.value);
+      }
+      function renderRadioStationOptions() {
+        const sel = document.getElementById('radioStationSelect');
+        if (sel && sel.dataset.filled !== '1') {
+          sel.innerHTML = QURAN_LIVE_STATIONS.map(s => `<option value="${s.id}">${escapeHtml(s.label)}</option>`).join('');
+          sel.dataset.filled = '1';
+          const saved = state.profile && state.profile.radioStation;
+          if (saved && QURAN_LIVE_STATIONS.some(s => s.id === saved)) sel.value = saved;
+          radioState.stationId = sel.value;
+        }
+        // Keep badge/button text in sync with the current language & state.
+        radioSetStatus(radioState.status || 'stopped');
+        radioSetToggle(!!radioState.wantPlay);
+      }
+
       async function loadQuranContent() {
         const sel = document.getElementById('quranSurahSelect')?.value || '67';
         const trans = document.getElementById('quranTransSelect')?.value || 'en.asad';
-        const reciter = document.getElementById('quranReciterSelect')?.value || 'ar.alafasy';
         const container = document.getElementById('quranVersesContainer');
         const badge = document.getElementById('quranCacheBadge');
-        const audioBar = document.getElementById('quranAudioBar');
-        const audioPlayer = document.getElementById('quranAudioPlayer');
-        const audioLbl = document.getElementById('quranAudioLabel');
         if (!container) return;
 
         container.innerHTML = `<div class="surface-soft p-4 text-xs text-center">Loading Quran text...</div>`;
@@ -7470,20 +8136,32 @@
             const ar = res.data.data[0];
             const tr = res.data.data[1];
             if (badge) badge.textContent = res.fromCache ? 'Offline Cached' : 'Online Synced';
+            state.quranLoadedSurah = ar.surah?.number || null;
             container.innerHTML = `
-              <div class="surface-soft p-4 space-y-2.5">
-                <div class="flex items-center justify-between text-[11px] font-bold" style="color: var(--brand-primary);">
+              <div class="surface-soft p-4 space-y-2.5 quran-ayah-card" data-quran-ayah="${ar.numberInSurah}">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-bold" style="color: var(--brand-primary);">
                   <span>${escapeHtml(ar.surah?.englishName || 'Quran')} (${ar.surah?.number}:${ar.numberInSurah})</span>
-                  <span>Ayah #${ayahNum}</span>
+                  <span class="shrink-0">${escapeHtml(String(ayahNum))}</span>
                 </div>
                 <div class="font-arabic text-right text-xl leading-loose" dir="rtl">${escapeHtml(ar.text)}</div>
                 ${tr ? `<div class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(tr.text)}</div>` : ''}
+                <button type="button" data-quran-play-ayah="${ar.numberInSurah}" data-quran-play-surah="${ar.surah?.number || 1}" class="primary-btn px-3 py-1.5 rounded-lg text-[11px] font-bold tap-btn">▶ ${t('playerPlayAyah')}</button>
               </div>`;
-            if (audioBar && audioPlayer) {
-              audioPlayer.src = `https://cdn.islamic.network/quran/audio/128/${reciter}/${ayahNum}.mp3`;
-              if (audioLbl) audioLbl.textContent = `Ayah ${ar.surah?.number}:${ar.numberInSurah} Audio`;
-              audioBar.classList.remove('hidden');
+            if (ar.surah?.number) {
+              quranPlayer.surah = ar.surah.number;
+              quranPlayer.ayah = ar.numberInSurah || 1;
+              const audio = document.getElementById('quranAudioPlayer');
+              if (audio) {
+                audio.dataset.bitrate = String(quranReciterBitrate());
+                audio.dataset.triedAlt = '';
+                audio.dataset.trackSurah = String(quranPlayer.surah);
+                audio.dataset.trackAyah = String(quranPlayer.ayah);
+                audio.src = quranAyahAudioUrl(quranPlayer.surah, quranPlayer.ayah);
+              }
+              renderQuranAyahOptions(quranPlayer.surah);
+              syncQuranPlayerUI();
             }
+            highlightQuranAyah();
           } else {
             container.innerHTML = `<div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">Connect to the internet once to fetch and cache Ayah of the Day.</div>`;
           }
@@ -7497,52 +8175,36 @@
           const arSurah = res.data.data[0];
           const trSurah = res.data.data[1];
           if (badge) badge.textContent = res.fromCache ? 'Offline Cached' : 'Cached Offline ✓';
+          state.quranLoadedSurah = surahNum;
           const ayahs = arSurah.ayahs || [];
           container.innerHTML = ayahs.map((a, idx) => {
             const trText = trSurah?.ayahs?.[idx]?.text || '';
             return `
-              <div class="surface-soft p-3.5 space-y-1.5">
-                <div class="flex items-center justify-between text-[10px] font-bold" style="color: var(--brand-gold);">
+              <div class="surface-soft p-3.5 space-y-1.5 quran-ayah-card" data-quran-ayah="${a.numberInSurah}">
+                <div class="flex items-center justify-between gap-2 text-[10px] font-bold" style="color: var(--brand-gold);">
                   <span>${escapeHtml(arSurah.englishName)} • Ayah ${a.numberInSurah}</span>
-                  <span>Juz ${a.juz || ''}</span>
+                  <button type="button" data-quran-play-ayah="${a.numberInSurah}" data-quran-play-surah="${surahNum}" class="surface-soft px-2 py-0.5 rounded-lg text-[10px] font-bold tap-btn shrink-0" aria-label="Play ayah ${a.numberInSurah}">▶ ${a.numberInSurah}</button>
                 </div>
                 <div class="font-arabic text-right text-lg sm:text-xl leading-loose" dir="rtl">${escapeHtml(a.text)}</div>
                 ${trText ? `<div class="text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(trText)}</div>` : ''}
               </div>`;
           }).join('');
-          if (audioBar && audioPlayer) {
-            audioPlayer.src = `https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${surahNum}.mp3`;
-            if (audioLbl) audioLbl.textContent = `${arSurah.englishName} (${arSurah.name}) — Full Surah Audio`;
-            audioBar.classList.remove('hidden');
+          quranPlayer.surah = surahNum;
+          if (quranPlayer.ayah > QURAN_SURAHS[surahNum - 1].ayahs) quranPlayer.ayah = 1;
+          renderQuranAyahOptions(surahNum);
+          const audio = document.getElementById('quranAudioPlayer');
+          if (audio) {
+            audio.dataset.bitrate = String(quranReciterBitrate());
+            audio.dataset.triedAlt = '';
+            audio.dataset.trackSurah = String(quranPlayer.surah);
+            audio.dataset.trackAyah = String(quranPlayer.ayah);
+            audio.src = quranAyahAudioUrl(quranPlayer.surah, quranPlayer.ayah);
           }
+          syncQuranPlayerUI();
+          highlightQuranAyah();
         } else {
           container.innerHTML = `<div class="surface-soft p-4 text-xs text-center" style="color: var(--text-muted);">Unable to fetch Surah right now. Connect online once to cache it for offline reading.</div>`;
         }
-      }
-
-      function toggleQuranRadio() {
-        const audio = document.getElementById('quranRadioAudio');
-        const sel = document.getElementById('radioStationSelect');
-        const badge = document.getElementById('radioStatusBadge');
-        const lbl = document.getElementById('radioPlayLabel');
-        if (!audio || !sel) return;
-        if (!audio.paused) {
-          audio.pause();
-          if (badge) badge.textContent = 'Stopped';
-          if (lbl) lbl.textContent = 'Play Radio';
-          return;
-        }
-        if (!navigator.onLine) {
-          showToast('Live Quran Radio requires an internet connection');
-          return;
-        }
-        audio.src = sel.value;
-        audio.play().then(() => {
-          if (badge) badge.textContent = 'Live Playing 🔊';
-          if (lbl) lbl.textContent = 'Stop Radio';
-        }).catch(() => {
-          showToast('Could not start stream — try another station');
-        });
       }
 
       /* --- 10.5 Islamic Podcasts & RSS Reader (via rss2json, IndexedDB-cached) --- */
@@ -8023,13 +8685,73 @@
           renderTodayCheckin();
           showToast('+2 pages added to Today\'s Fajr Check-In!');
         });
-        document.getElementById('toggleRadioPlayBtn')?.addEventListener('click', toggleQuranRadio);
-        document.getElementById('radioStationSelect')?.addEventListener('change', () => {
-          const audio = document.getElementById('quranRadioAudio');
-          if (audio && !audio.paused) {
-            audio.src = document.getElementById('radioStationSelect').value;
-            audio.play().catch(() => {});
+
+        /* Quran surah/ayah player */
+        document.getElementById('quranSurahSelect')?.addEventListener('change', (e) => {
+          const val = e.target.value;
+          const audio = document.getElementById('quranAudioPlayer');
+          if (audio) { try { audio.pause(); } catch (err) {} }
+          if (/^\d+$/.test(val)) {
+            quranPlayer.surah = parseInt(val, 10);
+            quranPlayer.ayah = 1;
+            renderQuranAyahOptions(quranPlayer.surah);
+            loadQuranPlayerTrack(quranPlayer.surah, 1, { autoplay: false });
+            loadQuranContent();
+          } else {
+            loadQuranContent();
           }
+        });
+        document.getElementById('quranReciterSelect')?.addEventListener('change', (e) => {
+          quranPlayer.reciter = e.target.value;
+          state.profile.quranReciter = e.target.value;
+          dbLayer.put('profile', state.profile).catch(() => {});
+          const audio = document.getElementById('quranAudioPlayer');
+          const wasPlaying = !!audio && !audio.paused;
+          loadQuranPlayerTrack(quranPlayer.surah, quranPlayer.ayah, { autoplay: wasPlaying });
+        });
+        document.getElementById('quranTransSelect')?.addEventListener('change', (e) => {
+          state.profile.quranTransLang = e.target.value;
+          dbLayer.put('profile', state.profile).catch(() => {});
+          const sel = document.getElementById('quranSurahSelect');
+          if (sel && /^\d+$/.test(sel.value || '')) loadQuranContent();
+        });
+        document.getElementById('quranAyahSelect')?.addEventListener('change', (e) => {
+          loadQuranPlayerTrack(quranPlayer.surah, parseInt(e.target.value, 10) || 1, { autoplay: true });
+        });
+        document.getElementById('quranPlayerToggleBtn')?.addEventListener('click', toggleQuranPlayer);
+        document.getElementById('quranPrevAyahBtn')?.addEventListener('click', quranPrevAyah);
+        document.getElementById('quranNextAyahBtn')?.addEventListener('click', quranNextAyah);
+        document.getElementById('quranRepeatAyahBtn')?.addEventListener('click', () => {
+          quranPlayer.repeatAyah = !quranPlayer.repeatAyah;
+          syncQuranPlayerUI();
+          showToast(quranPlayer.repeatAyah ? 'Ayah repeat ON 🔁' : 'Ayah repeat OFF');
+        });
+        document.getElementById('quranAutoNextBtn')?.addEventListener('click', () => {
+          quranPlayer.autoNext = !quranPlayer.autoNext;
+          syncQuranPlayerUI();
+          showToast(quranPlayer.autoNext ? 'Auto-continue ON ⏩' : 'Auto-continue OFF');
+        });
+        document.getElementById('quranPlayerOpenReaderBtn')?.addEventListener('click', () => {
+          const sel = document.getElementById('quranSurahSelect');
+          if (sel) sel.value = String(quranPlayer.surah);
+          loadQuranContent();
+        });
+        document.getElementById('quranVersesContainer')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-quran-play-ayah]');
+          if (!btn) return;
+          const surah = parseInt(btn.getAttribute('data-quran-play-surah'), 10) || quranPlayer.surah;
+          const ayah = parseInt(btn.getAttribute('data-quran-play-ayah'), 10) || 1;
+          playTone('tap');
+          loadQuranPlayerTrack(surah, ayah, { autoplay: true });
+        });
+
+        /* Live radio */
+        document.getElementById('toggleRadioPlayBtn')?.addEventListener('click', toggleQuranRadio);
+        document.getElementById('radioStationSelect')?.addEventListener('change', (e) => {
+          radioState.stationId = e.target.value;
+          state.profile.radioStation = e.target.value;
+          dbLayer.put('profile', state.profile).catch(() => {});
+          if (radioState.wantPlay) radioPlay(e.target.value);
         });
 
         document.getElementById('refreshRssFeedBtn')?.addEventListener('click', () => loadSelectedRssFeed(true));
