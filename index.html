@@ -1270,6 +1270,10 @@
               <p class="text-[10px] leading-snug" style="color: var(--text-muted);" data-i18n="radioHint">
                 Live streams come from free public servers that occasionally go down — the player retries and switches mirrors automatically. For on-demand playback with Surah &amp; Ayah control, use the Quran Player above.
               </p>
+              <button type="button" id="radioOpenPlayerBtn" class="surface-soft w-full py-2 rounded-xl text-[11px] font-bold tap-btn flex items-center justify-center gap-1.5">
+                <i data-lucide="music" class="w-3.5 h-3.5"></i>
+                <span data-i18n="radioOpenPlayer">Choose Surah / Ayah to play instead ↑</span>
+              </button>
               <audio id="quranRadioAudio" preload="none" class="hidden"></audio>
             </div>
           </div>
@@ -2759,6 +2763,10 @@
           radioNeedsInternet: 'Live Quran Radio needs an internet connection',
           radioFailedToast: 'Stream servers are busy — try again in a moment, or use the Quran Player above for on-demand Surah/Ayah playback.',
           radioStoppedToast: 'Live radio stopped',
+          radioFallback: 'Backup stream',
+          radioFallbackToast: 'Chosen station is offline — playing the backup Quran stream instead',
+          radioTapToResume: 'Tap “Play Radio” again to start the stream',
+          radioOpenPlayer: 'Choose Surah / Ayah to play instead ↑',
           playerPlay: 'Play', playerPause: 'Pause', playerPrev: 'Prev', playerNext: 'Next',
           playerRepeat: '🔁 Repeat Ayah', playerAutoNext: '⏩ Auto-continue', playerShowText: 'Read Text',
           playerPlayAyah: 'Play Ayah',
@@ -2921,6 +2929,10 @@
           radioNeedsInternet: 'لائیو قرآن ریڈیو کے لیے انٹرنیٹ ضروری ہے',
           radioFailedToast: 'اسٹریم سرورز مصروف ہیں — کچھ دیر بعد دوبارہ کوشش کریں، یا اوپر قرآن پلیئر سے سورت/آیت چلائیں۔',
           radioStoppedToast: 'لائیو ریڈیو بند کر دیا گیا',
+          radioFallback: 'متبادل اسٹریم',
+          radioFallbackToast: 'منتخب اسٹیشن آف لائن ہے — متبادل قرآن اسٹریم چل رہا ہے',
+          radioTapToResume: 'اسٹریم چلانے کے لیے دوبارہ «ریڈیو چلائیں» دبائیں',
+          radioOpenPlayer: 'اس کے بجائے سورت / آیت منتخب کریں ↑',
           playerPlay: 'چلائیں', playerPause: 'روکیں', playerPrev: 'پچھلی', playerNext: 'اگلی',
           playerRepeat: '🔁 آیت دہرائیں', playerAutoNext: '⏩ خودکار تسلسل', playerShowText: 'متن پڑھیں',
           playerPlayAyah: 'آیت چلائیں',
@@ -3083,6 +3095,10 @@
           radioNeedsInternet: 'إذاعة القرآن المباشرة تحتاج إلى اتصال بالإنترنت',
           radioFailedToast: 'خوادم البث مشغولة — أعد المحاولة بعد قليل، أو استخدم مشغل القرآن أعلاه للسور والآيات.',
           radioStoppedToast: 'تم إيقاف الإذاعة',
+          radioFallback: 'بث بديل',
+          radioFallbackToast: 'المحطة المختارة غير متاحة — يتم تشغيل بث القرآن البديل',
+          radioTapToResume: 'اضغط «تشغيل الإذاعة» مرة أخرى لبدء البث',
+          radioOpenPlayer: 'اختر السورة / الآية للتشغيل بدلاً من ذلك ↑',
           playerPlay: 'تشغيل', playerPause: 'إيقاف مؤقت', playerPrev: 'السابقة', playerNext: 'التالية',
           playerRepeat: '🔁 تكرار الآية', playerAutoNext: '⏩ متابعة تلقائية', playerShowText: 'قراءة النص',
           playerPlayAyah: 'تشغيل الآية',
@@ -7638,41 +7654,51 @@
       QURAN_SURAHS.forEach((s, i) => { s.offset = i === 0 ? 0 : QURAN_SURAHS[i - 1].offset + QURAN_SURAHS[i - 1].ayahs; });
 
       /* Reciters verified against cdn.islamic.network per-ayah audio.
-         `bitrate` is the stream quality that actually exists for that reciter. */
+         `bitrates` lists every quality that host actually serves (tried in
+         order), so a 403 on one quality no longer kills the ayah. */
       const QURAN_RECITERS = [
-        { id: 'ar.alafasy', name: 'Mishary Rashid Alafasy', bitrate: 128 },
-        { id: 'ar.husary', name: 'Mahmoud Khalil Al-Husary', bitrate: 128 },
-        { id: 'ar.husarymujawwad', name: 'Al-Husary (Mujawwad)', bitrate: 128 },
-        { id: 'ar.minshawi', name: 'Mohamed Siddiq Al-Minshawi', bitrate: 128 },
-        { id: 'ar.minshawimujawwad', name: 'Al-Minshawi (Mujawwad)', bitrate: 64 },
-        { id: 'ar.mahermuaiqly', name: 'Maher Al-Muaiqly', bitrate: 128 },
-        { id: 'ar.muhammadayyoub', name: 'Muhammad Ayyoub', bitrate: 128 },
-        { id: 'ar.muhammadjibreel', name: 'Muhammad Jibreel', bitrate: 128 },
-        { id: 'ar.hudhaify', name: 'Ali Al-Hudhaify', bitrate: 128 },
-        { id: 'ar.shaatree', name: 'Abu Bakr Ash-Shaatree', bitrate: 128 },
-        { id: 'ar.ahmedajamy', name: 'Ahmed Al-Ajamy', bitrate: 128 },
-        { id: 'ar.abdulbasitmurattal', name: 'Abdul Basit (Murattal)', bitrate: 64 },
-        { id: 'ar.abdurrahmaansudais', name: 'Abdurrahman As-Sudais', bitrate: 64 },
-        { id: 'ar.abdulsamad', name: 'Abdul Basit (Mujawwad)', bitrate: 64 },
-        { id: 'ar.hanirifai', name: 'Hani Ar-Rifai', bitrate: 64 },
-        { id: 'ar.saoodshuraym', name: 'Saud Ash-Shuraym', bitrate: 64 }
+        { id: 'ar.alafasy', name: 'Mishary Rashid Alafasy', bitrates: [128, 64] },
+        { id: 'ar.husary', name: 'Mahmoud Khalil Al-Husary', bitrates: [128, 64] },
+        { id: 'ar.husarymujawwad', name: 'Al-Husary (Mujawwad)', bitrates: [128, 64] },
+        { id: 'ar.minshawi', name: 'Mohamed Siddiq Al-Minshawi', bitrates: [128] },
+        { id: 'ar.minshawimujawwad', name: 'Al-Minshawi (Mujawwad)', bitrates: [64] },
+        { id: 'ar.mahermuaiqly', name: 'Maher Al-Muaiqly', bitrates: [128, 64] },
+        { id: 'ar.muhammadayyoub', name: 'Muhammad Ayyoub', bitrates: [128] },
+        { id: 'ar.muhammadjibreel', name: 'Muhammad Jibreel', bitrates: [128] },
+        { id: 'ar.hudhaify', name: 'Ali Al-Hudhaify', bitrates: [128, 64] },
+        { id: 'ar.shaatree', name: 'Abu Bakr Ash-Shaatree', bitrates: [128, 64] },
+        { id: 'ar.ahmedajamy', name: 'Ahmed Al-Ajamy', bitrates: [128, 64] },
+        { id: 'ar.abdulbasitmurattal', name: 'Abdul Basit (Murattal)', bitrates: [192, 64] },
+        { id: 'ar.abdurrahmaansudais', name: 'Abdurrahman As-Sudais', bitrates: [192, 64] },
+        { id: 'ar.abdulsamad', name: 'Abdul Basit (Mujawwad)', bitrates: [64] },
+        { id: 'ar.hanirifai', name: 'Hani Ar-Rifai', bitrates: [192, 64] },
+        { id: 'ar.saoodshuraym', name: 'Saud Ash-Shuraym', bitrates: [64] }
       ];
 
-      /* Live radio stations — each station carries mirror URLs so a busy/dead
-         server is skipped automatically instead of failing the whole feature. */
+      /* Live radio stations. The main qurango.net host is tried FIRST because the
+         "backup" host frequently answers with an HTML 500 error page, which the
+         <audio> element reports as a failed stream. Each station also has the
+         shared fallback streams appended so playback never dead-ends. */
       const QURAN_LIVE_STATIONS = [
-        { id: 'mishary_alafasi', label: 'Mishary Alafasy — Continuous Quran', mirrors: ['https://backup.qurango.net/radio/mishary_alafasi', 'https://qurango.net/radio/mishary_alafasi'] },
-        { id: 'mahmoud_khalil_alhussary', label: 'Mahmoud Al-Husary — Murattal', mirrors: ['https://backup.qurango.net/radio/mahmoud_khalil_alhussary', 'https://qurango.net/radio/mahmoud_khalil_alhussary'] },
-        { id: 'abdulbasit_abdulsamad_mojawwad', label: 'Abdul Basit — Mujawwad', mirrors: ['https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad', 'https://qurango.net/radio/abdulbasit_abdulsamad_mojawwad'] },
-        { id: 'maher_almuaiqly', label: 'Maher Al-Muaiqly — Live Recitation', mirrors: ['https://backup.qurango.net/radio/maher_almuaiqly', 'https://qurango.net/radio/maher_almuaiqly'] },
-        { id: 'yasser_aldosari', label: 'Yasser Al-Dosari — Live Recitation', mirrors: ['https://backup.qurango.net/radio/yasser_aldosari', 'https://qurango.net/radio/yasser_aldosari'] },
-        { id: 'omar_alqazabri', label: 'Omar Al-Qazabri — Live Recitation', mirrors: ['https://backup.qurango.net/radio/omar_alqazabri', 'https://qurango.net/radio/omar_alqazabri'] },
-        { id: 'ali_jaber', label: 'Ali Jaber — Live Recitation', mirrors: ['https://backup.qurango.net/radio/ali_jaber', 'https://qurango.net/radio/ali_jaber'] },
-        { id: 'mustafa_ismail', label: 'Mustafa Ismail — Live Recitation', mirrors: ['https://backup.qurango.net/radio/mustafa_ismail', 'https://qurango.net/radio/mustafa_ismail'] },
-        { id: 'fares_abbad', label: 'Fares Abbad — Live Recitation', mirrors: ['https://backup.qurango.net/radio/fares_abbad', 'https://qurango.net/radio/fares_abbad'] },
-        { id: 'nasser_alqatami', label: 'Nasser Al-Qatami — Live Recitation', mirrors: ['https://backup.qurango.net/radio/nasser_alqatami', 'https://qurango.net/radio/nasser_alqatami'] },
-        { id: 'tarateel', label: 'Calm Dawn Recitations (Tarateel)', mirrors: ['https://backup.qurango.net/radio/tarateel', 'https://qurango.net/radio/tarateel'] },
-        { id: 'quran_radio', label: 'Quran Radio — 24/7 Live Stream', mirrors: ['https://stream.radiojar.com/8s5u5tpdtwzuv'] }
+        { id: 'mishary_alafasi', label: 'Mishary Alafasy — Continuous Quran', mirrors: ['https://qurango.net/radio/mishary_alafasi', 'https://backup.qurango.net/radio/mishary_alafasi'] },
+        { id: 'mahmoud_khalil_alhussary', label: 'Mahmoud Al-Husary — Murattal', mirrors: ['https://qurango.net/radio/mahmoud_khalil_alhussary', 'https://backup.qurango.net/radio/mahmoud_khalil_alhussary'] },
+        { id: 'abdulbasit_abdulsamad_mojawwad', label: 'Abdul Basit — Mujawwad', mirrors: ['https://qurango.net/radio/abdulbasit_abdulsamad_mojawwad', 'https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad'] },
+        { id: 'maher_almuaiqly', label: 'Maher Al-Muaiqly — Live Recitation', mirrors: ['https://qurango.net/radio/maher_almuaiqly', 'https://backup.qurango.net/radio/maher_almuaiqly'] },
+        { id: 'yasser_aldosari', label: 'Yasser Al-Dosari — Live Recitation', mirrors: ['https://qurango.net/radio/yasser_aldosari', 'https://backup.qurango.net/radio/yasser_aldosari'] },
+        { id: 'omar_alqazabri', label: 'Omar Al-Qazabri — Live Recitation', mirrors: ['https://qurango.net/radio/omar_alqazabri', 'https://backup.qurango.net/radio/omar_alqazabri'] },
+        { id: 'ali_jaber', label: 'Ali Jaber — Live Recitation', mirrors: ['https://qurango.net/radio/ali_jaber', 'https://backup.qurango.net/radio/ali_jaber'] },
+        { id: 'mustafa_ismail', label: 'Mustafa Ismail — Live Recitation', mirrors: ['https://qurango.net/radio/mustafa_ismail', 'https://backup.qurango.net/radio/mustafa_ismail'] },
+        { id: 'fares_abbad', label: 'Fares Abbad — Live Recitation', mirrors: ['https://qurango.net/radio/fares_abbad', 'https://backup.qurango.net/radio/fares_abbad'] },
+        { id: 'nasser_alqatami', label: 'Nasser Al-Qatami — Live Recitation', mirrors: ['https://qurango.net/radio/nasser_alqatami', 'https://backup.qurango.net/radio/nasser_alqatami'] },
+        { id: 'tarateel', label: 'Calm Dawn Recitations (Tarateel)', mirrors: ['https://qurango.net/radio/tarateel', 'https://backup.qurango.net/radio/tarateel'] },
+        { id: 'quran_radio', label: 'Quran Radio — 24/7 Live Stream', mirrors: ['https://stream.radiojar.com/8s5u5tpdtwzuv', 'https://n0d.radiojar.com/8s5u5tpdtwzuv'] }
+      ];
+      /* Independent providers used when every mirror of the chosen station is
+         down, so the user still hears Qur'an instead of an error. */
+      const QURAN_RADIO_FALLBACK = [
+        'https://stream.radiojar.com/8s5u5tpdtwzuv',
+        'https://n0d.radiojar.com/8s5u5tpdtwzuv',
+        'https://stream.zeno.fm/0r0xa792kwzuv'
       ];
 
       const quranPlayer = {
@@ -7682,7 +7708,7 @@
         repeatAyah: false,
         autoNext: true
       };
-      const radioState = { stationId: null, mirror: 0, round: 0, wantPlay: false, token: 0, watchdog: null, status: 'stopped', hasPlayed: false, lastHop: 0, deadline: 0 };
+      const radioState = { stationId: null, mirror: 0, round: 0, wantPlay: false, token: 0, watchdog: null, status: 'stopped', hasPlayed: false, lastHop: 0, deadline: 0, announcedFallback: false };
 
       state.quranLoadedSurah = null;
 
@@ -7698,12 +7724,17 @@
         const a = Math.min(Math.max(1, Number(ayah) || 1), meta.ayahs);
         return meta.offset + a;
       }
-      function quranReciterBitrate(id = quranPlayer.reciter) {
+      function quranBitrates(id = quranPlayer.reciter) {
         const r = QURAN_RECITERS.find(x => x.id === id);
-        return (r && r.bitrate) || 128;
+        return (r && r.bitrates) || [128, 64];
       }
-      function quranAltBitrate(current) {
-        return Number(current) === 64 ? 128 : 64;
+      function quranReciterBitrate(id = quranPlayer.reciter) {
+        return quranBitrates(id)[0];
+      }
+      function quranNextBitrate(current, id = quranPlayer.reciter) {
+        const list = quranBitrates(id);
+        const i = list.indexOf(Number(current));
+        return i >= 0 && i < list.length - 1 ? list[i + 1] : null;
       }
       function quranAyahAudioUrl(surah, ayah, bitrate) {
         const b = bitrate || quranReciterBitrate();
@@ -7839,9 +7870,8 @@
             }
             // A newer track replaced this one mid-load — nothing to recover.
             if (err && err.name === 'AbortError') return;
-            const alt = quranAltBitrate(audio.dataset.bitrate);
-            if (!audio.dataset.triedAlt) {
-              audio.dataset.triedAlt = '1';
+            const alt = quranNextBitrate(audio.dataset.bitrate);
+            if (alt) {
               audio.dataset.bitrate = String(alt);
               audio.src = quranAyahAudioUrl(quranPlayer.surah, quranPlayer.ayah, alt);
               audio.play().catch(() => showToast(t('playerCannotPlay')));
@@ -7912,12 +7942,12 @@
             const key = `${quranPlayer.surah}:${quranPlayer.ayah}:${quranPlayer.reciter}`;
             if (quranAudio.dataset.errTrack === key) return;
             quranAudio.dataset.errTrack = key;
-            const alt = quranAltBitrate(quranAudio.dataset.bitrate);
-            if (!quranAudio.dataset.triedAlt) {
-              quranAudio.dataset.triedAlt = '1';
+            const alt = quranNextBitrate(quranAudio.dataset.bitrate);
+            if (alt) {
+              quranAudio.dataset.errTrack = '';
               quranAudio.dataset.bitrate = String(alt);
               quranAudio.src = quranAyahAudioUrl(quranPlayer.surah, quranPlayer.ayah, alt);
-              if (quranPlayer.autoNext) quranAudio.play().catch(() => {});
+              quranAudio.play().catch(() => showToast(t('playerCannotPlay')));
             } else {
               showToast(t('playerCannotPlay'));
             }
@@ -7931,8 +7961,23 @@
             if (!radioState.wantPlay) return;
             radioState.hasPlayed = true;
             radioClearWatchdog();
-            radioSetStatus('live');
+            const onFallback = radioState.mirror >= radioStationMeta().mirrors.length;
+            radioSetStatus(onFallback ? 'fallback' : 'live');
             radioSetToggle(true);
+            if ('mediaSession' in navigator) {
+              try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                  title: radioStationMeta().label,
+                  artist: 'Quran Live Radio',
+                  album: 'Rijal al-Fajr',
+                  artwork: [
+                    { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+                    { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+                  ]
+                });
+                navigator.mediaSession.playbackState = 'playing';
+              } catch (e) {}
+            }
           });
           radioAudio.addEventListener('waiting', () => {
             if (!radioState.wantPlay) return;
@@ -7958,7 +8003,7 @@
             if (radioState.wantPlay && radioAudio && radioAudio.paused) {
               radioState.hasPlayed = false;
               radioState.mirror = 0;
-              radioState.deadline = Date.now() + 18000;
+              radioState.deadline = Date.now() + 30000;
               radioStartMirror();
             }
           });
@@ -7970,7 +8015,8 @@
 
       const RADIO_STATUS_KEYS = {
         stopped: 'radioStopped', connecting: 'radioConnecting', buffering: 'radioBuffering',
-        switching: 'radioSwitching', live: 'radioLive', unavailable: 'radioUnavailable', offline: 'radioOffline'
+        switching: 'radioSwitching', live: 'radioLive', unavailable: 'radioUnavailable', offline: 'radioOffline',
+        fallback: 'radioFallback'
       };
       function radioSetStatus(status) {
         radioState.status = status;
@@ -7996,7 +8042,7 @@
       function radioArmWatchdog(ms, reason) {
         radioClearWatchdog();
         const token = radioState.token;
-        const remaining = Math.max(1200, (radioState.deadline || (Date.now() + 18000)) - Date.now());
+        const remaining = Math.max(1200, (radioState.deadline || (Date.now() + 30000)) - Date.now());
         radioState.watchdog = setTimeout(() => {
           if (token === radioState.token && radioState.wantPlay) radioNextMirror(reason);
         }, Math.min(ms, remaining));
@@ -8004,14 +8050,34 @@
       function radioStationMeta() {
         return QURAN_LIVE_STATIONS.find(s => s.id === radioState.stationId) || QURAN_LIVE_STATIONS[0];
       }
+      /* Station mirrors first, then the independent fallback providers (deduped). */
+      function radioMirrorList() {
+        const list = radioStationMeta().mirrors.slice();
+        QURAN_RADIO_FALLBACK.forEach(url => { if (list.indexOf(url) === -1) list.push(url); });
+        return list;
+      }
+      function radioPauseForGesture() {
+        radioClearWatchdog();
+        radioState.wantPlay = false;
+        radioSetStatus('stopped');
+        radioSetToggle(false);
+        if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {} }
+        showToast(t('radioTapToResume'));
+      }
       function radioStartMirror() {
         const audio = document.getElementById('quranRadioAudio');
         if (!audio || !radioState.wantPlay) return;
         const station = radioStationMeta();
-        const url = station.mirrors[radioState.mirror];
+        const mirrors = radioMirrorList();
+        const url = mirrors[radioState.mirror];
         if (!url) { radioFail(); return; }
+        const onFallback = radioState.mirror >= station.mirrors.length;
+        if (onFallback && !radioState.announcedFallback) {
+          radioState.announcedFallback = true;
+          showToast(t('radioFallbackToast'));
+        }
         const token = radioState.token;
-        radioSetStatus('connecting');
+        radioSetStatus(onFallback ? 'fallback' : 'connecting');
         radioSetToggle(true);
         radioArmWatchdog(6000, 'connect-timeout');
         try { audio.pause(); } catch (e) {}
@@ -8019,21 +8085,35 @@
         audio.load();
         const p = audio.play();
         if (p && p.catch) {
-          p.catch(() => {
-            if (token === radioState.token && radioState.wantPlay) radioNextMirror('rejected');
+          p.catch(err => {
+            if (token !== radioState.token || !radioState.wantPlay) return;
+            // Browsers (esp. iOS/Safari) block play() that is not inside a tap.
+            if (err && err.name === 'NotAllowedError') { radioPauseForGesture(); return; }
+            radioNextMirror('rejected');
           });
         }
       }
       function radioNextMirror(reason) {
         if (!radioState.wantPlay) return;
         const now = Date.now();
-        if (radioState.lastHop && now - radioState.lastHop < 900) return;
+        // Rapid play()/error events can arrive in pairs. Throttle them, but make
+        // sure a throttled call is retried instead of silently stalling.
+        if (radioState.lastHop && now - radioState.lastHop < 900) {
+          if (!radioState.watchdog) {
+            const token = radioState.token;
+            radioState.watchdog = setTimeout(() => {
+              radioState.watchdog = null;
+              if (token === radioState.token && radioState.wantPlay) radioNextMirror('retry');
+            }, 900);
+          }
+          return;
+        }
         radioState.lastHop = now;
         radioClearWatchdog();
         if (Date.now() > (radioState.deadline || 0)) { radioFail(); return; }
-        const station = radioStationMeta();
+        const total = radioMirrorList().length;
         radioState.mirror++;
-        if (radioState.mirror >= station.mirrors.length) {
+        if (radioState.mirror >= total) {
           if (radioState.round < 1) {
             radioState.round++;
             radioState.mirror = 0;
@@ -8044,11 +8124,13 @@
           radioFail();
           return;
         }
-        radioSetStatus('switching');
+        const usingFallback = radioState.mirror >= radioStationMeta().mirrors.length;
+        radioSetStatus(usingFallback ? 'fallback' : 'switching');
         setTimeout(() => { if (radioState.wantPlay) radioStartMirror(); }, 400);
       }
       function radioFail() {
         radioState.wantPlay = false;
+        radioState.announcedFallback = false;
         radioClearWatchdog();
         const audio = document.getElementById('quranRadioAudio');
         if (audio) {
@@ -8060,15 +8142,28 @@
         }
         radioSetStatus('unavailable');
         radioSetToggle(false);
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.playbackState = 'paused';
+            navigator.mediaSession.metadata = null;
+          } catch (e) {}
+        }
         showToast(t('radioFailedToast'));
       }
       function radioStop(silent) {
         radioState.wantPlay = false;
+        radioState.announcedFallback = false;
         radioClearWatchdog();
         const audio = document.getElementById('quranRadioAudio');
         if (audio) { try { audio.pause(); } catch (e) {} }
         radioSetStatus('stopped');
         radioSetToggle(false);
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.playbackState = 'paused';
+            navigator.mediaSession.metadata = null;
+          } catch (e) {}
+        }
         if (!silent) showToast(t('radioStoppedToast'));
       }
       function radioPlay(stationId) {
@@ -8089,7 +8184,8 @@
         radioState.round = 0;
         radioState.lastHop = 0;
         radioState.hasPlayed = false;
-        radioState.deadline = Date.now() + 18000;
+        radioState.announcedFallback = false;
+        radioState.deadline = Date.now() + 30000;
         radioState.token++;
         radioStartMirror();
       }
@@ -8748,6 +8844,12 @@
 
         /* Live radio */
         document.getElementById('toggleRadioPlayBtn')?.addEventListener('click', toggleQuranRadio);
+        document.getElementById('radioOpenPlayerBtn')?.addEventListener('click', () => {
+          const sel = document.getElementById('quranSurahSelect');
+          if (!sel) return;
+          try { sel.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
+          setTimeout(() => { try { sel.focus({ preventScroll: true }); } catch (err) { try { sel.focus(); } catch (e) {} } }, 280);
+        });
         document.getElementById('radioStationSelect')?.addEventListener('change', (e) => {
           radioState.stationId = e.target.value;
           state.profile.radioStation = e.target.value;
