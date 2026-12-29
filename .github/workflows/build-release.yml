@@ -3,10 +3,7 @@ name: Build & Release (offline APK + portable EXE)
 # Every commit on the main branch produces a new versioned release with both
 # installers built in the cloud, so nothing heavy is built on your own machine.
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch:
-
 permissions:
   contents: write
 
